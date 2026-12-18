@@ -1,89 +1,71 @@
 ---
-// «ابحث عن رقمك» (18 Dec, Huthaifa: «a complete system»). One panel, three ways to narrow the list, all together:
-// 1) type the digits you want and say where they sit (anywhere, at the end, right after 077);
-// 2) or pick a digit and how many times it repeats (it fills the box: 7 × 4 → 7777);
-// 3) the price, from the same price list as the rest of the site. Then sort, and the numbers follow at once with the
-// matching digits marked. Nothing found (or no numbers yet): the exact request goes to WhatsApp in one tap.
-// The whole search lives in the link (/search?q=7777&w=end&p=price-1000&s=desc), so it can be shared.
+// «ابحث بالنمط» (18 Dec, Huthaifa: the Afaq idea, a new look). Nothing to type: 1) pick a digit on a phone keypad,
+// 2) pick how many times in a row it repeats, on a ladder that grows (777 … 7777777), 3) the numbers follow at once,
+// available first and cheapest first, the repetition marked. Every digit and every length is always offered (the site
+// may have few numbers or none); one with no numbers yet says so and sends the request to WhatsApp instead.
+// The choice lives in the link (/search?d=7&n=4), so it can be shared.
 import Layout from '../layouts/Layout.astro';
 import SimCard from '../components/SimCard.astro';
 import StatusIcon from '../components/StatusIcon.astro';
-import { all, TEMPLATE_NUM, priceOf, groups, bandOf, BANDS, WHATSAPP } from '../lib/numbers';
+import { all, TEMPLATE_NUM, priceOf, groups, WHATSAPP } from '../lib/numbers';
+import { hasRepeat, longestRepeat } from '../lib/repeats';
 import { breadcrumbs } from '../lib/seo';
 
 const ST: Record<string, string> = { available: 'a', reserved: 'r', sold: 's' };
-// number|status|price|grouped|price line
-const data = all.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.msisdn).join('.'), bandOf(n)?.key ?? ''].join('|')).join(';');
-const lines = BANDS.filter((b) => b.key !== 'ask');
-const lineNames = Object.fromEntries(lines.map((b) => [b.key, b.label]));
+const found = all.filter((n) => hasRepeat(n.msisdn));
+// number|status|price|grouped
+const data = found.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.msisdn).join('.')].join('|')).join(';');
+/** how many numbers repeat each digit (shown under the key) */
+const perDigit = Object.fromEntries([...'0123456789'].map((d) => [d, found.filter((n) => longestRepeat(n.msisdn, d)).length]));
+const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+const LENGTHS = [3, 4, 5, 6, 7];
 ---
-<Layout title="ابحث عن رقمك" page="search" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['البحث', '/search']])]} description="ابحث عن رقم آسياسيل مميز: اكتب الأرقام اللي تريدها، أو اختار رقم يتكرر، وحدد السعر.">
-  <section class="sp" data-search data-list={data} data-lines={JSON.stringify(lineNames)} data-wa={WHATSAPP}>
+<Layout title="ابحث بالنمط" page="search" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['البحث بالنمط', '/search']])]} description="ابحث عن رقم آسياسيل مميز بدون كتابة: اختار الرقم اللي تحبه وكم مرة يتكرر.">
+  <section class="pf" data-search data-list={data} data-wa={WHATSAPP}>
     <div class="wrap">
-      <header class="sp__head">
-        <h1 class="t-h2">ابحث عن رقمك</h1>
-        <p class="lede">اكتب الأرقام اللي تحبها، أو اختار رقم يتكرر، وحدد السعر. النتائج تطلع لك مباشرة.</p>
+      <header class="pf__head">
+        <h1 class="t-h2">ابحث بالنمط</h1>
+        <p class="lede">بدون كتابة: اختار الرقم اللي تحبه، وبعدين كم مرة يتكرر.</p>
       </header>
 
-      <form class="panel" role="search" data-form onsubmit="return false">
-        <!-- 1: the digits -->
-        <div class="panel__row">
-          <label class="panel__label" for="q">الأرقام اللي تريدها</label>
-          <div class="qbox">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
-            <input id="q" name="q" type="text" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr" placeholder="مثلاً 7777 أو 1234" data-q />
-            <button type="button" class="qbox__clear" aria-label="امسح" data-clear hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
-            </button>
+      <div class="pf__board">
+        <!-- 1: the digit, on a phone keypad -->
+        <section class="pf__card" aria-labelledby="k-t">
+          <h2 class="pf__t" id="k-t"><span class="pf__n" aria-hidden="true">١</span>يا رقم تحبه؟</h2>
+          <div class="keypad" role="group" aria-labelledby="k-t">
+            {KEYS.map((d) => (
+              <button type="button" class="key" data-digit={d} aria-pressed="false" aria-label={`الرقم ${d}`}>
+                <span class="key__d">{d}</span>
+                <span class="key__c">{perDigit[d] ? `${perDigit[d]} رقم` : 'اطلبه'}</span>
+              </button>
+            ))}
           </div>
-          <div class="seg" role="radiogroup" aria-label="وين تكون الأرقام بالرقم؟" data-where>
-            <button type="button" role="radio" aria-checked="true" data-w="any">بأي مكان</button>
-            <button type="button" role="radio" aria-checked="false" data-w="end">بآخر الرقم</button>
-            <button type="button" role="radio" aria-checked="false" data-w="start">بعد 077</button>
-          </div>
-        </div>
+        </section>
 
-        <!-- 2: a repeated digit -->
-        <div class="panel__row">
-          <p class="panel__label" id="rep-l">أو اختار رقم يتكرر</p>
-          <div class="digits" role="group" aria-labelledby="rep-l">
-            {[...'1234567890'].map((d) => <button type="button" class="dg" data-digit={d} aria-pressed="false"><span class="msisdn">{d}</span></button>)}
+        <!-- 2: how many times, a ladder that grows -->
+        <section class="pf__card pf__card--ladder" aria-labelledby="l-t" data-step2>
+          <h2 class="pf__t" id="l-t"><span class="pf__n" aria-hidden="true">٢</span>كم مرة يتكرر؟</h2>
+          <p class="pf__wait" data-wait>اختار رقم أولاً، وتطلعلك هنا التكرارات.</p>
+          <div class="ladder" role="group" aria-labelledby="l-t" data-ladder hidden>
+            {LENGTHS.map((n) => (
+              <button type="button" class="rung" data-count={n} aria-pressed="false" style={`--w:${40 + (n - 3) * 8}%`}>
+                <span class="rung__bar"><span class="msisdn rung__digits" data-rep></span></span>
+                <span class="rung__meta"><b>{n} مرات</b><small data-have></small></span>
+              </button>
+            ))}
           </div>
-          <div class="times" role="group" aria-label="كم مرة يتكرر؟" data-times hidden>
-            {[3, 4, 5, 6, 7].map((n) => <button type="button" class="tm" data-count={n} aria-pressed="false"><span class="msisdn" data-rep></span><small>{n} مرات</small></button>)}
-          </div>
-        </div>
+        </section>
+      </div>
 
-        <!-- 3: the price -->
-        <div class="panel__row">
-          <p class="panel__label" id="price-l">السعر</p>
-          <div class="chips" role="radiogroup" aria-labelledby="price-l" data-prices>
-            <button type="button" role="radio" aria-checked="true" data-p="">كل الأسعار</button>
-            {lines.map((b) => <button type="button" role="radio" aria-checked="false" data-p={b.key}>{b.label}{b.tag && <> <span class="vtag">{b.tag}</span></>}</button>)}
-          </div>
-        </div>
-      </form>
-
-      <section class="sp__out" aria-labelledby="res-t">
-        <div class="sp__bar">
-          <h2 class="sp__count" id="res-t" aria-live="polite" data-count-label></h2>
-          <div class="sp__tools">
-            <button type="button" class="btn btn-glass sp__reset" data-reset hidden>امسح البحث</button>
-            <label class="sort"><span class="sr-only">الترتيب</span>
-              <select data-sort>
-                <option value="asc">الأرخص أولاً</option>
-                <option value="desc">الأغلى أولاً</option>
-              </select>
-            </label>
-          </div>
-        </div>
+      <!-- 3: the numbers -->
+      <section class="pf__out" aria-labelledby="r-t" data-out hidden>
+        <h2 class="pf__rt" id="r-t" aria-live="polite" data-title></h2>
         <ul class="sgrid" role="list" data-grid></ul>
-        <button type="button" class="btn btn-glass sp__more" data-more hidden>عرض أرقام أكثر</button>
-
+        <button type="button" class="btn btn-glass pf__more" data-more hidden>عرض أرقام أكثر</button>
         <div class="none" data-none hidden>
           <p class="none__t" data-none-t></p>
-          <p class="none__d">راسلنا بطلبك على واتساب، ونبلغك أول ما يوصل رقم يناسبك.</p>
-          <a class="btn btn-gold none__go" target="_blank" rel="noopener" data-none-wa>اطلب هذا الرقم على واتساب</a>
+          <p class="none__d">راسلنا على واتساب بالنمط اللي تريده، ونبلغك أول ما يوصل رقم بيه.</p>
+          <a class="btn btn-gold none__go" target="_blank" rel="noopener" data-none-wa>اطلب هذا النمط على واتساب</a>
         </div>
       </section>
       <noscript><p class="lede">البحث يحتاج تفعيل JavaScript. شوف <a href="/numbers">الأسعار والأرقام</a>.</p></noscript>
@@ -95,188 +77,158 @@ const lineNames = Object.fromEntries(lines.map((b) => [b.key, b.label]));
 </Layout>
 
 <script>
+  import { longestRepeat } from '../lib/repeats';
   import { priceHtml } from '../lib/price';
   const root = document.querySelector<HTMLElement>('[data-search]');
   if (root) {
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
     const $$ = <T extends HTMLElement>(s: string) => [...root.querySelectorAll<T>(s)];
-    type Row = { m: string; s: string; p: number; g: string; b: string };
-    const list: Row[] = (root.dataset.list || '').split(';').filter(Boolean).map((r) => { const [m, s, p, g, b] = r.split('|'); return { m, s, p: Number(p) || 0, g, b }; });
-    const lineNames: Record<string, string> = JSON.parse(root.dataset.lines || '{}');
+    const list = (root.dataset.list || '').split(';').filter(Boolean).map((r) => { const [m, s, p, g] = r.split('|'); return { m, s, p: Number(p) || 0, g }; });
     const icons = [...(document.querySelector<HTMLTemplateElement>('[data-state-icons]')?.content.children ?? [])].map((x) => x.outerHTML);
     const ST: Record<string, [string, string, number]> = { a: ['is-ok', 'متاح', 0], r: ['is-hold', 'محجوز', 1], s: ['is-sold', 'مباع', 2] };
-
-    const input = $<HTMLInputElement>('[data-q]'), clear = $('[data-clear]'), times = $('[data-times]'), grid = $('[data-grid]'), more = $<HTMLButtonElement>('[data-more]');
-    const countLabel = $('[data-count-label]'), sortSel = $<HTMLSelectElement>('[data-sort]'), reset = $('[data-reset]');
+    const keys = $$<HTMLButtonElement>('[data-digit]'), rungs = $$<HTMLButtonElement>('[data-count]');
+    const step2 = $('[data-step2]'), wait = $('[data-wait]'), ladder = $('[data-ladder]'), out = $('[data-out]'), title = $('[data-title]'), grid = $('[data-grid]'), more = $<HTMLButtonElement>('[data-more]');
     const none = $('[data-none]'), noneT = $('[data-none-t]'), noneWa = $<HTMLAnchorElement>('[data-none-wa]');
     const PAGE = 12;
-    const st = { q: '', w: 'any', p: '', s: 'asc', limit: PAGE };
+    let digit = '', count = 0, limit = PAGE;
 
-    /** Arabic-Indic and Persian digits count too; anything else is dropped */
-    const digitsOnly = (v: string) => v.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x6f0)).replace(/\D/g, '').slice(0, 8);
-    /** where the wanted digits sit in a number, or -1 */
-    const at = (m: string) => {
-      if (!st.q) return 0;
-      if (st.w === 'end') return m.endsWith(st.q) ? m.length - st.q.length : -1;
-      if (st.w === 'start') return m.startsWith(st.q, 3) ? 3 : -1;
-      return m.indexOf(st.q);
+    type Row = typeof list[number] & { at: number };
+    /** the numbers of a digit, by how many times it repeats */
+    const byCount = (d: string) => {
+      const map = new Map<number, Row[]>();
+      for (const x of list) {
+        const r = longestRepeat(x.m, d);
+        if (r) (map.get(r[1]) ?? map.set(r[1], []).get(r[1])!).push({ ...x, at: r[0] });
+      }
+      return map;
     };
-    /** the number in its groups, the wanted digits marked (they may cross a dot) */
-    const marked = (x: Row, from: number) => {
+    let options = new Map<number, Row[]>();
+
+    /** the number in its groups, the repetition marked (it may cross a dot) */
+    const marked = (x: Row) => {
       let k = 0, html = '', open = false;
       for (const ch of x.g) {
         if (ch === '.') { html += '<i class="sim__dot">.</i>'; continue; }
-        const inside = st.q !== '' && k >= from && k < from + st.q.length;
+        const inside = k >= x.at && k < x.at + count;
         if (inside !== open) { html += inside ? '<mark>' : '</mark>'; open = inside; }
         html += ch; k++;
       }
       return open ? html + '</mark>' : html;
     };
-    const card = (x: Row, from: number) => {
+    const card = (x: Row) => {
       const [cls, word, i] = ST[x.s];
       return `<li><article class="sim ${cls}"><div class="sim__in">
         <div class="sim__top"><span class="sim__state ${cls}">${icons[i] || ''}${word}</span></div>
-        <p class="sim__num" data-parts="${x.g.split('.').length}"><span class="sr-only">${x.g}</span><span class="msisdn" aria-hidden="true">${marked(x, from)}</span></p>
+        <p class="sim__num" data-parts="${x.g.split('.').length}"><span class="sr-only">${x.g}</span><span class="msisdn" aria-hidden="true">${marked(x)}</span></p>
         <div class="sim__bottom"><p class="sim__price">${priceHtml(x.p || null)}</p>
           <button class="sim__fav" type="button" aria-pressed="false" data-fav="${x.m}" aria-label="أضف ${x.g} للمفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button><span class="sim__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
         <a class="sim__link" href="/n/${x.m}"><span class="sr-only">تفاصيل الرقم ${x.g}</span></a>
         ${x.s === 's' ? '<span class="sim__stamp" aria-hidden="true">مباع</span>' : ''}
       </div></article></li>`;
     };
-    /** the request in words, for the empty state and the WhatsApp message */
-    const request = () => {
-      const where = { any: 'بيه', end: 'آخره', start: 'بعد 077 مباشرة' }[st.w as 'any'];
-      const parts = [st.q ? `رقم ${where} ${st.q}` : 'رقم مميز', st.p ? `بسعر ${lineNames[st.p]} دينار` : ''];
-      return parts.filter(Boolean).join(' ');
+    const show = (el: HTMLElement) => {
+      if (el.getBoundingClientRect().top > innerHeight * .7) el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
 
-    const render = () => {
-      // the controls
-      clear.hidden = !st.q;
-      $$('[data-w]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.w === st.w)));
-      $$('[data-p]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.p === st.p)));
-      const rep = /^(\d)\1{2,6}$/.test(st.q) ? st.q[0] : '';
-      $$('[data-digit]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.digit === rep)));
-      times.hidden = !rep;
-      $$('[data-count]').forEach((b) => {
-        b.querySelector('[data-rep]')!.textContent = rep.repeat(Number(b.dataset.count));
-        b.setAttribute('aria-pressed', String(rep !== '' && st.q.length === Number(b.dataset.count)));
-      });
-      sortSel.value = st.s;
-      reset.hidden = !st.q && !st.p;
-
-      // the results: available first, then by price
-      const rows = list.map((x) => ({ x, from: at(x.m) })).filter((r) => r.from >= 0 && (!st.p || r.x.b === st.p))
-        .sort((a, b) => ST[a.x.s][2] - ST[b.x.s][2] || (st.s === 'desc' ? (b.x.p || 0) - (a.x.p || 0) : (a.x.p || Infinity) - (b.x.p || Infinity)));
-      countLabel.textContent = rows.length ? `${rows.length} رقم` : list.length ? 'ما لكينا رقم' : 'الأرقام تنضاف قريباً';
-      grid.innerHTML = rows.slice(0, st.limit).map((r) => card(r.x, r.from)).join('');
-      more.hidden = rows.length <= st.limit;
+    const results = () => {
+      out.hidden = !count;
+      if (!count) return;
+      const pattern = digit.repeat(count);
+      const rows = [...(options.get(count) ?? [])].sort((a, b) => ST[a.s][2] - ST[b.s][2] || (a.p || Infinity) - (b.p || Infinity));
+      title.innerHTML = rows.length
+        ? `الأرقام اللي بيها <span class="msisdn">${pattern}</span> <small>(${rows.length} رقم)</small>`
+        : `<span class="msisdn">${pattern}</span>`;
+      grid.innerHTML = rows.slice(0, limit).map(card).join('');
+      more.hidden = rows.length <= limit;
       none.hidden = rows.length > 0;
-      if (!rows.length) {
-        noneT.textContent = list.length ? `هسه ما عدنا ${request()}.` : `الأرقام تنضاف للموقع قريباً. اطلب ${request()} من هسه.`;
-        noneWa.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(`السلام عليكم، أريد ${request()}.`)}`;
-      }
+      noneT.textContent = `هسه ما عدنا رقم بيه ${pattern}.`;
+      noneWa.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent(`السلام عليكم، أريد رقم آسياسيل بيه ${pattern}.`)}`;
       (window as unknown as { syncFavs?: () => void }).syncFavs?.();
-
-      // the link
+    };
+    const render = () => {
+      keys.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.digit === digit)));
+      options = digit ? byCount(digit) : new Map();
+      wait.hidden = !!digit; ladder.hidden = !digit;
+      step2.classList.toggle('is-on', !!digit);
+      rungs.forEach((b) => {
+        const n = Number(b.dataset.count), have = options.get(n)?.length ?? 0;
+        b.querySelector('[data-rep]')!.textContent = digit.repeat(n);
+        b.querySelector('[data-have]')!.textContent = have ? `${have} رقم` : 'اطلبه';
+        b.classList.toggle('is-empty', !have);
+        b.setAttribute('aria-pressed', String(n === count));
+      });
+      results();
       const u = new URL(location.href);
-      for (const [k, v, d] of [['q', st.q, ''], ['w', st.w, 'any'], ['p', st.p, ''], ['s', st.s, 'asc']] as const) v !== d ? u.searchParams.set(k, v) : u.searchParams.delete(k);
-      u.searchParams.delete('d'); u.searchParams.delete('n');
+      digit ? u.searchParams.set('d', digit) : u.searchParams.delete('d');
+      count ? u.searchParams.set('n', String(count)) : u.searchParams.delete('n');
       history.replaceState(history.state, '', u.pathname + u.search);
     };
-    const set = (patch: Partial<typeof st>) => { Object.assign(st, patch, { limit: PAGE }); render(); };
-
-    input.addEventListener('input', () => { const v = digitsOnly(input.value); if (v !== input.value) input.value = v; set({ q: v }); });
-    clear.addEventListener('click', () => { input.value = ''; set({ q: '' }); input.focus(); });
-    $$('[data-w]').forEach((b) => b.addEventListener('click', () => set({ w: b.dataset.w! })));
-    $$('[data-p]').forEach((b) => b.addEventListener('click', () => set({ p: b.dataset.p! })));
-    $$('[data-digit]').forEach((b) => b.addEventListener('click', () => {
-      const d = b.dataset.digit!, n = /^(\d)\1+$/.test(st.q) && st.q[0] === d ? st.q.length : 4;
-      input.value = d.repeat(n); set({ q: input.value, w: 'any' });
-    }));
-    $$('[data-count]').forEach((b) => b.addEventListener('click', () => {
-      const d = st.q[0]; if (!d) return;
-      input.value = d.repeat(Number(b.dataset.count)); set({ q: input.value });
-    }));
-    sortSel.addEventListener('change', () => set({ s: sortSel.value }));
-    reset.addEventListener('click', () => { input.value = ''; set({ q: '', p: '', w: 'any' }); });
+    keys.forEach((b) => b.addEventListener('click', () => { digit = b.dataset.digit!; count = 0; limit = PAGE; render(); show(step2); }));
+    rungs.forEach((b) => b.addEventListener('click', () => { count = Number(b.dataset.count); limit = PAGE; render(); show(out); }));
     more.addEventListener('click', () => {
-      const next = st.limit; st.limit += PAGE; render();
+      const next = limit; limit += PAGE; results();
       grid.querySelectorAll<HTMLElement>('.sim__link')[next]?.focus({ preventScroll: true });
     });
 
-    // from the link (old links ?d=7&n=4 still work)
     const q = new URL(location.href).searchParams;
-    st.q = digitsOnly(q.get('q') || (q.get('d') && q.get('n') ? q.get('d')!.repeat(Number(q.get('n'))) : ''));
-    st.w = ['any', 'end', 'start'].includes(q.get('w') || '') ? q.get('w')! : 'any';
-    st.p = q.get('p') && lineNames[q.get('p')!] ? q.get('p')! : '';
-    st.s = q.get('s') === 'desc' ? 'desc' : 'asc';
-    input.value = st.q;
+    digit = /^\d$/.test(q.get('d') || '') ? q.get('d')! : '';
+    count = digit && [3, 4, 5, 6, 7].includes(Number(q.get('n'))) ? Number(q.get('n')) : 0;
     render();
   }
 </script>
 
 <style is:global>
-  .sp { padding: clamp(112px, 15vh, 152px) 0 clamp(80px, 10vh, 120px); min-height: 90vh; }
-  .sp__head { display: grid; gap: 10px; max-width: 40rem; }
+  .pf { padding: clamp(112px, 15vh, 152px) 0 clamp(80px, 10vh, 120px); min-height: 90vh; }
+  .pf__head { display: grid; gap: 10px; max-width: 40rem; }
 
-  /* the panel: three rows, each a label and its controls */
-  .panel { display: grid; gap: 26px; margin-top: 28px; padding: clamp(20px, 3vw, 32px); border-radius: 28px; background: #FFFFFF;
-    box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -40px rgb(120 10 14 / .4); }
-  .panel__row { display: grid; gap: 12px; }
-  .panel__row + .panel__row { padding-top: 24px; border-top: 1px solid var(--line); }
-  .panel__label { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  /* the two steps side by side on wide screens, one under the other on phones */
+  .pf__board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 18px; margin-top: 30px; align-items: start; }
+  .pf__card { padding: clamp(20px, 2.6vw, 30px); border-radius: 28px; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -44px rgb(120 10 14 / .45); scroll-margin-top: 130px; }
+  .pf__t { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); font-weight: 700; }
+  .pf__n { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; font-size: 1.05rem; color: #FFFFFF; background: var(--gold-metal); }
+  .pf__card--ladder:not(.is-on) .pf__n { background: var(--line-2); }
 
-  .qbox { position: relative; display: flex; align-items: center; }
-  .qbox > svg { position: absolute; inset-inline-start: 18px; width: 22px; fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-  .qbox input { width: 100%; height: 64px; padding: 0 56px; border-radius: 18px; border: 1px solid var(--line-2); background: var(--bg-2);
-    font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; font-size: 1.6rem; font-weight: 700; letter-spacing: .08em; text-align: center; color: var(--ink);
-    transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease; }
-  .qbox input::placeholder { font-family: "Thmanyah Sans", sans-serif; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
-  .qbox input:focus { outline: none; border-color: var(--red); background: #FFFFFF; box-shadow: 0 0 0 4px rgb(232 34 40 / .14); }
-  .qbox__clear { position: absolute; inset-inline-end: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--ink-2); }
-  .qbox__clear svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-  .qbox__clear[hidden] { display: none; }
+  /* the keypad: 1–9, then 0 in the middle, like a phone */
+  .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; direction: ltr; }
+  .keypad .key:last-child { grid-column: 2; }
+  .key { display: grid; place-items: center; align-content: center; gap: 2px; min-height: 76px; border-radius: 20px; color: var(--ink); background: var(--bg-2);
+    box-shadow: inset 0 0 0 1px var(--line); transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out); }
+  .key:active { transform: scale(.95); }
+  .key__d { font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; font-size: 2rem; font-weight: 700; line-height: 1; }
+  .key__c { direction: rtl; font-size: .78rem; font-weight: 700; color: var(--ink-3); }
+  .key[aria-pressed="true"] { color: #FFFFFF; background: var(--gold-metal); box-shadow: 0 14px 26px -14px rgb(232 34 40 / .95); }
+  .key[aria-pressed="true"] .key__c { color: rgb(255 255 255 / .85); }
 
-  /* where the digits sit: a segmented control */
-  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
-  .seg button { min-height: 44px; border-radius: 10px; font-weight: 700; font-size: .95rem; color: var(--ink-2); transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
-  .seg button[aria-checked="true"] { color: var(--red); background: #FFFFFF; box-shadow: 0 2px 6px rgb(120 10 14 / .12), inset 0 0 0 1px rgb(232 34 40 / .3); }
+  /* the ladder: each rung a bar a little longer than the one before */
+  .pf__wait { margin: 0; padding: 28px 18px; border-radius: 18px; text-align: center; color: var(--ink-3); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); }
+  .pf__wait[hidden], .ladder[hidden] { display: none; }
+  .ladder { display: grid; gap: 10px; }
+  .rung { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px; border-radius: 18px; background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line);
+    text-align: start; transition: box-shadow 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); animation: rung-in 420ms var(--ease-out) both; }
+  .rung:nth-child(2) { animation-delay: 40ms; } .rung:nth-child(3) { animation-delay: 80ms; } .rung:nth-child(4) { animation-delay: 120ms; } .rung:nth-child(5) { animation-delay: 160ms; }
+  @keyframes rung-in { from { opacity: 0; transform: translateY(8px); } }
+  .rung:active { transform: scale(.98); }
+  .rung__bar { flex: 0 0 var(--w); display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 13px; background: #FFFFFF; box-shadow: inset 0 0 0 1px rgb(232 34 40 / .25); }
+  .rung__digits { font-size: clamp(1.05rem, .8rem + 1vw, 1.45rem); font-weight: 700; color: var(--red); letter-spacing: .04em; }
+  .rung__meta { display: grid; gap: 2px; min-width: 0; white-space: nowrap; }
+  .rung__meta b { font-size: 1rem; }
+  .rung__meta small { font-size: .82rem; font-weight: 700; color: var(--ink-3); }
+  .rung.is-empty .rung__meta small { color: var(--red); }
+  .rung[aria-pressed="true"] { background: linear-gradient(140deg, #F23C41, #E82228 50%, #B3121A); box-shadow: 0 16px 30px -16px rgb(163 15 20 / .9); color: #FFFFFF; }
+  .rung[aria-pressed="true"] .rung__bar { background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4); }
+  .rung[aria-pressed="true"] .rung__digits, .rung[aria-pressed="true"] .rung__meta small { color: #FFFFFF; }
 
-  /* the repeated digit */
-  .digits { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; direction: ltr; }
-  .dg, .tm { display: grid; place-items: center; border-radius: 14px; color: var(--ink); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line);
-    transition: background-color 200ms ease, color 200ms ease, transform 160ms var(--ease-out), box-shadow 200ms ease; }
-  .dg { min-height: 56px; font-size: 1.6rem; }
-  .dg:active, .tm:active { transform: scale(.95); }
-  .dg[aria-pressed="true"], .tm[aria-pressed="true"] { color: #FFFFFF; background: var(--gold-metal); box-shadow: 0 10px 20px -12px rgb(232 34 40 / .9); }
-  .times { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .times[hidden] { display: none; }
-  .tm { gap: 2px; min-height: 68px; padding: 6px 2px; }
-  .tm .msisdn { font-size: clamp(.95rem, 2.4vw, 1.3rem); line-height: 1.1; }
-  .tm small { font-size: .8rem; font-weight: 700; color: var(--red); }
-  .tm[aria-pressed="true"] small { color: #FFFFFF; }
-
-  /* the price */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--ink); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); transition: background-color 200ms ease, color 200ms ease; }
-  .chips button[aria-checked="true"] { color: #FFFFFF; background: var(--gold-metal); box-shadow: none; }
-  .chips button[aria-checked="true"] .vtag { background: #FFFFFF; color: var(--red); }
-
-  /* the results */
-  .sp__out { margin-top: 36px; scroll-margin-top: 120px; }
-  .sp__bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-  .sp__count { margin: 0; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem); font-weight: 700; }
-  .sp__tools { display: flex; align-items: center; gap: 10px; }
-  .sp__reset { --h: 44px; }
-  .sp__reset[hidden] { display: none; }
-  .sort select { height: 44px; padding: 0 14px 0 36px; border-radius: 999px; border: 1px solid var(--line-2); background: #FFFFFF; font: inherit; font-weight: 700; font-size: .95rem; color: var(--ink); }
+  /* the numbers */
+  .pf__out { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: 120px; }
+  .pf__out[hidden] { display: none; }
+  .pf__rt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin: 0 0 18px; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem); font-weight: 700; }
+  .pf__rt .msisdn { color: var(--red); }
+  .pf__rt small { font-size: 1rem; font-weight: 500; color: var(--ink-2); }
   .sgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .sgrid:empty { display: none; }
   .sgrid > li { display: flex; } .sgrid > li > .sim { flex: 1; }
-  .sp__more { display: flex; margin: 24px auto 0; }
-  .sp__more[hidden] { display: none; }
-
+  .pf__more { display: flex; margin: 24px auto 0; }
+  .pf__more[hidden] { display: none; }
   .none { display: grid; justify-items: start; gap: 8px; padding: clamp(22px, 3vw, 32px); border-radius: 22px; background: linear-gradient(135deg, var(--red-tint), #FFFFFF 70%); box-shadow: inset 0 0 0 1px rgb(232 34 40 / .16); }
   .none[hidden] { display: none; }
   .none__t { margin: 0; font-size: 1.2rem; font-weight: 700; }
@@ -285,9 +237,9 @@ const lineNames = Object.fromEntries(lines.map((b) => [b.key, b.label]));
 
   @media (min-width: 620px) { .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1180px) { .sgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 620px) { .digits { grid-template-columns: repeat(5, minmax(0, 1fr)); } .seg button { font-size: .88rem; } }
+  @media (max-width: 860px) { .pf__board { grid-template-columns: minmax(0, 1fr); } .key { min-height: 68px; } }
   @media (hover: hover) and (pointer: fine) {
-    .dg:not([aria-pressed="true"]):hover, .tm:not([aria-pressed="true"]):hover, .chips button[aria-checked="false"]:hover { box-shadow: inset 0 0 0 1px var(--red); color: var(--red); }
-    .seg button[aria-checked="false"]:hover { color: var(--ink); }
+    .key:not([aria-pressed="true"]):hover, .rung:not([aria-pressed="true"]):hover { box-shadow: inset 0 0 0 1px var(--red); }
   }
+  @media (prefers-reduced-motion: reduce) { .rung { animation: none; } }
 </style>
