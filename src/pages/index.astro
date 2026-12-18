@@ -4,6 +4,7 @@
 import Layout from '../layouts/Layout.astro';
 import PriceList from '../components/home/PriceList.astro';
 import Picks from '../components/home/Picks.astro';
+import { all } from '../lib/numbers';
 import Trust from '../components/home/Trust.astro';
 import SearchInvite from '../components/home/SearchInvite.astro';
 import { organization, website } from '../lib/seo';
@@ -11,7 +12,7 @@ const site = Astro.site!;
 ---
 <Layout title="أرقام آسياسيل المميزة" page="home" ld={[organization(site), website(site)]}>
   <PriceList />
-  <Picks />
+  {all.length > 0 && <Picks />}
   <SearchInvite />
   <Trust />
 </Layout>

@@ -6,7 +6,7 @@
 import Layout from '../layouts/Layout.astro';
 import SimCard from '../components/SimCard.astro';
 import StatusIcon from '../components/StatusIcon.astro';
-import { all, priceOf, groups } from '../lib/numbers';
+import { all, TEMPLATE_NUM, priceOf, groups } from '../lib/numbers';
 import { hasRepeat, longestRepeat } from '../lib/repeats';
 import { breadcrumbs } from '../lib/seo';
 
@@ -46,7 +46,7 @@ const digits = [...'0123456789'].filter((d) => found.some((n) => longestRepeat(n
   </section>
   <template data-state-icons><StatusIcon status="available" /><StatusIcon status="reserved" /><StatusIcon status="sold" /></template>
   <!-- loads the card styles for the cards drawn below -->
-  <template><SimCard n={all[0]} /></template>
+  <template><SimCard n={TEMPLATE_NUM} /></template>
 </Layout>
 
 <script>

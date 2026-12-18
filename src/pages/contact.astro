@@ -1,18 +1,13 @@
 ---
-// «تواصل معنا»: the channels the company really uses (from its Facebook page): WhatsApp, phone, Messenger, the
-// Facebook page, email, and Baghdad with delivery or in-store pickup. WhatsApp leads as an invitation (the phone
-// number is NOT shown big, so it never looks like a number for sale); the rest follow as one quiet list.
-// The page lists only «بغداد، العراق»: no street address, map or opening hours are published, so none are shown.
+// «تواصل معنا»: WhatsApp leads as an invitation (the phone number is NOT shown big, so it never looks like a number for
+// sale); phone, Messenger, the Facebook page, email and the shop follow as one quiet list. Facts: src/lib/company.ts.
 import Layout from '../layouts/Layout.astro';
 import { WHATSAPP, PHONE_DISPLAY } from '../lib/numbers';
-const PAGE_ID = ''; // TODO: the new company's Facebook page id
-const FACEBOOK = `https://www.facebook.com/${PAGE_ID}`;
-const MESSENGER = `https://m.me/${PAGE_ID}`;
-const EMAIL = ''; // TODO: the new company's email
+import { FACEBOOK, MESSENGER, EMAIL, ADDRESS } from '../lib/company';
 import { organization } from '../lib/seo';
 const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام عليكم، عندي سؤال عن الأرقام المميزة.')}`;
 ---
-<Layout title="تواصل معنا" page="contact" og="contact" ld={[organization(Astro.site!)]} description="تواصل مع عالم الأرقام المميزة عبر واتساب أو الهاتف أو ماسنجر. مقرّنا في بغداد، مع التوصيل أو الاستلام من المحل.">
+<Layout title="تواصل معنا" page="contact" og="contact" ld={[organization(Astro.site!)]} description="تواصل مع عالم الأرقام المميزة عبر واتساب أو الهاتف أو ماسنجر. المحل في بغداد، شارع السعدون.">
   <section class="ct">
     <div class="wrap">
       <header class="ct__head">
@@ -37,7 +32,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
           <li>
             <a class="ch__row" href={`tel:+${WHATSAPP}`}>
               <span class="ch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
-              <span class="ch__text"><b>اتصل بنا</b><small><span dir="ltr">{PHONE_DISPLAY || "TODO: رقم الهاتف"}</span></small></span>
+              <span class="ch__text"><b>اتصل بنا</b><small><span dir="ltr">{PHONE_DISPLAY}</span></small></span>
               <svg class="ch__go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </li>
@@ -65,7 +60,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
           <li>
             <div class="ch__row">
               <span class="ch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-              <span class="ch__text"><b>بغداد، العراق</b><small>توصيل لحد بابك، أو استلام من المحل.</small></span>
+              <span class="ch__text"><b>{ADDRESS}</b><small>الشراء من المحل، ويحضر صاحب الخط بنفسه.</small></span>
             </div>
           </li>
         </ul>

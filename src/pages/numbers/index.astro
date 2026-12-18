@@ -7,6 +7,7 @@ import SimCard from '../../components/SimCard.astro';
 import LineGifts from '../../components/LineGifts.astro';
 import { BANDS, samples, fresh, COUNT_LABEL } from '../../lib/numbers';
 import { breadcrumbs } from '../../lib/seo';
+import EmptyBand from '../../components/EmptyBand.astro';
 ---
 <Layout title="الأرقام المميزة" page="numbers" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers']])]} description={`أرقام آسياسيل المميزة لدى عالم الأرقام المميزة مقسّمة حسب السعر. ${COUNT_LABEL} رقم بحالتها الحقيقية.`}>
   <section class="np">
@@ -31,9 +32,11 @@ import { breadcrumbs } from '../../lib/seo';
       <section class="pr" id={b.key} aria-labelledby={`h-${b.key}`}>
         <div class="wrap">
           <h2 id={`h-${b.key}`} class="pr__title">{b.title}{b.tag && <> <span class="vtag">{b.tag}</span></>}</h2>
-          <ul class="ngrid" role="list">
-            {samples(b, 4).map((n) => <li><SimCard n={n} /><LineGifts n={n} /></li>)}
-          </ul>
+          {b.list.length ? (
+            <ul class="ngrid" role="list">
+              {samples(b, 4).map((n) => <li><SimCard n={n} /><LineGifts n={n} /></li>)}
+            </ul>
+          ) : <EmptyBand label={b.label} />}
           {b.list.length > 2 && (
             <a class="lv__all" href={`/numbers/${b.key}`}>
               <span>عرض كل الأرقام {b.all}</span>

@@ -43,7 +43,7 @@ const [numbers, settingsRows] = await Promise.all([
   get<DbSettings>('settings?select=whatsapp,new_days'),
 ]);
 if (!numbers.length) throw new Error('pull-data: Supabase returned no numbers. Refusing to build an empty site.');
-const settings = settingsRows[0] ?? { whatsapp: '', new_days: 14 };
+const settings = settingsRows[0] ?? { whatsapp: '9647711667730', new_days: 14 };
 
 // «وصل حديثاً»: added within the last `new_days` days, but never the first big import (that is the starting catalogue)
 const firstDay = Math.min(...numbers.map((n) => Date.parse(n.created_at)));

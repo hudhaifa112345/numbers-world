@@ -74,7 +74,7 @@ alter table public.offer_items enable row level security;
 -- ───────────── settings (one row) ─────────────
 create table public.settings (
   id              boolean primary key default true check (id),
-  whatsapp        text not null default '9640000000000' /* TODO: the company's WhatsApp */ check (whatsapp ~ '^964[0-9]{10}$'),
+  whatsapp        text not null default '9647711667730' check (whatsapp ~ '^964[0-9]{10}$'),
   tier_thresholds jsonb,          -- empty until real prices arrive; then {"gold":…, "platinum":…, "diamond":…} or the 12 levels
   new_days        integer not null default 14 check (new_days between 1 and 90),  -- «وصل حديثاً» window
   about_text      text check (char_length(about_text) <= 5000),

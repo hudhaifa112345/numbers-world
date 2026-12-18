@@ -20,6 +20,7 @@ const step = (b?: typeof band) => (band.key !== 'ask' && b && b.key !== 'ask' ? 
 const up = step(BANDS[i + 1]), down = step(BANDS[i - 1]);
 // «المتاح بس»: offered only when this range has reserved or sold numbers (otherwise every number is available)
 const notAvail = list.filter((x) => x.status !== 'available').length;
+import EmptyBand from '../../components/EmptyBand.astro';
 ---
 <Layout title={`أرقام مميزة: ${band.title}`} page="numbers" back="/numbers" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers'], [band.title, `/numbers/${band.key}`]])]} description={`أرقام آسياسيل المميزة لدى عالم الأرقام المميزة، ${band.key === 'ask' ? band.title : `السعر ${band.title}`}. ${list.length} رقم بحالتها الحقيقية.`}>
   <section class="lp">
@@ -28,14 +29,15 @@ const notAvail = list.filter((x) => x.status !== 'available').length;
 
       <header class="lp__head">
         <h1 class="lp__title">{band.title}{band.tag && <> <span class="vtag">{band.tag}</span></>}</h1>
-        <p class="lp__n"><b data-shown>{list.length}</b> رقم</p>
+        {list.length > 0 && <p class="lp__n"><b data-shown>{list.length}</b> رقم</p>}
       </header>
 
       <nav class="lswitch" aria-label="كل الأسعار">
         {BANDS.map((b) => <a href={`/numbers/${b.key}`} aria-current={b.key === band.key ? 'page' : undefined}>{b.label}{b.tag && <> <span class="vtag">{b.tag}</span></>}</a>)}
       </nav>
 
-      <div class="lp__tools" data-tools>
+      {list.length === 0 && <EmptyBand label={band.all.replace(/^بسعر /, '')} />}
+      <div class="lp__tools" data-tools hidden={list.length === 0}>
         <div class="lp__find">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
           <label class="sr-only" for="lq">ابحث داخل هذه القائمة</label>
@@ -116,6 +118,7 @@ const notAvail = list.filter((x) => x.status !== 'available').length;
     box-shadow: inset 0 0 0 1px rgb(28 20 22 / .12); transition: color 200ms ease, background-color 200ms ease; }
   .lswitch a[aria-current="page"] { font-weight: 700; color: var(--gold-hi); background: rgb(232 34 40 / .12); box-shadow: inset 0 0 0 1px rgb(232 34 40 / .55); }
 
+  .lp__tools[hidden] { display: none; }
   .lp__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 18px; }
   .lp__find { flex: 1 1 280px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding-inline: 18px; border-radius: 999px; background: rgb(28 20 22 / .05); box-shadow: inset 0 0 0 1px rgb(28 20 22 / .12); }
   .lp__find:focus-within { box-shadow: inset 0 0 0 1.5px var(--gold); }

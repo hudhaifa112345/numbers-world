@@ -5,7 +5,7 @@ const year = 2026;
 <footer class="foot">
   <div class="wrap foot__in">
     <a class="foot__id" href="/" aria-label="عالم الأرقام المميزة، الرئيسية">
-      <span><b>عالم الأرقام المميزة</b><small>وكيل آسياسيل المعتمد للأرقام المميزة · بغداد</small></span>
+      <span><span class="wm" aria-hidden="true"><b class="wm__big">عالم</b><span class="wm__rule"></span><span class="wm__small">الأرقام<br>المميزة</span></span><small>أرقام آسياسيل المميزة · بغداد، شارع السعدون</small></span>
     </a>
     <div class="foot__end">
       <nav class="foot__links" aria-label="روابط أخرى"><a href="/faq">الأسئلة الشائعة</a><a href="/privacy">الخصوصية</a></nav>
@@ -20,8 +20,7 @@ const year = 2026;
   .foot__in { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
   .foot__id { display: flex; align-items: center; gap: 14px; }
   .foot__logo { width: 52px; height: auto; flex: none; transition: transform 300ms var(--ease-out); }
-  .foot__id b { display: block; font-size: 1.15rem; font-weight: 700; }
-  .foot__id small { display: block; margin-top: 3px; font-size: var(--t-small); color: var(--ink-2); }
+  .foot__id small { display: block; margin-top: 10px; font-size: var(--t-small); color: var(--ink-2); }
   .foot__end { display: grid; gap: 8px; justify-items: end; }
   .foot__links { display: flex; gap: 18px; }
   /* taller tap area (≥ 24px, WCAG 2.5.8) without moving anything: padding out, negative margin back */

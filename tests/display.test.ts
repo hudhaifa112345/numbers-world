@@ -82,7 +82,7 @@ test('the others follow the example of their family', () => {
 
 test('every number of the site has a rule of the owner, and no digit is lost or moved', () => {
   const { numbers } = JSON.parse(readFileSync(new URL('../src/data/numbers.json', import.meta.url), 'utf8')) as { numbers: { msisdn: string }[] };
-  assert.ok(numbers.length >= 700);
+  // the site starts empty (18 Dec): the company adds its numbers from the dashboard
   for (const { msisdn } of numbers) {
     assert.ok(ruleOf(msisdn), `no rule for ${msisdn}`);
     assert.equal(groups(msisdn).join(''), msisdn);

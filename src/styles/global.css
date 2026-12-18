@@ -189,3 +189,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   #main > :first-child:not(.plist) { margin-top: 44px; }
   #main .lv { scroll-margin-top: 140px; }
 }
+
+/* the name as a wordmark (no logo, Huthaifa 18 Dec): «عالم» big in the display serif with a red gradient and a slow
+   shine, a thin red rule, then «الأرقام المميزة» stacked small. Used in the header and the footer. */
+.wm { --wm: 2.15rem; display: inline-flex; align-items: center; gap: 10px; line-height: 1; white-space: nowrap; }
+.wm__big { font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: var(--wm); font-weight: 700; line-height: 1.15; padding-block: .06em;
+  background: linear-gradient(100deg, #A30F14 0%, #E82228 38%, #FF7A7E 50%, #E82228 62%, #A30F14 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: wm-shine 7s ease-in-out infinite; }
+.wm__rule { width: 2px; height: calc(var(--wm) * .9); border-radius: 2px; background: linear-gradient(#FF6B70, #A30F14); }
+.wm__small { font-size: calc(var(--wm) * .36); font-weight: 700; line-height: 1.25; color: var(--ink); }
+@keyframes wm-shine { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .wm__big { animation: none; background-position: 50% 0; } }

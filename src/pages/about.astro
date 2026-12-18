@@ -1,65 +1,28 @@
 ---
-// «من نحن»: who the company is and why buy from it, from what its Facebook page states (Baghdad, Zain's exclusive
-// agent, 45k followers, delivery / reservation / in-store pickup) and what the owner added on 1 Dec (officially
-// registered, 15 years, six branches, the documents needed: src/lib/company.ts). Nothing beyond those facts is claimed.
-// One calm reading column: intro, a short facts line, the branches, «ليش تشتري منا» as an editorial list, how
-// ordering works with the documents needed.
+// «من نحن»: short and modest, for a small shop (Huthaifa, 18 Dec). Only what the company itself states on its Facebook
+// page: Baghdad, Al-Saadoun street, Asiacell numbers, official lines only, the owner of the line comes in person.
 import Layout from '../layouts/Layout.astro';
-import { COUNT_LABEL } from '../lib/numbers';
 import { organization, breadcrumbs } from '../lib/seo';
-import { YEARS, BRANCHES, DOCUMENTS } from '../lib/company';
+import { ADDRESS, DOCUMENTS, FACEBOOK } from '../lib/company';
 ---
-<Layout title="من نحن" page="about" og="about" ld={[organization(Astro.site!), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['من نحن', '/about']])]} description={`عالم الأرقام المميزة: شركة عراقية مسجلة رسمياً، خبرة ${YEARS} سنة بأرقام آسياسيل المميزة، وفروع في ${BRANCHES.join(' و')}.`}>
+<Layout title="من نحن" page="about" og="about" ld={[organization(Astro.site!), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['من نحن', '/about']])]} description="عالم الأرقام المميزة: محل صغير ببغداد، شارع السعدون، يبيع أرقام آسياسيل المميزة بخطوط رسمية وأسعار واضحة.">
   <section class="ab">
     <div class="wrap ab__in">
       <header class="ab__head">
         <h1 class="t-h2">من نحن</h1>
         <p class="ab__intro">
-          <b>عالم الأرقام المميزة</b> شركة عراقية <b>مسجلة بشكل رسمي</b>، صار إلها <b>{YEARS} سنة بالسوق</b>. متخصصة بأرقام <b>آسياسيل</b> المميزة، و<b>وكيل حصري لآسياسيل</b>.
-          نجمعلك الأرقام الحلوة والسهلة الحفظ بمكان واحد، بأسعار واضحة وحالة حقيقية لكل رقم.
+          <b>عالم الأرقام المميزة</b> محل صغير ببغداد، نبيع <b>أرقام آسياسيل المميزة</b>.
+          نتعامل بالخطوط الرسمية بس، وسعر كل رقم مكتوب بالموقع.
         </p>
       </header>
 
-      <dl class="ab__facts">
-        <div><dt>خبرة بالسوق</dt><dd dir="rtl">{YEARS} سنة</dd></div>
-        <div><dt>داخل العراق</dt><dd dir="rtl">{BRANCHES.length} فروع</dd></div>
-        
-        <div><dt>رقم مميز بالموقع</dt><dd>{COUNT_LABEL}</dd></div>
-      </dl>
-
-      <section class="ab__sec" aria-labelledby="branches">
-        <h2 id="branches" class="ab__h2">فروعنا</h2>
-        <ul class="br" role="list">
-          {BRANCHES.map((b) => (
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{b}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="ab__sec" aria-labelledby="why">
-        <h2 id="why" class="ab__h2">ليش تشتري منا</h2>
-        <ul class="why" role="list">
-          <li><h3>شركة مسجلة بشكل رسمي</h3><p>تشتري رقمك من شركة رسمية، صار إلها {YEARS} سنة بالسوق.</p></li>
-          <li><h3>وكيل حصري لآسياسيل</h3><p>الرقم يوصلك من الوكيل مباشرة، بدون وسطاء.</p></li>
-          <li><h3>السعر واضح قبل لا تسأل</h3><p>كل رقم مكتوب سعره تحته، والأرقام مقسّمة حسب السعر.</p></li>
-          <li><h3>حالة حقيقية لكل رقم</h3><p>متاح، محجوز، أو مباع. حتى المباع يبقى ظاهر حتى تعرف شنو انباع.</p></li>
-          <li><h3>توصيل أو استلام من المحل</h3><p>تختار اللي يريحك: نوصل الرقم إلك، أو تستلمه من المحل.</p></li>
-          <li><h3>الطلب برسالة وحدة</h3><p>تضغط على الرقم، تطلبه على واتساب، ونتواصل وياك نكمل التفاصيل.</p></li>
-        </ul>
-      </section>
-
-      <section class="ab__sec" aria-labelledby="how">
-        <h2 id="how" class="ab__h2">طريقة الطلب</h2>
-        <ol class="how" role="list">
-          <li><span class="how__n" aria-hidden="true">1</span><div><h3>اختار رقمك</h3><p>تصفّح الأرقام حسب السعر، أو من صفحة البحث اختار رقم وكم مرة يتكرر.</p></div></li>
-          <li><span class="how__n" aria-hidden="true">2</span><div><h3>اطلبه على واتساب</h3><p>من صفحة الرقم، ضغطة وحدة وتوصلنا رسالة بالرقم وسعره.</p></div></li>
-          <li><span class="how__n" aria-hidden="true">3</span><div><h3>استلمه</h3><p>توصيل لحد بابك، أو استلام من المحل.</p></div></li>
-        </ol>
+      <section class="ab__sec" aria-labelledby="visit">
+        <h2 id="visit" class="ab__h2">قبل لا تجينا</h2>
         <div class="docs">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.4-1.5 1.4-2.2 2.7-2.2s2.3.7 2.7 2.2M14 10h4M14 14h4"/></svg>
           <div>
-            <h3>الوثائق المطلوبة</h3>
-            <p>حضّر هاي الوثائق حتى نكمل شراء رقمك:</p>
+            <h3>{ADDRESS}</h3>
+            <p>الشراء من المحل. حتى نكمل شراء الرقم نحتاج:</p>
             <ul role="list">{DOCUMENTS.map((d) => <li>{d}</li>)}</ul>
           </div>
         </div>
@@ -67,7 +30,7 @@ import { YEARS, BRANCHES, DOCUMENTS } from '../lib/company';
 
       <div class="ab__cta">
         <a class="btn btn-gold" href="/numbers">تصفّح الأرقام المميزة</a>
-        <a class="btn btn-glass" href="/contact">تواصل معنا</a>
+        <a class="btn btn-glass" href={FACEBOOK} target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
       </div>
     </div>
   </section>

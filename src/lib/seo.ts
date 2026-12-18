@@ -14,9 +14,9 @@ export const COMPANY = {
   // the registered English name, the name under the logo, and how people write the company's name when they search
   alternateName: ['عالم الارقام المميزة', 'عالم الأرقام'],
   description: 'شركة عراقية متخصصة ببيع أرقام آسياسيل المميزة، ووكيل معتمد لآسياسيل.',
-  phone: '', // TODO: new company's phone
-  email: '', // TODO: new company's email
-  facebook: '', // TODO: new company's Facebook page
+  phone: '+9647711667730',
+  email: 'taheerfakree12@gmail.com',
+  facebook: 'https://www.facebook.com/61570230481462',
   city: 'بغداد',
 };
 

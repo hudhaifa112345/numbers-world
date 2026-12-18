@@ -6,25 +6,15 @@ export type Tag = 'VIP' | 'VVIP';
 export interface Range { from: number; to: number; tag?: Tag }
 const line = (from: number, to = from, tag?: Tag): Range => ({ from: from * 1000, to: to * 1000, tag });
 
+// Huthaifa, 18 Dec: only the heavy prices, a short list (no 13 million). Every line shows even before it has numbers.
 export const NUMBERS_LIST: Range[] = [
-  line(75), line(150, 200), line(250), line(300), line(350), line(400), line(450), line(500), line(550),
-  line(600, 750), line(850), line(900, 1250), line(1500), line(1750, 2000), line(2500, 2500, 'VIP'), line(13000, 13000, 'VVIP'),
+  line(1000), line(1500), line(1800), line(2000), line(2500, 2500, 'VIP'), line(3000, 3000, 'VIP'),
 ];
 
-/** what comes free with a number, by the mark of its line: 2.5 million (VIP) half a year, 13 million (VVIP) a year */
+/** what comes free with a number, by the mark of its line. None yet: the old gift offers belonged to another company;
+    fill this only with the company's own offers. */
 export interface Gift { what: string; detail: string }
-export const GIFTS: Partial<Record<Tag, Gift[]>> = {
-  VIP: [
-    { what: 'إنترنت مفتوح', detail: 'لمدة نصف سنة' },
-    { what: 'رصيد 720,000 د.ع', detail: 'لكل الشبكات' },
-    { what: '1,200 رسالة', detail: 'لكل الشبكات' },
-  ],
-  VVIP: [
-    { what: 'إنترنت مفتوح', detail: 'طوال السنة' },
-    { what: 'رصيد 1,440,000 د.ع', detail: 'لكل الشبكات' },
-    { what: '2,400 رسالة', detail: 'لكل الشبكات' },
-  ],
-};
+export const GIFTS: Partial<Record<Tag, Gift[]>> = {};
 
 /** the line a price belongs to, or a line of its own */
 export const placeOf = (price: number, list: Range[]): Range =>

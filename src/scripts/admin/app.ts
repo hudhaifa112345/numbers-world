@@ -32,7 +32,7 @@ async function route() {
   if (current !== key) window.scrollTo(0, 0);
   current = key;
   title.textContent = r.title;
-  document.title = `${r.title} · لوحة عالم الأرقام`;
+  document.title = `${r.title} · لوحة عالم الأرقام المميزة`;
   back.hidden = !r.back;
   back.onclick = r.back ? () => { location.hash = r.back!; } : null;
   tabs.forEach((t) => (t.dataset.tab === r.tab ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current')));

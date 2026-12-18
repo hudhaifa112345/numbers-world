@@ -5,7 +5,7 @@
 // and the way back to the numbers.
 import Layout from '../layouts/Layout.astro';
 import SimCard from '../components/SimCard.astro';
-import { all, priceOf, groups, WHATSAPP } from '../lib/numbers';
+import { all, TEMPLATE_NUM, priceOf, groups, WHATSAPP } from '../lib/numbers';
 
 const ST: Record<string, string> = { available: 'a', reserved: 'r', sold: 's' };
 const data = all.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.msisdn).join('.')].join('|')).join(';');
@@ -40,7 +40,7 @@ const data = all.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.
     </div>
   </section>
   <!-- loads the card styles for the cards drawn below -->
-  <template><SimCard n={all[0]} /></template>
+  <template><SimCard n={TEMPLATE_NUM} /></template>
 </Layout>
 
 <script>

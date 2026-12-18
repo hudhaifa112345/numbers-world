@@ -1,13 +1,13 @@
 {
-  "name": "لوحة عالم الأرقام",
-  "short_name": "لوحة عالم الأرقام",
+  "name": "لوحة عالم الأرقام المميزة",
+  "short_name": "عالم الأرقام",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/admin",
   "scope": "/admin",
   "display": "standalone",
-  "background_color": "#05070D",
-  "theme_color": "#070A12",
+  "background_color": "#F7F4F4",
+  "theme_color": "#E82228",
   "icons": [
     { "src": "/brand/admin-icon.png", "sizes": "180x180", "type": "image/png" },
     { "src": "/brand/admin-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

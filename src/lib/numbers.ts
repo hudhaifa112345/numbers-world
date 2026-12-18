@@ -1,4 +1,5 @@
 // Built from Supabase by scripts/pull-data.ts before every build (src/data/numbers.json is the saved snapshot).
+import { PHONE_INTL, PHONE_LOCAL } from './company';
 import data from '../data/numbers.json';
 import { fmt, groups, shape } from './display';
 import { ON_REQUEST } from './price';
@@ -14,14 +15,17 @@ export interface Num {
 }
 
 export const all = data.numbers as Num[];
+/** the card that client-side lists copy as a template; a stand-in while the site has no numbers yet */
+export const TEMPLATE_NUM: Num = all[0] ?? { id: 'template', msisdn: '07700000000', network: 'asiacell', price: null, priceOnRequest: true,
+  pattern: 'regular', hl: null, status: 'available', isNew: false, featured: false, featuredOrder: null };
 
 /** order number from the settings row in Supabase (dashboard-editable in phase 5); fallback = the agreed number */
-export const WHATSAPP: string = (data as { settings?: { whatsapp?: string } }).settings?.whatsapp ?? '' /* TODO: the new company's WhatsApp, 964XXXXXXXXXX */;
+export const WHATSAPP: string = (data as { settings?: { whatsapp?: string } }).settings?.whatsapp || PHONE_INTL;
 
 /** ONE count of numbers for the whole site, rounded down to the hundred: "+900" (owner: never several different counts) */
 export const COUNT_ROUND = Math.floor((data.numbers as unknown[]).length / 100) * 100;
 export const COUNT_LABEL = `+${COUNT_ROUND}`;
-export const PHONE_DISPLAY = ''; // TODO: the new company's phone
+export const PHONE_DISPLAY = PHONE_LOCAL;
 
 
 export const STATUS: Record<Status, { word: string; detail: string; cls: string }> = {
@@ -134,6 +138,8 @@ function byPrice(list: Num[]): Num[] {
     (without «السعر عند الطلب»), the sections of /numbers and the list pages */
 export const BANDS: Band[] = (() => {
   const found = new Map<string, { r: Range | null; list: Num[] }>();
+  // every line of the price list is a section even while it has no numbers (Huthaifa, 18 Dec: prices first)
+  for (const r of NUMBERS_LIST) found.set(rangeKey(r), { r, list: [] });
   for (const n of byPrice(all)) {
     const p = priceOf(n), r = p == null ? null : placeOf(p, NUMBERS_LIST), key = r ? rangeKey(r) : 'ask';
     (found.get(key) ?? found.set(key, { r, list: [] }).get(key)!).list.push(n);

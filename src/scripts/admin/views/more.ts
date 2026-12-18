@@ -74,7 +74,7 @@ export function featuredView(root: HTMLElement) {
 export function settingsView(root: HTMLElement) {
   const st = store.data.settings;
   const wa = h('input', { class: 'input num', type: 'tel', inputmode: 'tel', dir: 'ltr', autocomplete: 'off', maxlength: '20', 'aria-label': 'رقم الواتساب' });
-  wa.value = st ? waLocal(st.whatsapp) : '';
+  wa.value = st ? waLocal(st.whatsapp) : '07711667730';
   const days = h('input', { class: 'input num', type: 'text', inputmode: 'numeric', maxlength: '2', dir: 'ltr', autocomplete: 'off', 'aria-label': 'أيام «وصل حديثاً»' });
   days.value = String(st?.new_days ?? 14);
   const save = h('button', { class: 'btn btn--gold btn--block', type: 'button' }, 'احفظ الإعدادات');
@@ -101,7 +101,7 @@ interface LogRow { id: number; actor_email: string | null; action: string; table
 
 const priceWord = (d: Record<string, unknown> | null) => !d ? '—' : d.price_on_request ? 'عند الطلب' : typeof d.price === 'number' ? iqd(d.price) : 'بلا سعر';
 function describe(r: LogRow): string {
-  const num = r.msisdn ? `⁦${fmt(r.msisdn)}⁩` : '';
+  const num = r.msisdn ? `⁦${fmt(r.msisdn)}⁩` : '07711667730';
   const o = r.old_data ?? {}, n = r.new_data ?? {};
   if (r.table_name === 'numbers') {
     if (r.action === 'insert') return `أضاف الرقم ${num}`;
