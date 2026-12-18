@@ -139,7 +139,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* scroll progress: tells people there is more below */
 .progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 3px; pointer-events: none; }
-.progress i { display: block; height: 100%; background: linear-gradient(270deg, #E3C26F, #1A1815 50%, #000000); transform: scaleX(0); transform-origin: right center; }
+.progress i { display: block; height: 100%; background: linear-gradient(270deg, #E3C26F, #C9A24A); transform: scaleX(0); transform-origin: right center; }
 
 /* status badge (icon + word), shared */
 .badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border-radius: 999px; font-size: var(--t-small); font-weight: 500; line-height: 1; }

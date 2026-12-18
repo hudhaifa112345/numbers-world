@@ -40,7 +40,7 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
   .plist__photo { position: absolute; inset: -4%; background: url("/bg/blur-gold-landscape.webp") center / cover no-repeat; animation: plist-breathe 22s var(--ease-io) infinite alternate; }
   @media (max-width: 900px), (orientation: portrait) { .plist__photo { background-image: url("/bg/blur-gold-portrait.webp"); } }
   .plist__sky::after { content: ""; position: absolute; inset: 0; background:
-    linear-gradient(180deg, rgb(11 10 9 / .92) 0%, rgb(11 10 9 / .6) 26%, rgb(11 10 9 / .2) 60%, rgb(11 10 9 / .55) 100%); }
+    linear-gradient(180deg, rgb(11 10 9 / .92) 0%, rgb(11 10 9 / .6) 26%, rgb(11 10 9 / .2) 55%, rgb(11 10 9 / 1) 100%); }
   @keyframes plist-breathe { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.5%, 1%, 0); } }
 
   .plist__in { position: relative; width: min(100% - 2 * var(--gutter), 46rem); margin-inline: auto; padding: calc(var(--top) + 24px) 0 72px; }
