@@ -11,7 +11,7 @@ interface Props {
   /** schema.org nodes for this page (src/lib/seo.ts) */ ld?: object[];
   /** keep this page out of Google even after go-live (404, favourites) */ noindex?: boolean;
 }
-const { title, description = 'عالم الأرقام المميزة، وكيل آسياسيل المعتمد في العراق. تصفّح أرقام آسياسيل المميزة بأسعارها وحالتها، واطلب رقمك عبر واتساب.', page = '', back = page === 'home' ? undefined : '/', og = 'default', ld = [], noindex = false } = Astro.props;
+const { title, description = 'عالم الخطوط المميزة، وكيل آسياسيل المعتمد في العراق. تصفّح أرقام آسياسيل المميزة بأسعارها وحالتها، واطلب رقمك عبر واتساب.', page = '', back = page === 'home' ? undefined : '/', og = 'default', ld = [], noindex = false } = Astro.props;
 // SEO (contract item 15): canonical + share tags on every page. Indexing follows SITE_LIVE in seo.ts.
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', site).href;
@@ -20,7 +20,7 @@ const robots = SITE_LIVE && !noindex ? 'index, follow, max-image-preview:large' 
 // Cloudflare Web Analytics (cookie-free, so no consent banner): the site token comes from the Cloudflare dashboard
 // (PUBLIC_CF_BEACON in .env). Once the company domain is on Cloudflare, its automatic setup can replace this.
 const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
-const full = page === 'home' ? `عالم الأرقام المميزة · ${title}` : `${title} · عالم الأرقام المميزة`;
+const full = page === 'home' ? `عالم الخطوط المميزة · ${title}` : `${title} · عالم الخطوط المميزة`;
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -36,7 +36,7 @@ const full = page === 'home' ? `عالم الأرقام المميزة · ${titl
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="عالم الأرقام المميزة" />
+    <meta property="og:site_name" content="عالم الخطوط المميزة" />
     <meta property="og:locale" content="ar_IQ" />
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />

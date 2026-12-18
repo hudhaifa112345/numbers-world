@@ -7,7 +7,7 @@ import { FACEBOOK, MESSENGER, EMAIL, ADDRESS } from '../lib/company';
 import { organization } from '../lib/seo';
 const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام عليكم، عندي سؤال عن الأرقام المميزة.')}`;
 ---
-<Layout title="تواصل معنا" page="contact" og="contact" ld={[organization(Astro.site!)]} description="تواصل مع عالم الأرقام المميزة عبر واتساب أو الهاتف أو ماسنجر. المحل في بغداد، شارع السعدون.">
+<Layout title="تواصل معنا" page="contact" og="contact" ld={[organization(Astro.site!)]} description="تواصل مع عالم الخطوط المميزة عبر واتساب أو الهاتف أو ماسنجر. المحل في بغداد، شارع السعدون.">
   <section class="ct">
     <div class="wrap">
       <header class="ct__head">
@@ -60,7 +60,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
           <li>
             <div class="ch__row">
               <span class="ch__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
-              <span class="ch__text"><b>{ADDRESS}</b><small>الشراء من المحل، ويحضر صاحب الخط بنفسه.</small></span>
+              <span class="ch__text"><b>{ADDRESS}</b><small>توصيل لحد بابك، أو استلام من المحل.</small></span>
             </div>
           </li>
         </ul>
@@ -100,7 +100,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
     a.ch__row:hover .ch__go { color: var(--gold-hi); transform: translateX(-3px); }
   }
   /* 18 Dec: the list of channels comes first on wide screens, the WhatsApp card beside it */
-  @media (min-width: 901px) { .ct__grid .wa { order: 2; position: sticky; top: 110px; } }
+  @media (min-width: 901px) { .ct__grid .wa { order: 2; } }
   @media (max-width: 900px) { .ct__grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .wa__go { justify-self: stretch; } }
 </style>

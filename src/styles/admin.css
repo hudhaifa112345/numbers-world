@@ -1,4 +1,4 @@
-/* ───────── لوحة عالم الأرقام المميزة: the dashboard, in the site's identity (18 Dec): white, Asiacell red for the main
+/* ───────── لوحة عالم الخطوط المميزة: the dashboard, in the site's identity (18 Dec): white, Asiacell red for the main
    button, prices and focus, green/amber/grey = status only, Thmanyah Sans, calm, fast. Mobile first: thumbs, big targets,
    inputs at 16px+ so iPhone never zooms. Hand-written CSS (no Tailwind) to keep the admin bundle small. ───────── */
 @font-face { font-family: "Thmanyah Sans"; src: url("/fonts/thmanyahsans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }

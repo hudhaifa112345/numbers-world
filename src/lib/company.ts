@@ -11,6 +11,8 @@ export const EMAIL = 'taheerfakree12@gmail.com';
 export const FACEBOOK_ID = '61570230481462';
 export const FACEBOOK = `https://www.facebook.com/${FACEBOOK_ID}`;
 export const MESSENGER = `https://m.me/${FACEBOOK_ID}`;
-/** what the buyer brings (their Facebook page: official lines only, the owner of the line comes in person) */
-export const DOCUMENTS = ['المستمسكات الأصلية', 'حضور صاحب الخط بنفسه'];
-export const DOCUMENTS_TEXT = 'المستمسكات الأصلية، ويحضر صاحب الخط بنفسه';
+/** how the number reaches the buyer (Huthaifa, 18 Dec: delivery too) */
+export const RECEIVE = 'نوصل الرقم لحد بابك، أو تستلمه من محلنا ببغداد';
+/** what the buyer shows, with delivery and in the shop alike (official lines only, in the name of the line's owner) */
+export const DOCUMENTS = ['المستمسكات الأصلية لصاحب الخط'];
+export const DOCUMENTS_TEXT = 'المستمسكات الأصلية لصاحب الخط، بالتوصيل أو بالمحل';

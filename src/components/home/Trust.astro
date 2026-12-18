@@ -1,11 +1,12 @@
 ---
 // Home step 3: one short trust line about the agency and how you receive the number,
 // on a solid Asiacell-red band.
-const facts = ['خطوط رسمية فقط', 'أسعار واضحة', 'المحل ببغداد، شارع السعدون'];
+import AsiacellLogo from '../AsiacellLogo.astro';
+const facts = ['خطوط رسمية فقط', 'أسعار واضحة', 'توصيل، أو استلام من محلنا ببغداد'];
 ---
 <section class="trust" aria-labelledby="trust-title">
   <div class="wrap trust__box">
-    <h2 id="trust-title" class="trust__title" data-reveal>عالم الأرقام المميزة، وكيل آسياسيل المعتمد</h2>
+    <h2 id="trust-title" class="trust__title" data-reveal>عالم الخطوط المميزة،<br />وكيل <AsiacellLogo class="trust__logo" /> المعتمد</h2>
     <ul class="trust__facts">
       {facts.map((f, i) => (
         <li data-reveal style={`--d:${.1 + i * .07}s`}>
@@ -17,6 +18,8 @@ const facts = ['خطوط رسمية فقط', 'أسعار واضحة', 'المح�
 </section>
 
 <style is:global>
+  /* the Asiacell mark in the title, white like the words around it, sitting on their baseline */
+  .trust__logo { height: 1.25em; margin-inline: .12em; vertical-align: -.28em; color: currentColor; }
   /* a deep Asiacell-red gradient laid over the blurred red photo, with one soft glow drifting through it */
   .trust { position: relative; isolation: isolate; padding: clamp(84px, 12vh, 128px) 0; overflow: hidden; color: #FFFFFF;
     background: linear-gradient(135deg, rgb(242 60 65 / .93) 0%, rgb(232 34 40 / .94) 45%, rgb(140 12 17 / .96) 100%), url("/bg/blur-red-landscape.webp") center / cover; }

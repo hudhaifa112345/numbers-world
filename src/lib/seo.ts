@@ -10,9 +10,9 @@ import { fmt, ON_REQUEST, priceOf, STATUS } from './numbers';
 export const SITE_LIVE = false; // NEW SITE: closed to Google until its own launch
 
 export const COMPANY = {
-  name: 'عالم الأرقام المميزة',
+  name: 'عالم الخطوط المميزة',
   // the registered English name, the name under the logo, and how people write the company's name when they search
-  alternateName: ['عالم الارقام المميزة', 'عالم الأرقام'],
+  alternateName: ['عالم الارقام المميزة', 'عالم الخطوط'],
   description: 'شركة عراقية متخصصة ببيع أرقام آسياسيل المميزة، ووكيل معتمد لآسياسيل.',
   phone: '+9647711667730',
   email: 'taheerfakree12@gmail.com',

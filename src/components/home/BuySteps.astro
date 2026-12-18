@@ -1,10 +1,10 @@
 ---
 // Home: how buying works, three steps on one line joined by a red thread (the order matters, so the steps are numbered).
-import { ADDRESS, DOCUMENTS_TEXT } from '../../lib/company';
+import { RECEIVE } from '../../lib/company';
 const steps = [
   { t: 'اختار رقمك', d: 'من الأسعار أو من صفحة البحث، واحفظ اللي يعجبك بالمفضلات.' },
   { t: 'راسلنا على واتساب', d: 'من صفحة الرقم ضغطة وحدة، توصلنا رسالة بالرقم وسعره.' },
-  { t: 'استلمه من المحل', d: `${ADDRESS}. نحتاج ${DOCUMENTS_TEXT}.` },
+  { t: 'يوصلك الرقم', d: `${RECEIVE}. نحتاج المستمسكات الأصلية لصاحب الخط.` },
 ];
 ---
 <section class="steps" aria-labelledby="steps-t">

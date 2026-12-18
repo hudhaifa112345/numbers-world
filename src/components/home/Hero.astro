@@ -1,26 +1,18 @@
 ---
-// Home hero (18 Dec, Huthaifa: «the site is too close to the old one, change the hero»). A split screen: the promise and
-// the two ways in on one side; on the other a red «plate» where the last four digits of an Asiacell number roll from one
-// pattern to the next (repeated, sequence, a year …). The middle digits are masked, so the plate never shows a real
-// person's number. The roll is the page's one authored motion; with reduced motion the plate stays on 7777.
+// Home hero (18 Dec). The promise and the two ways in on one side; on the other a still, simple SIM card in Asiacell
+// red with the Asiacell mark, a chip and the company name, laid over a white card behind it for depth (Huthaifa: the
+// card simple and pretty, no changing digits). The only motion: the cards settle in once, and lift a little on hover.
 import { BANDS, PHONE_DISPLAY, WHATSAPP } from '../../lib/numbers';
 import { say } from '../../lib/bands';
+import AsiacellLogo from '../AsiacellLogo.astro';
 const lines = BANDS.filter((b) => b.key !== 'ask');
 const lo = say(Math.min(...lines.map((b) => Number(b.key.split('-')[1]) * 1000)));
-const PATTERNS = [
-  { d: '7777', name: 'رقم يتكرر' },
-  { d: '1234', name: 'تسلسل' },
-  { d: '2020', name: 'سنة تحبها' },
-  { d: '0000', name: 'أصفار' },
-  { d: '5151', name: 'مزدوج' },
-  { d: '9999', name: 'رقم يتكرر' },
-];
 ---
 <section class="hero" aria-labelledby="hero-t">
   <div class="hero__in">
     <div class="hero__copy">
       <h1 class="hero__t" id="hero-t">رقم يشبهك،<br /><span>ينحفظ من أول مرة.</span></h1>
-      <p class="hero__sub">أرقام آسياسيل المميزة بأسعار مكتوبة وواضحة، تبدي من {lo} دينار. خطوط رسمية، والشراء من محلنا ببغداد.</p>
+      <p class="hero__sub">أرقام آسياسيل المميزة بأسعار مكتوبة وواضحة، تبدي من {lo} دينار. خطوط رسمية، نوصلها إلك أو تستلمها من محلنا ببغداد.</p>
       <div class="hero__cta">
         <a class="btn btn-gold hero__go" href="#prices">شوف الأسعار</a>
         <a class="btn btn-glass hero__go" href="/search">دوّر على نمط رقم</a>
@@ -31,53 +23,28 @@ const PATTERNS = [
       </a>
     </div>
 
-    <div class="plate__wrap"><div class="plate" data-plate data-patterns={JSON.stringify(PATTERNS)}>
-      <div class="plate__top">
-        <svg class="plate__chip" viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" width="38" height="28" rx="6"/><path d="M1 11h11M1 19h11M28 11h11M28 19h11M12 1v28M28 1v28M12 15h16"/></svg>
-        <span class="plate__net">آسياسيل · 077</span>
+    <div class="sims" aria-hidden="true">
+      <div class="sim-back"></div>
+      <div class="sim-card">
+        <div class="sim-card__top">
+          <AsiacellLogo class="sim-card__logo" />
+          <span class="sim-card__tag">خط رسمي</span>
+        </div>
+        <svg class="sim-card__chip" viewBox="0 0 64 48"><rect x="1" y="1" width="62" height="46" rx="9"/><path d="M1 16h18M1 32h18M45 16h18M45 32h18M19 1v46M45 1v46M19 24h26"/></svg>
+        <div class="sim-card__foot">
+          <span class="sim-card__name">عالم الخطوط المميزة</span>
+          <span class="sim-card__note">أرقام مميزة · بغداد</span>
+        </div>
       </div>
-      <p class="plate__num" aria-hidden="true">
-        <span class="plate__mask">077<i></i><i></i><i></i><i></i></span>
-        <span class="plate__roll" data-roll>{PATTERNS[0].d.split('').map((c) => (
-          <span class="odo"><span class="odo__col" style={`--v:${c}`}>{[0,1,2,3,4,5,6,7,8,9].map((n) => <span>{n}</span>)}</span></span>
-        ))}</span>
-      </p>
-      <p class="sr-only">مثال على نمط رقم مميز: آخر أربع أرقام {PATTERNS[0].d}.</p>
-      <div class="plate__foot">
-        <span class="plate__name" data-name>{PATTERNS[0].name}</span>
-        <a class="plate__link" href="/search">دوّر على نمطك
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </div></div>
+    </div>
   </div>
 </section>
 
-<script>
-  const plate = document.querySelector<HTMLElement>('[data-plate]');
-  if (plate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const list: { d: string; name: string }[] = JSON.parse(plate.dataset.patterns || '[]');
-    const cols = [...plate.querySelectorAll<HTMLElement>('.odo__col')];
-    const name = plate.querySelector<HTMLElement>('[data-name]')!;
-    let i = 0, timer = 0;
-    const step = () => {
-      i = (i + 1) % list.length;
-      const p = list[i];
-      cols.forEach((c, k) => { c.style.transitionDelay = `${k * 90}ms`; c.style.setProperty('--v', p.d[k]); });
-      name.classList.add('is-out');
-      setTimeout(() => { name.textContent = p.name; name.classList.remove('is-out'); }, 260);
-    };
-    const start = () => { if (!timer) timer = window.setInterval(step, 2600); };
-    const stop = () => { clearInterval(timer); timer = 0; };
-    new IntersectionObserver(([e]) => (e.isIntersecting && !document.hidden ? start() : stop())).observe(plate);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-  }
-</script>
 
 <style is:global>
   .hero { position: relative; isolation: isolate; overflow: clip; --top: 80px; }
   @media (max-width: 1120px) { .hero { --top: 116px; } }
-  /* two soft red lights behind the plate, nothing else: the plate carries the colour */
+  /* one soft red light behind the cards */
   .hero::before { content: ""; position: absolute; inset: -10% auto auto -15vw; width: 70vw; height: 100%; z-index: -1; pointer-events: none;
     background: radial-gradient(closest-side, rgb(232 34 40 / .16), transparent 70%); }
   .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
@@ -94,37 +61,29 @@ const PATTERNS = [
   .hero__call svg { width: 20px; fill: none; stroke: var(--red); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .hero__call b { color: var(--ink); font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; letter-spacing: .03em; }
 
-  /* the plate: Asiacell red over the blurred photo, a chip, the rolling number */
-  .plate__wrap { container-type: inline-size; min-width: 0; }
-  .plate { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: clamp(22px, 4vw, 40px); padding: clamp(24px, 3.4vw, 40px); border-radius: 32px; color: #FFFFFF;
-    background: linear-gradient(140deg, rgb(242 60 65 / .94), rgb(232 34 40 / .9) 45%, rgb(140 10 15 / .96)), url("/bg/blur-red-portrait.webp") center / cover;
-    box-shadow: 0 2px 4px rgb(120 10 14 / .12), 0 40px 80px -36px rgb(163 15 20 / .75); transform: rotate(-2deg); animation: plate-in 1s var(--ease-out) both; }
-  .plate::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .16) 50%, transparent 60%) 0 0 / 250% 100%; animation: plate-sheen 6s var(--ease-io) infinite; }
-  .plate::after { content: ""; position: absolute; width: 340px; height: 340px; inset: auto -120px -160px auto; z-index: -1; border-radius: 50%; border: 1px solid rgb(255 255 255 / .18); box-shadow: 0 0 0 46px rgb(255 255 255 / .04), 0 0 0 92px rgb(255 255 255 / .03); }
-  @keyframes plate-in { from { opacity: 0; transform: rotate(-6deg) translateY(30px) scale(.96); } }
-  @keyframes plate-sheen { 0%, 60% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
-  .plate__top { display: flex; align-items: center; justify-content: space-between; }
-  .plate__chip { width: 52px; fill: rgb(255 255 255 / .2); stroke: rgb(255 255 255 / .75); stroke-width: 1.4; }
-  .plate__net { font-size: .95rem; font-weight: 700; opacity: .9; }
-  .plate__num { margin: 0; direction: ltr; display: flex; align-items: baseline; justify-content: center; gap: .3em; font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; font-weight: 700; line-height: 1; white-space: nowrap; }
-  .plate__mask { display: inline-flex; align-items: center; gap: .18em; font-size: 8.5cqi; opacity: .75; letter-spacing: .04em; }
-  .plate__mask i { width: .42em; height: .42em; border-radius: 50%; background: currentColor; opacity: .8; }
-  .plate__mask i:first-of-type { margin-inline-start: .3em; }
-  .plate__roll { display: inline-flex; font-size: 19cqi; }
-  .odo { display: inline-block; height: 1.1em; overflow: hidden; }
-  .odo__col { display: flex; flex-direction: column; transform: translateY(calc(var(--v) * -1.1em)); transition: transform 900ms cubic-bezier(.16, 1, .3, 1); }
-  .odo__col span { height: 1.1em; line-height: 1.1em; text-align: center; }
-  .plate__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .plate__name { padding: 7px 14px; border-radius: 999px; font-weight: 700; background: rgb(255 255 255 / .18); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); transition: opacity 240ms ease, transform 240ms var(--ease-out); }
-  .plate__name.is-out { opacity: 0; transform: translateY(6px); }
-  .plate__link { display: inline-flex; align-items: center; gap: 6px; padding: 10px 4px; font-weight: 700; color: #FFFFFF; }
-  .plate__link svg { width: 18px; transition: transform 300ms var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .plate__link:hover svg { transform: translateX(-4px); } .plate { transition: transform 500ms var(--ease-out); } .plate:hover { transform: rotate(0deg) translateY(-4px); } }
+  /* the cards: a white one behind, tilted, and the red SIM in front. A SIM's cut corner (top-left), drawn with clip-path. */
+  .sims { position: relative; width: min(100%, 460px); margin-inline: auto; aspect-ratio: 1.586; animation: sims-in 900ms var(--ease-out) both; }
+  .sim-back, .sim-card { position: absolute; inset: 0; border-radius: 26px; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 22%); }
+  .sim-back { background: linear-gradient(150deg, #FFFFFF, #F4ECEC); box-shadow: inset 0 0 0 1px var(--line); transform: rotate(-7deg) translate(-7%, 4%); filter: drop-shadow(0 20px 30px rgb(120 10 14 / .12)); }
+  .sim-card { display: flex; flex-direction: column; justify-content: space-between; padding: 7% 8%; color: #FFFFFF;
+    background: radial-gradient(120% 90% at 85% 0%, rgb(255 255 255 / .22), transparent 55%), linear-gradient(150deg, #F2363C 0%, #E82228 45%, #B3121A 100%);
+    transition: transform 500ms var(--ease-out); }
+  .sims { filter: drop-shadow(0 30px 40px rgb(163 15 20 / .35)); }
+  .sim-card__top { display: flex; align-items: center; justify-content: space-between; }
+  .sim-card__logo { height: clamp(46px, 15cqi, 72px); color: #FFFFFF; }
+  .sim-card__tag { padding: 6px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); }
+  .sim-card__chip { width: 22%; fill: rgb(255 255 255 / .9); stroke: #C8181E; stroke-width: 1.6; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgb(90 0 5 / .3)); }
+  .sim-card__foot { display: grid; gap: 4px; }
+  .sim-card__name { font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: clamp(1.3rem, 6.4cqi, 2rem); font-weight: 700; line-height: 1.2; }
+  .sim-card__note { font-size: .92rem; color: rgb(255 255 255 / .82); }
+  .sims { container-type: inline-size; }
+  @keyframes sims-in { from { opacity: 0; transform: translateY(24px); } }
+  @media (hover: hover) and (pointer: fine) { .sims:hover .sim-card { transform: translateY(-6px) rotate(1deg); } }
 
   @media (max-width: 900px) {
     .hero__in { grid-template-columns: minmax(0, 1fr); padding-top: calc(var(--top) + 20px); gap: 40px; }
-    .plate { transform: rotate(-1.5deg); }
+    .sims { width: min(92%, 420px); margin-top: 8px; }
     .hero__go { flex: 1 1 auto; }
   }
-  @media (prefers-reduced-motion: reduce) { .plate, .plate::before { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .sims { animation: none; } }
 </style>

@@ -3,7 +3,7 @@
 interface Props { number?: string; class?: string; id?: string }
 const { number = '0786 999 2222', class: cls = '', id = 'sa' } = Astro.props;
 ---
-<svg class:list={['simart', cls]} viewBox="0 0 340 214" role="img" aria-label={`شريحة عالم الأرقام المميزة بالرقم ${number}`}>
+<svg class:list={['simart', cls]} viewBox="0 0 340 214" role="img" aria-label={`شريحة عالم الخطوط المميزة بالرقم ${number}`}>
   <defs>
     <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F7A9AB"/><stop offset=".28" stop-color="#E82228"/><stop offset=".55" stop-color="#B5141A"/><stop offset=".78" stop-color="#F0464B"/><stop offset="1" stop-color="#B5141A"/>
@@ -28,7 +28,7 @@ const { number = '0786 999 2222', class: cls = '', id = 'sa' } = Astro.props;
   </g>
   <text x="28" y="176" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="30" letter-spacing="1.2" fill="#FDE3E4" fill-opacity=".55" direction="ltr" style="unicode-bidi:isolate">{number}</text>
   <text x="27" y="175" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="30" letter-spacing="1.2" fill="#7A0C10" direction="ltr" style="unicode-bidi:isolate">{number}</text>
-  <text x="312" y="190" text-anchor="end" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="12" fill="#7A0C10" fill-opacity=".7">عالم الأرقام · آسياسيل</text>
+  <text x="312" y="190" text-anchor="end" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="12" fill="#7A0C10" fill-opacity=".7">عالم الخطوط · آسياسيل</text>
 </svg>
 
 <style is:global>

@@ -22,7 +22,7 @@ const up = step(BANDS[i + 1]), down = step(BANDS[i - 1]);
 const notAvail = list.filter((x) => x.status !== 'available').length;
 import EmptyBand from '../../components/EmptyBand.astro';
 ---
-<Layout title={`أرقام مميزة: ${band.title}`} page="numbers" back="/numbers" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers'], [band.title, `/numbers/${band.key}`]])]} description={`أرقام آسياسيل المميزة لدى عالم الأرقام المميزة، ${band.key === 'ask' ? band.title : `السعر ${band.title}`}. ${list.length} رقم بحالتها الحقيقية.`}>
+<Layout title={`أرقام مميزة: ${band.title}`} page="numbers" back="/numbers" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers'], [band.title, `/numbers/${band.key}`]])]} description={`أرقام آسياسيل المميزة لدى عالم الخطوط المميزة، ${band.key === 'ask' ? band.title : `السعر ${band.title}`}. ${list.length} رقم بحالتها الحقيقية.`}>
   <section class="lp">
     <div class="wrap">
       <nav class="crumbs" aria-label="مسار الصفحة"><a href="/numbers">الأرقام المميزة</a><span aria-hidden="true">/</span><span aria-current="page">{band.label}</span></nav>

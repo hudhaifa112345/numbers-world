@@ -51,7 +51,7 @@ export const priceLabel = (n: Num) => { const p = priceOf(n); return p == null ?
 export const waText = (text: string) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 /** the order message: the number and its price (or «السعر عند الطلب») */
 export function orderMessage(n: Num) {
-  return `السلام عليكم، أريد أطلب الرقم ${fmt(n.msisdn)} (${priceLabel(n)}) من موقع عالم الأرقام المميزة.`;
+  return `السلام عليكم، أريد أطلب الرقم ${fmt(n.msisdn)} (${priceLabel(n)}) من موقع عالم الخطوط المميزة.`;
 }
 
 /** available first, then reserved, then sold (sold stay visible, after the rest) */

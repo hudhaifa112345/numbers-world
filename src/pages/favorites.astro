@@ -10,7 +10,7 @@ import { all, TEMPLATE_NUM, priceOf, groups, WHATSAPP } from '../lib/numbers';
 const ST: Record<string, string> = { available: 'a', reserved: 'r', sold: 's' };
 const data = all.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.msisdn).join('.')].join('|')).join(';');
 ---
-<Layout title="المفضلة" page="favorites" noindex description="الأرقام المميزة التي حفظتها على جهازك من موقع عالم الأرقام المميزة.">
+<Layout title="المفضلة" page="favorites" noindex description="الأرقام المميزة التي حفظتها على جهازك من موقع عالم الخطوط المميزة.">
   <section class="fv">
     <div class="wrap">
       <header class="fv__head">
@@ -84,7 +84,7 @@ const data = all.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.
       count.textContent = String(list.length);
       bar.hidden = list.length === 0;
       empty.hidden = list.length > 0;
-      const text = ['السلام عليكم، شفت هاي الأرقام بموقع عالم الأرقام المميزة وأريد أسأل عنها:', ...list.map((x) => `• ${x.g} (${money(x.p)})${x.s === 's' ? ' (مباع)' : x.s === 'r' ? ' (محجوز)' : ''}`)].join('\n');
+      const text = ['السلام عليكم، شفت هاي الأرقام بموقع عالم الخطوط المميزة وأريد أسأل عنها:', ...list.map((x) => `• ${x.g} (${money(x.p)})${x.s === 's' ? ' (مباع)' : x.s === 'r' ? ' (محجوز)' : ''}`)].join('\n');
       send.href = `https://wa.me/${grid.dataset.wa}?text=${encodeURIComponent(text)}`;
       (window as unknown as { syncFavs?: () => void }).syncFavs?.();
     };

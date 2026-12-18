@@ -1,29 +1,28 @@
 ---
-// «من نحن»: short and modest, for a small shop (Huthaifa, 18 Dec). Only what the company itself states on its Facebook
-// page: Baghdad, Al-Saadoun street, Asiacell numbers, official lines only, the owner of the line comes in person.
+// «من نحن»: short and plain (Huthaifa, 18 Dec: modest facts, never the words «a small shop»). Only what the company
+// states: Baghdad, Al-Saadoun street, Asiacell numbers, official lines only, delivery or pickup, original documents.
 import Layout from '../layouts/Layout.astro';
 import { organization, breadcrumbs } from '../lib/seo';
-import { ADDRESS, DOCUMENTS, FACEBOOK } from '../lib/company';
+import { ADDRESS, DOCUMENTS_TEXT, RECEIVE, FACEBOOK } from '../lib/company';
 ---
-<Layout title="من نحن" page="about" og="about" ld={[organization(Astro.site!), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['من نحن', '/about']])]} description="عالم الأرقام المميزة: محل صغير ببغداد، شارع السعدون، يبيع أرقام آسياسيل المميزة بخطوط رسمية وأسعار واضحة.">
+<Layout title="من نحن" page="about" og="about" ld={[organization(Astro.site!), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['من نحن', '/about']])]} description="عالم الخطوط المميزة: أرقام آسياسيل المميزة بخطوط رسمية وأسعار واضحة، من بغداد، شارع السعدون، مع التوصيل.">
   <section class="ab">
     <div class="wrap ab__in">
       <header class="ab__head">
         <h1 class="t-h2">من نحن</h1>
         <p class="ab__intro">
-          <b>عالم الأرقام المميزة</b> محل صغير ببغداد، نبيع <b>أرقام آسياسيل المميزة</b>.
-          نتعامل بالخطوط الرسمية بس، وسعر كل رقم مكتوب بالموقع.
+          <b>عالم الخطوط المميزة</b> متخصصين بـ<b>أرقام آسياسيل المميزة</b>، من بغداد.
+          نتعامل بالخطوط الرسمية بس، وسعر كل رقم مكتوب بالموقع قبل لا تسأل.
         </p>
       </header>
 
       <section class="ab__sec" aria-labelledby="visit">
-        <h2 id="visit" class="ab__h2">قبل لا تجينا</h2>
+        <h2 id="visit" class="ab__h2">شلون يوصلك الرقم</h2>
         <div class="docs">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.4-1.5 1.4-2.2 2.7-2.2s2.3.7 2.7 2.2M14 10h4M14 14h4"/></svg>
           <div>
-            <h3>{ADDRESS}</h3>
-            <p>الشراء من المحل. حتى نكمل شراء الرقم نحتاج:</p>
-            <ul role="list">{DOCUMENTS.map((d) => <li>{d}</li>)}</ul>
+            <h3>{RECEIVE}.</h3>
+            <p>محلنا: {ADDRESS}. وبالحالتين نحتاج {DOCUMENTS_TEXT.split('،')[0]}، لأن كل خطوطنا رسمية.</p>
           </div>
         </div>
       </section>

@@ -31,7 +31,7 @@ export async function draw(d: ShareData): Promise<Blob> {
   c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   // logo + name
   try { /* no logo on the new site */ } catch { /* the name still shows */ }
-  c.fillStyle = '#131011'; c.font = '700 64px "Thmanyah Serif Display", "Thmanyah Sans"'; c.fillText('عالم الأرقام المميزة', W / 2, 440);
+  c.fillStyle = '#131011'; c.font = '700 64px "Thmanyah Serif Display", "Thmanyah Sans"'; c.fillText('عالم الخطوط المميزة', W / 2, 440);
   c.fillStyle = '#E82228'; c.font = '500 38px "Thmanyah Sans"'; c.fillText('أرقام آسياسيل المميزة', W / 2, 496);
 
   // the number, groups with gold dots, as wide as fits
@@ -54,7 +54,7 @@ export async function draw(d: ShareData): Promise<Blob> {
   c.fillStyle = '#4F4446'; c.font = '500 34px "Thmanyah Sans"'; c.fillText(d.status, W / 2, 1060);
 
   // where to get it
-  c.fillStyle = '#7F6C6F'; c.font = '500 32px "Thmanyah Sans"'; c.fillText('اطلبه من موقع عالم الأرقام المميزة أو على واتساب', W / 2, 1230);
+  c.fillStyle = '#7F6C6F'; c.font = '500 32px "Thmanyah Sans"'; c.fillText('اطلبه من موقع عالم الخطوط المميزة أو على واتساب', W / 2, 1230);
   return new Promise((ok) => cv.toBlob((b) => ok(b!), 'image/png'));
 }
 
@@ -70,7 +70,7 @@ export function initShare() {
         const file = new File([blob], `numbers-world-${d.m}.png`, { type: 'image/png' });
         const nav = navigator as Navigator & { canShare?: (x: object) => boolean };
         if (nav.canShare?.({ files: [file] })) {
-          await navigator.share({ files: [file], title: `الرقم ${d.g}`, text: `رقم آسياسيل مميز ${d.g} من عالم الأرقام المميزة: ${location.href}` }).catch(() => {});
+          await navigator.share({ files: [file], title: `الرقم ${d.g}`, text: `رقم آسياسيل مميز ${d.g} من عالم الخطوط المميزة: ${location.href}` }).catch(() => {});
         } else {
           const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
           setTimeout(() => URL.revokeObjectURL(a.href), 4000);

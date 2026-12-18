@@ -1,4 +1,4 @@
--- عالم الأرقام المميزة: data model (copied from the base project, 18 Dec 2026)
+-- عالم الخطوط المميزة: data model (copied from the base project, 18 Dec 2026)
 -- Security items 2, 8, 27, 28: RLS on every table from the moment it is created; visitors read only
 -- what the public site shows; every write needs the admin role (set in auth app_metadata, which only the
 -- service role / SQL can change, never the user). Admin edits are logged by a trigger (item 7).

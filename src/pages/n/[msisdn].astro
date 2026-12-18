@@ -38,7 +38,7 @@ const sh = shape(n.msisdn);
 const similar = [...pool.filter((x) => shape(x.msisdn) === sh), ...pool.filter((x) => shape(x.msisdn) !== sh)].slice(0, 4);
 const share = JSON.stringify({ m: n.msisdn, g: g.join('.'), price: priceLabel(n), status: st.word });
 ---
-<Layout title={`الرقم ${shown}`} page="numbers" back={band ? `/numbers/${band.key}` : '/numbers'} og="numbers" ld={[product(Astro.site!, n), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers'], ...(band ? [[band.title, `/numbers/${band.key}`] as [string, string]] : []), [shown, `/n/${n.msisdn}`]])]} description={`رقم آسياسيل المميز ${shown} لدى عالم الأرقام المميزة، ${realPrice(n) == null ? seoPriceLabel(n) : `السعر ${seoPriceLabel(n)}`}. الحالة: ${st.word}. اطلبه عبر واتساب.`}>
+<Layout title={`الرقم ${shown}`} page="numbers" back={band ? `/numbers/${band.key}` : '/numbers'} og="numbers" ld={[product(Astro.site!, n), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers'], ...(band ? [[band.title, `/numbers/${band.key}`] as [string, string]] : []), [shown, `/n/${n.msisdn}`]])]} description={`رقم آسياسيل المميز ${shown} لدى عالم الخطوط المميزة، ${realPrice(n) == null ? seoPriceLabel(n) : `السعر ${seoPriceLabel(n)}`}. الحالة: ${st.word}. اطلبه عبر واتساب.`}>
   <section class="np1" data-view={n.msisdn}>
     <div class="wrap">
       <nav class="crumbs" aria-label="مسار الصفحة">
