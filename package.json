@@ -11,7 +11,7 @@
     "build:offline": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/*.test.ts\"",
     "import:numbers": "node scripts/import.ts numbers",
     "dev:worker": "wrangler dev --port 8790"
   },
