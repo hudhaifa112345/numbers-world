@@ -22,17 +22,17 @@ export async function draw(d: ShareData): Promise<Blob> {
   const c = cv.getContext('2d')!;
   // background: deep space with a blue glow top-right and a warm one bottom-left
   c.fillStyle = '#F4F2F2'; c.fillRect(0, 0, W, H);
-  let g = c.createRadialGradient(W * .85, H * .1, 0, W * .85, H * .1, W * .9); g.addColorStop(0, 'rgb(232 34 40 / .32)'); g.addColorStop(1, 'rgb(232 34 40 / 0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  g = c.createRadialGradient(W * .1, H * .95, 0, W * .1, H * .95, W * .8); g.addColorStop(0, 'rgb(232 34 40 / .18)'); g.addColorStop(1, 'rgb(232 34 40 / 0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  let g = c.createRadialGradient(W * .85, H * .1, 0, W * .85, H * .1, W * .9); g.addColorStop(0, 'rgb(190 150 62 / .32)'); g.addColorStop(1, 'rgb(190 150 62 / 0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(W * .1, H * .95, 0, W * .1, H * .95, W * .8); g.addColorStop(0, 'rgb(190 150 62 / .18)'); g.addColorStop(1, 'rgb(190 150 62 / 0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
   // gold frame
-  const fg = c.createLinearGradient(0, 0, W, H); fg.addColorStop(0, '#F7A9AB'); fg.addColorStop(.35, '#E82228'); fg.addColorStop(.65, 'rgb(232 34 40 / .5)'); fg.addColorStop(1, '#F0464B');
+  const fg = c.createLinearGradient(0, 0, W, H); fg.addColorStop(0, '#EBD69E'); fg.addColorStop(.35, '#1A1815'); fg.addColorStop(.65, 'rgb(190 150 62 / .5)'); fg.addColorStop(1, '#2E2A24');
   roundRect(c, 40, 40, W - 80, H - 80, 48); c.lineWidth = 3; c.strokeStyle = fg; c.stroke();
 
   c.direction = 'rtl'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   // logo + name
   try { /* no logo on the new site */ } catch { /* the name still shows */ }
   c.fillStyle = '#131011'; c.font = '700 64px "Thmanyah Serif Display", "Thmanyah Sans"'; c.fillText('عالم الخطوط المميزة', W / 2, 440);
-  c.fillStyle = '#E82228'; c.font = '500 38px "Thmanyah Sans"'; c.fillText('أرقام آسياسيل المميزة', W / 2, 496);
+  c.fillStyle = '#1A1815'; c.font = '500 38px "Thmanyah Sans"'; c.fillText('أرقام آسياسيل المميزة', W / 2, 496);
 
   // the number, groups with gold dots, as wide as fits
   c.direction = 'ltr';
@@ -43,14 +43,14 @@ export async function draw(d: ShareData): Promise<Blob> {
   let x = (W - width()) / 2; const y = 790;
   c.textAlign = 'left';
   parts.forEach((p, i) => {
-    if (i) { c.fillStyle = '#E82228'; c.fillText('.', x + size * .04, y); x += size * .32; }
-    c.fillStyle = '#FDE3E4'; c.fillText(p, x, y); x += c.measureText(p).width;
+    if (i) { c.fillStyle = '#1A1815'; c.fillText('.', x + size * .04, y); x += size * .32; }
+    c.fillStyle = '#F7F0DF'; c.fillText(p, x, y); x += c.measureText(p).width;
   });
 
   // price
   c.textAlign = 'center'; c.direction = 'rtl';
-  c.strokeStyle = 'rgb(232 34 40 / .35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 220, 890); c.lineTo(W / 2 + 220, 890); c.stroke();
-  c.fillStyle = '#F0464B'; c.font = '700 76px "Thmanyah Sans"'; c.fillText(d.price, W / 2, 1000);
+  c.strokeStyle = 'rgb(190 150 62 / .35)'; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 220, 890); c.lineTo(W / 2 + 220, 890); c.stroke();
+  c.fillStyle = '#2E2A24'; c.font = '700 76px "Thmanyah Sans"'; c.fillText(d.price, W / 2, 1000);
   c.fillStyle = '#4F4446'; c.font = '500 34px "Thmanyah Sans"'; c.fillText(d.status, W / 2, 1060);
 
   // where to get it

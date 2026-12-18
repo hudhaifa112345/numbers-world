@@ -33,12 +33,12 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
   @media (max-width: 1120px) { .plist { --top: 116px; } }
   .plist::after { content: ""; position: absolute; inset: auto 0 0; height: 260px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--bg)); }
 
-  /* the background: a blurred red-and-white photo (Unsplash, public/bg/CREDITS.txt), stuck to the screen while the rows
+  /* the background: a blurred black-and-gold photo (Unsplash, public/bg/CREDITS.txt), stuck to the screen while the rows
      scroll over it, breathing very slowly; a white veil at the top keeps the title readable */
   .plist__bg { position: absolute; inset: 0; z-index: -2; overflow: clip; }
   .plist__sky { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
-  .plist__photo { position: absolute; inset: -4%; background: url("/bg/blur-red-landscape.webp") center / cover no-repeat; animation: plist-breathe 22s var(--ease-io) infinite alternate; }
-  @media (max-width: 900px), (orientation: portrait) { .plist__photo { background-image: url("/bg/blur-red-portrait.webp"); } }
+  .plist__photo { position: absolute; inset: -4%; background: url("/bg/blur-gold-landscape.webp") center / cover no-repeat; animation: plist-breathe 22s var(--ease-io) infinite alternate; }
+  @media (max-width: 900px), (orientation: portrait) { .plist__photo { background-image: url("/bg/blur-gold-portrait.webp"); } }
   .plist__sky::after { content: ""; position: absolute; inset: 0; background:
     linear-gradient(180deg, rgb(255 255 255 / .9) 0%, rgb(255 255 255 / .55) 26%, rgb(255 255 255 / .18) 60%, rgb(255 255 255 / .35) 100%); }
   @keyframes plist-breathe { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-1.5%, 1%, 0); } }
@@ -52,25 +52,25 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
   /* a row: frosted white glass over the photo; a red edge and a light sweep on hover */
   .prow { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 10px 18px 10px 12px; border-radius: 18px;
     background: rgb(255 255 255 / .82); border: 1px solid rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-    box-shadow: 0 1px 2px rgb(120 10 14 / .06), 0 14px 34px -22px rgb(120 10 14 / .45);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 14px 34px -22px rgb(0 0 0 / .45);
     transition: border-color 220ms ease, background-color 220ms ease, box-shadow 260ms ease, transform 160ms var(--ease-out); }
-  .prow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgb(232 34 40 / .10) 50%, transparent 70%); transform: translateX(110%); }
+  .prow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, transparent 30%, rgb(190 150 62 / .10) 50%, transparent 70%); transform: translateX(110%); }
   .prow:active { transform: scale(.985); }
   .prow:focus-visible { border-radius: 18px; }
   .prow__price { min-width: 0; font-size: clamp(1.125rem, 5vw, 1.625rem); font-weight: 700; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; }
   .prow__txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-width: 0; }
   .prow__fig { font-size: .95rem; font-weight: 500; color: var(--ink-2); }
   .prow__fig span { font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; font-weight: 700; color: var(--red); letter-spacing: .02em; }
-  .prow--vip .prow__fig, .prow--vip .prow__fig span { color: rgb(255 255 255 / .9); }
-  .prow__go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: #FFFFFF; background: var(--gold-metal); box-shadow: 0 6px 14px -6px rgb(232 34 40 / .8); }
+  .prow--vip .prow__fig { color: rgb(255 255 255 / .75); } .prow--vip .prow__fig span { color: #E3C26F; }
+  .prow__go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--gold-ink); background: var(--gold-metal); box-shadow: 0 6px 14px -6px rgb(190 150 62 / .8); }
   .prow__go svg { width: 19px; height: 19px; transition: transform 300ms var(--ease-out); }
   /* VIP and VVIP: a deep red gradient with a slow light passing across it, white type */
-  .prow--vip { border-color: transparent; background: linear-gradient(120deg, #F23C41 0%, #E82228 42%, #A30F14 100%); box-shadow: 0 18px 36px -18px rgb(232 34 40 / .85); }
-  .prow--vip::before { background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .28) 50%, transparent 65%); animation: prow-shine 4.8s var(--ease-io) infinite; }
+  .prow--vip { border-color: transparent; background: linear-gradient(120deg, #2E2A24 0%, #1A1815 42%, #000000 100%); box-shadow: 0 18px 36px -18px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(227 194 111 / .35); }
+  .prow--vip::before { background: linear-gradient(100deg, transparent 35%, rgb(227 194 111 / .22) 50%, transparent 65%); animation: prow-shine 4.8s var(--ease-io) infinite; }
   .prow--vip + li .prow--vip::before, li + li .prow--vip::before { animation-delay: 1.2s; }
   .prow--vip .prow__price { color: #FFFFFF; }
-  .prow--vip .prow__go { background: #FFFFFF; color: var(--red); box-shadow: none; }
-  .prow--vip .vtag { background: #FFFFFF; color: var(--red); }
+  .prow--vip .prow__go { background: var(--gold-metal); color: var(--gold-ink); box-shadow: none; }
+  .prow--vip .vtag { background: var(--gold-metal); color: var(--gold-ink); }
   @keyframes prow-shine { 0%, 55% { transform: translateX(110%); } 100% { transform: translateX(-110%); } }
 
   /* the one entrance of the page: the rows rise in, one after the other */
@@ -78,9 +78,9 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
   @keyframes prow-in { to { opacity: 1; transform: none; } }
 
   @media (hover: hover) and (pointer: fine) {
-    .prow:hover { border-color: rgb(232 34 40 / .55); background: rgb(255 255 255 / .94); box-shadow: 0 1px 2px rgb(120 10 14 / .06), 0 20px 40px -22px rgb(232 34 40 / .6); }
+    .prow:hover { border-color: rgb(190 150 62 / .55); background: rgb(255 255 255 / .94); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 20px 40px -22px rgb(190 150 62 / .6); }
     .prow:not(.prow--vip):hover::before { transform: translateX(-110%); transition: transform 900ms var(--ease-royal); }
-    .prow--vip:hover { background: linear-gradient(120deg, #E82228 0%, #C8181E 50%, #8E0C11 100%); }
+    .prow--vip:hover { background: linear-gradient(120deg, #1A1815 0%, #0E0D0B 50%, #000000 100%); }
     .prow:hover .prow__go svg { transform: translateX(-3px); }
   }
   @media (prefers-reduced-motion: reduce) { .plist__photo, .prow--vip::before { animation: none; } .js .plist__rows > li { opacity: 1; transform: none; animation: none; } }

@@ -26,16 +26,16 @@ const steps = [
   .steps { padding: clamp(56px, 8vh, 96px) 0 clamp(72px, 10vh, 120px); }
   .steps__t { margin-bottom: 40px; }
   .steps__list { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .steps__list::before { content: ""; position: absolute; top: 27px; inset-inline: 28px 28px; height: 2px; border-radius: 2px; background: linear-gradient(270deg, #E82228, rgb(232 34 40 / .15)); }
+  .steps__list::before { content: ""; position: absolute; top: 27px; inset-inline: 28px 28px; height: 2px; border-radius: 2px; background: linear-gradient(270deg, #1A1815, rgb(190 150 62 / .15)); }
   .steps__list li { position: relative; display: grid; gap: 8px; align-content: start; }
   .steps__n { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 50%; font-family: "Rubik Digits", sans-serif; font-size: 1.4rem; font-weight: 700;
     color: var(--red); background: #FFFFFF; box-shadow: inset 0 0 0 2px var(--red), 0 0 0 8px var(--bg); }
-  .steps__list li:first-child .steps__n { color: #FFFFFF; background: var(--gold-metal); box-shadow: 0 0 0 8px var(--bg), 0 12px 24px -10px rgb(232 34 40 / .7); }
+  .steps__list li:first-child .steps__n { color: var(--gold-ink); background: var(--gold-metal); box-shadow: 0 0 0 8px var(--bg), 0 12px 24px -10px rgb(190 150 62 / .7); }
   .steps h3 { margin: 0; font-size: 1.25rem; font-weight: 700; }
   .steps p { margin: 0; color: var(--ink-2); line-height: 1.75; max-width: 22rem; }
   @media (max-width: 760px) {
     .steps__list { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-    .steps__list::before { top: 28px; bottom: 28px; inset-inline: 27px auto; width: 2px; height: auto; background: linear-gradient(180deg, #E82228, rgb(232 34 40 / .15)); }
+    .steps__list::before { top: 28px; bottom: 28px; inset-inline: 27px auto; width: 2px; height: auto; background: linear-gradient(180deg, #1A1815, rgb(190 150 62 / .15)); }
     .steps__list li { grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; }
     .steps__n { grid-row: span 2; margin: 0; }
   }

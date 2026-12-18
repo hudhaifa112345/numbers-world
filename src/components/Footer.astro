@@ -31,13 +31,13 @@ const year = 2026;
 
 <style is:global>
   .foot { position: relative; overflow: hidden; isolation: isolate; padding: clamp(48px, 7vw, 80px) 0 calc(24px + env(safe-area-inset-bottom)); color: #FFFFFF;
-    background: linear-gradient(160deg, #C8181E, #A30F14 55%, #7A0A0E); }
+    background: linear-gradient(160deg, #0E0D0B, #000000 55%, #000000); }
   .foot::before { content: ""; position: absolute; width: 520px; aspect-ratio: 1; inset: -260px auto auto -160px; z-index: -1; border-radius: 50%;
     border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 0 0 70px rgb(255 255 255 / .03), 0 0 0 140px rgb(255 255 255 / .025); }
   .foot__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
   .foot__id p { margin: 18px 0 0; color: rgb(255 255 255 / .82); line-height: 1.8; }
-  .wm--light .wm__big { background: none; color: #FFFFFF; -webkit-background-clip: border-box; background-clip: border-box; animation: none; }
-  .wm--light .wm__rule { background: rgb(255 255 255 / .6); }
+  .wm--light .wm__big { background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; animation: none; }
+  .wm--light .wm__rule { background: linear-gradient(#E3C26F, rgb(227 194 111 / .2)); }
   .wm--light .wm__small { color: #FFFFFF; }
   .foot__col { display: grid; align-content: start; gap: 4px; }
   .foot__col h2 { margin: 0 0 8px; font-size: .9rem; font-weight: 700; color: rgb(255 255 255 / .6); }

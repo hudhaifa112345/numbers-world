@@ -6,8 +6,8 @@
   "start_url": "/admin",
   "scope": "/admin",
   "display": "standalone",
-  "background_color": "#F7F4F4",
-  "theme_color": "#E82228",
+  "background_color": "#F6F3EC",
+  "theme_color": "#1A1815",
   "icons": [
     { "src": "/brand/admin-icon.png", "sizes": "180x180", "type": "image/png" },
     { "src": "/brand/admin-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

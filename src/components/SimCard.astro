@@ -37,10 +37,10 @@ const shown = fmt(n.msisdn);
 
 <style is:global>
   .sim { position: relative; isolation: isolate; display: flex; padding: 1px; border-radius: 18px;
-    background: var(--line); box-shadow: 0 1px 2px rgb(28 20 22 / .04), 0 12px 28px -20px rgb(28 20 22 / .25); transition: background-color 200ms ease; }
+    background: var(--line); box-shadow: 0 1px 2px rgb(20 18 16 / .04), 0 12px 28px -20px rgb(20 18 16 / .25); transition: background-color 200ms ease; }
   .sim__in { position: relative; flex: 1; min-width: 0; padding: 14px 16px 12px; display: flex; flex-direction: column; border-radius: 17px; container-type: inline-size;
     background: var(--bg); overflow: hidden; }
-  .sim__in::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #A30F14, #E82228 40%, #FF6B70); }
+  .sim__in::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, #000000, #1A1815 40%, #E3C26F); }
   .sim__top { display: flex; justify-content: space-between; align-items: center; min-height: 26px; }
   .sim__state { display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-micro); font-weight: 500; }
   .sim__state .sicon { width: 14px; height: 14px; }
@@ -64,18 +64,18 @@ const shown = fmt(n.msisdn);
   .sim__fav svg { width: 18px; fill: transparent; stroke: var(--ink-3); stroke-width: 1.8; transition: fill 200ms ease, stroke 200ms ease; }
   .sim__fav[aria-pressed="true"] svg { fill: var(--gold); stroke: var(--gold); }
   .sim__fav:active { transform: scale(.9); }
-  .sim__go { width: 32px; height: 32px; background: var(--gold-metal); color: #FFFFFF; }
+  .sim__go { width: 32px; height: 32px; background: var(--gold-metal); color: var(--gold-ink); }
   .sim__go svg { width: 17px; transition: transform 300ms var(--ease-out); }
   .sim__link { position: absolute; inset: 0; z-index: 1; border-radius: 17px; }
   .sim__link:focus-visible { outline-offset: -3px; }
 
   .sim.is-sold .sim__num, .sim.is-sold .sim__price { opacity: .45; }
-  .sim.is-sold .sim__go { background: rgb(28 20 22 / .08); color: var(--ink-2); }
+  .sim.is-sold .sim__go { background: rgb(20 18 16 / .08); color: var(--ink-2); }
   .sim__stamp { position: absolute; top: 50%; left: 50%; translate: -50% -50%; rotate: -10deg; padding: 3px 14px; border: 2px solid var(--sold); border-radius: 10px; color: var(--sold); font-size: 1.05rem; font-weight: 700; background: rgb(255 255 255 / .75); pointer-events: none; }
   @media (hover: hover) and (pointer: fine) {
-    .sim__fav:hover { background: rgb(28 20 22 / .07); }
+    .sim__fav:hover { background: rgb(20 18 16 / .07); }
     .sim { transition: background-color 200ms ease, transform 260ms var(--ease-out), box-shadow 260ms ease; }
-    .sim:hover { background: var(--red); transform: translateY(-3px); box-shadow: 0 22px 40px -24px rgb(232 34 40 / .7); }
+    .sim:hover { background: var(--red); transform: translateY(-3px); box-shadow: 0 22px 40px -24px rgb(190 150 62 / .7); }
     .sim:hover .sim__go svg { transform: translateX(-2px); }
   }
 </style>

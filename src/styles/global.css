@@ -15,30 +15,30 @@ html, body { background: var(--bg); }
 :root {
   /* ── the colour pattern (one rule for the whole site): Asiacell red on white ──
      surfaces: white and a warm near-white · text: three warm dark steps (never pure black)
-     red #E82228 (the Asiacell logo red, exact): prices, the main button, links, focus · grey #BABABA (logo grey): lines
+     red #1A1815 (the Asiacell logo red, exact): prices, the main button, links, focus · grey #BABABA (logo grey): lines
      status: green available · amber reserved · grey sold (red is the brand, so it never means "sold") */
   --bg: #FFFFFF;
-  --bg-2: #F7F4F4;
+  --bg-2: #F6F3EC;
   --panel: #FFFFFF;
-  --panel-2: #FAF7F7;
-  --line: #ECE6E7;
-  --line-2: #BABABA;
-  --ink: #1C1416;
-  --ink-2: #4D4548;
-  --ink-3: #6F676A;
+  --panel-2: #FAF8F3;
+  --line: #E9E3D6;
+  --line-2: #BDB4A2;
+  --ink: #141210;
+  --ink-2: #47423A;
+  --ink-3: #6B655A;
   /* brand: the old token names are kept so every component follows; gold = red, blue = red */
-  --red: #E82228;
-  --red-press: #C8181E;
-  --red-deep: #A30F14;
-  --red-tint: #FDECEC;
-  --blue: #E82228;
-  --blue-hi: #C8181E;
-  --blue-deep: #FDECEC;
-  --gold: #E82228;
-  --gold-hi: #C8181E;
-  --gold-lo: #A30F14;
-  --gold-ink: #FFFFFF;
-  --gold-metal: linear-gradient(135deg, #F0393E 0%, #E82228 45%, #C8181E 100%);
+  --red: #141210;
+  --red-press: #000000;
+  --red-deep: #000000;
+  --red-tint: #F7F0DF;
+  --blue: #C9A24A;
+  --blue-hi: #8A6A1E;
+  --blue-deep: #F7F0DF;
+  --gold: #C9A24A;
+  --gold-hi: #8A6A1E;
+  --gold-lo: #8A6A1E;
+  --gold-ink: #141210;
+  --gold-metal: linear-gradient(135deg, #EED48A 0%, #D4AF5A 45%, #A8822F 100%);
   --ok: #1E8A4F;
   --hold: #B86E00;
   --sold: #77706F;
@@ -58,7 +58,7 @@ html, body { background: var(--bg); }
   /* motion: strong custom curves (UI under 300ms; scenes may be longer) */
   --ease-out: cubic-bezier(.23, 1, .32, 1);
   --ease-io: cubic-bezier(.77, 0, .175, 1);
-  --gold-press: #C8181E;
+  --gold-press: #B08D3A;
   --ease-royal: cubic-bezier(.22, .61, .36, 1);
   --gutter: clamp(16px, 4.5vw, 64px);
   --max: 1240px;
@@ -77,7 +77,7 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
 }
-::selection { background: rgb(232 34 40 / .18); color: var(--ink); }
+::selection { background: rgb(190 150 62 / .18); color: var(--ink); }
 ::placeholder { color: var(--ink-3); opacity: 1; }
 ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: #D2CACB; border-radius: 10px; border: 2px solid var(--bg); } ::-webkit-scrollbar-thumb:hover { background: #C0B6B7; }
 img, svg, video, canvas { display: block; max-width: 100%; }
@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .btn:active { transform: scale(.97); }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn-gold { background: var(--gold-metal); color: #FFFFFF; }
+.btn-gold { background: var(--gold-metal); color: var(--gold-ink); }
 .btn-gold:active { filter: brightness(.94); }
 .btn-glass { background: var(--bg); color: var(--ink); border: 1px solid var(--line-2); }
 @media (hover: hover) and (pointer: fine) {
@@ -130,16 +130,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sky { position: fixed; inset: 0; z-index: -10; pointer-events: none; overflow: hidden; background: var(--bg); }
 .sky i { position: absolute; display: block; }
 .sky__glow { inset: -10%; background:
-  radial-gradient(45% 40% at 88% 6%, rgb(232 34 40 / .10), transparent 70%),
-  radial-gradient(50% 45% at 8% 96%, rgb(232 34 40 / .08), transparent 70%),
-  radial-gradient(35% 30% at 50% 50%, rgb(255 107 112 / .05), transparent 70%);
+  radial-gradient(45% 40% at 88% 6%, rgb(190 150 62 / .10), transparent 70%),
+  radial-gradient(50% 45% at 8% 96%, rgb(190 150 62 / .08), transparent 70%),
+  radial-gradient(35% 30% at 50% 50%, rgb(227 194 111 / .05), transparent 70%);
   animation: sky-drift 30s var(--ease-io) infinite alternate; }
 @keyframes sky-drift { to { transform: translate3d(-3%, 2%, 0) scale(1.05); } }
 @media (prefers-reduced-motion: reduce) { .sky__glow { animation: none; } }
 
 /* scroll progress: tells people there is more below */
 .progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 3px; pointer-events: none; }
-.progress i { display: block; height: 100%; background: linear-gradient(270deg, #FF6B70, #E82228 50%, #A30F14); transform: scaleX(0); transform-origin: right center; }
+.progress i { display: block; height: 100%; background: linear-gradient(270deg, #E3C26F, #1A1815 50%, #000000); transform: scaleX(0); transform-origin: right center; }
 
 /* status badge (icon + word), shared */
 .badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border-radius: 999px; font-size: var(--t-small); font-weight: 500; line-height: 1; }
@@ -151,17 +151,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ── card hover (taken from ZIA ROYALE): nothing moves or tilts; a thin gold frame eases out around the card,
    and the gold order buttons get one soft shine across them. Desktop pointer only. ── */
 .rail__cell, .fgrid > li { position: relative; }
-.rail__cell::after, .fgrid > li::after { content: ""; position: absolute; inset: 0; border-radius: 26px; border: 1px solid rgb(232 34 40 / 0); pointer-events: none;
+.rail__cell::after, .fgrid > li::after { content: ""; position: absolute; inset: 0; border-radius: 26px; border: 1px solid rgb(190 150 62 / 0); pointer-events: none;
   transition: inset 600ms var(--ease-royal), border-color 600ms var(--ease-royal); }
 .btn-gold, .sim__order, .fr__buy, .sbar__go { position: relative; overflow: hidden; isolation: isolate; }
 .btn-gold::after, .sim__order::after, .fr__buy::after, .sbar__go::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .6) 50%, transparent 65%); transform: translateX(-120%); }
 @media (hover: hover) and (pointer: fine) {
-  @media (min-width: 1101px) { .rail__cell:hover::after { inset: -7px; border-color: rgb(232 34 40 / .5); } }
-  .fgrid > li:hover::after { inset: -6px; border-color: rgb(232 34 40 / .5); }
+  @media (min-width: 1101px) { .rail__cell:hover::after { inset: -7px; border-color: rgb(190 150 62 / .5); } }
+  .fgrid > li:hover::after { inset: -6px; border-color: rgb(190 150 62 / .5); }
   .btn-gold:hover::after, .sim__order:hover::after, .fr__buy:hover::after, .sbar__go:hover::after, .sim:hover .sim__order::after, .fr:hover .fr__buy::after { transform: translateX(120%); transition: transform 900ms var(--ease-royal); }
-  .btn-gold:hover, .sim__order:hover, .fr__buy:hover, .sbar__go:hover { box-shadow: 0 14px 30px -14px rgb(232 34 40 / .8); }
+  .btn-gold:hover, .sim__order:hover, .fr__buy:hover, .sbar__go:hover { box-shadow: 0 14px 30px -14px rgb(190 150 62 / .8); }
 }
 @media (prefers-reduced-motion: reduce) { .rail__cell::after, .fgrid > li::after { transition: none; } }
 
@@ -181,7 +181,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sim__dot { font-style: normal; color: var(--gold); margin-inline: .04em; }
 
 /* VIP / VVIP beside a price (the two dearest lines of the price lists) */
-.vtag { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 1.5em; padding: 0 .5em; border-radius: .42em; font-size: max(.6em, .75rem); font-weight: 700; line-height: 1; letter-spacing: .04em; direction: ltr; color: #FFFFFF; background: var(--gold-metal); }
+.vtag { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 1.5em; padding: 0 .5em; border-radius: .42em; font-size: max(.6em, .75rem); font-weight: 700; line-height: 1; letter-spacing: .04em; direction: ltr; color: var(--gold-ink); background: var(--gold-metal); }
 
 /* phones/tablets: the top bar has a second row of page links (Header.astro), so the first block of every inner
    page starts a little lower (the home price list does it itself: --top in PriceList.astro) */
@@ -194,9 +194,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    shine, a thin red rule, then «الأرقام المميزة» stacked small. Used in the header and the footer. */
 .wm { --wm: 2.15rem; display: inline-flex; align-items: center; gap: 10px; line-height: 1; white-space: nowrap; }
 .wm__big { font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: var(--wm); font-weight: 700; line-height: 1.15; padding-block: .06em;
-  background: linear-gradient(100deg, #A30F14 0%, #E82228 38%, #FF7A7E 50%, #E82228 62%, #A30F14 100%) 0 0 / 250% 100%;
+  background: linear-gradient(100deg, #000000 0%, #1A1815 38%, #E8CB80 50%, #1A1815 62%, #000000 100%) 0 0 / 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: wm-shine 7s ease-in-out infinite; }
-.wm__rule { width: 2px; height: calc(var(--wm) * .9); border-radius: 2px; background: linear-gradient(#FF6B70, #A30F14); }
+.wm__rule { width: 2px; height: calc(var(--wm) * .9); border-radius: 2px; background: linear-gradient(#E3C26F, #000000); }
 .wm__small { font-size: calc(var(--wm) * .36); font-weight: 700; line-height: 1.25; color: var(--ink); }
 @keyframes wm-shine { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .wm__big { animation: none; background-position: 50% 0; } }

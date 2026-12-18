@@ -22,7 +22,7 @@ const facts = ['خطوط رسمية فقط', 'أسعار واضحة', 'توصي�
 <style is:global>
   /* a deep Asiacell-red gradient laid over the blurred red photo, with one soft glow drifting through it */
   .trust { position: relative; isolation: isolate; padding: clamp(84px, 12vh, 128px) 0; overflow: hidden; color: #FFFFFF;
-    background: linear-gradient(135deg, rgb(242 60 65 / .93) 0%, rgb(232 34 40 / .94) 45%, rgb(140 12 17 / .96) 100%), url("/bg/blur-red-landscape.webp") center / cover; }
+    background: linear-gradient(135deg, rgb(46 42 36 / .94) 0%, rgb(20 18 16 / .95) 50%, rgb(0 0 0 / .97) 100%), url("/bg/blur-gold-landscape.webp") center / cover; }
   .trust::before { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; left: -20vmax; top: -30vmax; border-radius: 50%;
     background: radial-gradient(closest-side, rgb(255 255 255 / .22), transparent); animation: trust-glow 16s var(--ease-io) infinite alternate; }
   @keyframes trust-glow { to { transform: translate3d(70vw, 30vmax, 0); } }
@@ -32,13 +32,13 @@ const facts = ['خطوط رسمية فقط', 'أسعار واضحة', 'توصي�
   .trust__name { font-size: clamp(1.15rem, 1rem + .7vw, 1.5rem); font-weight: 700; color: rgb(255 255 255 / .85); }
   .trust__agent { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3em; font-size: var(--t-h2); line-height: 1.25; }
   /* the word آسياسيل: Asiacell red on a white pill */
-  .trust__ac { display: inline-block; padding: .04em .42em .12em; border-radius: .38em; color: var(--red); background: #FFFFFF; box-shadow: 0 14px 30px -14px rgb(60 0 4 / .6); }
+  .trust__ac { display: inline-block; padding: .04em .42em .12em; border-radius: .38em; color: var(--gold-ink); background: var(--gold-metal); box-shadow: 0 14px 30px -14px rgb(0 0 0 / .6); }
   /* the facts: one strip, three equal parts with thin dividers */
   .trust__facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(100%, 860px);
     border-radius: 22px; background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
   .trust__facts li { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 16px; white-space: nowrap; font-size: 1.05rem; font-weight: 700; }
   .trust__facts li + li { border-inline-start: 1px solid rgb(255 255 255 / .22); }
-  .trust__facts svg { width: 22px; flex: none; padding: 3px; border-radius: 50%; background: #FFFFFF; fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .trust__facts svg { width: 22px; flex: none; padding: 3px; border-radius: 50%; background: var(--gold-metal); fill: none; stroke: var(--gold-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 760px) {
     .trust__facts { grid-template-columns: minmax(0, 1fr); }
     .trust__facts li { justify-content: flex-start; }

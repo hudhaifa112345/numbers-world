@@ -75,8 +75,8 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
   .ct__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(40px, 5vw, 56px); }
 
   .wa { display: grid; gap: 18px; padding: clamp(24px, 3.5vw, 36px); border-radius: 28px; border: 1px solid transparent;
-    background: radial-gradient(90% 80% at 100% 0%, rgb(232 34 40 / .18), transparent 62%) padding-box, linear-gradient(165deg, #FFFFFF 0%, #FFFFFF 55%, #F1EEEF 100%) padding-box,
-      linear-gradient(150deg, #F7A9AB 0%, #E82228 30%, rgb(232 34 40 / .45) 62%, #F0464B 100%) border-box; container-type: inline-size; }
+    background: radial-gradient(90% 80% at 100% 0%, rgb(190 150 62 / .18), transparent 62%) padding-box, linear-gradient(165deg, #FFFFFF 0%, #FFFFFF 55%, #F1EEEF 100%) padding-box,
+      linear-gradient(150deg, #EBD69E 0%, #1A1815 30%, rgb(190 150 62 / .45) 62%, #2E2A24 100%) border-box; container-type: inline-size; }
   .wa__label { margin: 0; display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--gold-hi); }
   .wa__label svg { width: 20px; }
   .wa__title { margin: 0; font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.5rem); font-weight: 700; line-height: 1.25; color: var(--ink); }
@@ -87,7 +87,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
   .ch li { border-bottom: 1px solid var(--line); }
   .ch__row { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 16px 4px; }
   a.ch__row { transition: background-color 200ms ease; }
-  .ch__icon { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; color: var(--gold-hi); background: rgb(232 34 40 / .1); box-shadow: inset 0 0 0 1px rgb(232 34 40 / .3); }
+  .ch__icon { width: 46px; height: 46px; flex: none; border-radius: 14px; display: grid; place-items: center; color: var(--gold-hi); background: rgb(190 150 62 / .1); box-shadow: inset 0 0 0 1px rgb(190 150 62 / .3); }
   .ch__icon svg { width: 22px; height: 22px; }
   .ch__text { flex: 1; min-width: 0; display: grid; gap: 4px; }
   .ch__text b { font-size: 1.1rem; font-weight: 700; color: var(--ink); }
@@ -96,7 +96,7 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
   .ch__go { width: 20px; flex: none; color: var(--ink-3); transition: transform 300ms var(--ease-out), color 200ms ease; }
 
   @media (hover: hover) and (pointer: fine) {
-    a.ch__row:hover { background: rgb(28 20 22 / .03); }
+    a.ch__row:hover { background: rgb(20 18 16 / .03); }
     a.ch__row:hover .ch__go { color: var(--gold-hi); transform: translateX(-3px); }
   }
   /* 18 Dec: the list of channels comes first on wide screens, the WhatsApp card beside it */

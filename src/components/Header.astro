@@ -47,7 +47,7 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
 <style is:global>
   .nav { position: fixed; inset: 0 0 auto; z-index: 60; transition: transform 320ms var(--ease-out), background-color 260ms ease; }
   .nav::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
-  .nav.is-scrolled::before { opacity: 1; box-shadow: 0 1px 0 rgb(28 20 22 / .1); }
+  .nav.is-scrolled::before { opacity: 1; box-shadow: 0 1px 0 rgb(20 18 16 / .1); }
   .nav.is-hidden { transform: translateY(-100%); }
   .nav__bar { position: relative; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; height: 80px; padding-inline: var(--gutter); display: flex; align-items: center; gap: 24px; transition: height 260ms var(--ease-out); }
   .nav.is-scrolled .nav__bar { height: 68px; }
@@ -70,17 +70,17 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
   .nav__links a[aria-current="page"] span::after { background: var(--gold); transform: scaleX(1); }
 
   .nav__end { display: flex; align-items: center; gap: 8px; flex: none; }
-  .nav__wa { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; color: #FFFFFF;
-    background: var(--gold-metal); box-shadow: 0 8px 18px -10px rgb(232 34 40 / .9); transition: transform 160ms var(--ease-out), box-shadow 220ms ease; }
+  .nav__wa { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; color: var(--gold-ink);
+    background: var(--gold-metal); box-shadow: 0 8px 18px -10px rgb(190 150 62 / .9); transition: transform 160ms var(--ease-out), box-shadow 220ms ease; }
   .nav__wa svg { width: 18px; }
   .nav__wa:active { transform: scale(.96); }
-  @media (hover: hover) and (pointer: fine) { .nav__wa:hover { box-shadow: 0 12px 24px -10px rgb(232 34 40 / 1); } }
+  @media (hover: hover) and (pointer: fine) { .nav__wa:hover { box-shadow: 0 12px 24px -10px rgb(190 150 62 / 1); } }
   @media (max-width: 420px) { .nav__wa span { display: none; } .nav__wa { padding: 0 11px; } }
   .nav__fav { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 15px 0 13px; border-radius: 999px; font-size: .88rem; font-weight: 500; color: var(--ink-2); background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px var(--line);
     transition: color 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); }
   .nav__fav:active { transform: scale(.96); }
   .nav__fav svg { width: 16px; fill: transparent; stroke: var(--gold); stroke-width: 1.9; transition: fill 200ms ease, transform 300ms var(--ease-out); }
-  .nav__count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; background: var(--gold-metal); color: #FFFFFF; font-size: 11px; font-weight: 700; display: grid; place-items: center; line-height: 1; }
+  .nav__count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 6px; background: var(--gold-metal); color: var(--gold-ink); font-size: 11px; font-weight: 700; display: grid; place-items: center; line-height: 1; }
   .nav__count.is-bump { animation: bump 380ms var(--ease-out); }
   @keyframes bump { 0% { transform: scale(.7); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
 
