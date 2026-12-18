@@ -1,0 +1,55 @@
+---
+// Home step 2: every price of the list (src/lib/bands.ts) as a tile in a grid, the VIP prices in red. A tile opens the
+// numbers of that price. Replaces the old one-row-under-the-other list (18 Dec: the site must not look like the old one).
+import { BANDS } from '../../lib/numbers';
+const prices = BANDS.filter((b) => b.key !== 'ask');
+---
+<section class="pgrid" id="prices" aria-labelledby="prices-t">
+  <div class="wrap">
+    <header class="pgrid__head" data-reveal>
+      <h2 class="t-h2" id="prices-t">الأسعار</h2>
+      <p class="lede">كل سعر إله صفحة بأرقامه. الأسعار بالدينار العراقي.</p>
+    </header>
+    <ul class="pgrid__list" role="list">
+      {prices.map((b, i) => (
+        <li data-reveal style={`--d:${(i % 3) * 0.07}s`}>
+          <a class:list={['ptile', { 'ptile--vip': b.tag }]} href={`/numbers/${b.key}`}>
+            <span class="ptile__top">{b.tag ? <span class="vtag">{b.tag}</span> : <span class="ptile__count">{b.list.length ? `${b.list.length} رقم` : 'قريباً'}</span>}</span>
+            <span class="ptile__price">{b.label}</span>
+            <span class="ptile__foot"><span>دينار</span><span class="ptile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  .pgrid { padding: clamp(64px, 9vh, 112px) 0; }
+  .pgrid__head { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 32px; }
+  .pgrid__head .lede { margin: 0; }
+  .pgrid__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ptile { position: relative; overflow: hidden; isolation: isolate; display: grid; gap: 18px; min-height: 168px; align-content: space-between; padding: 20px 22px; border-radius: 24px;
+    background: linear-gradient(160deg, #FFFFFF, #FBF6F6); box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgb(120 10 14 / .05);
+    transition: box-shadow 260ms ease, transform 300ms var(--ease-out); }
+  .ptile::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; z-index: -1; background: radial-gradient(closest-side, rgb(232 34 40 / .12), transparent); transition: transform 600ms var(--ease-out); }
+  .ptile:active { transform: scale(.98); }
+  .ptile__top { min-height: 26px; }
+  .ptile__count { font-size: var(--t-small); font-weight: 700; color: var(--ink-3); }
+  .ptile__price { font-size: clamp(1.35rem, 1rem + 1.4vw, 2.1rem); font-weight: 700; line-height: 1.2; color: var(--ink); }
+  .ptile__foot { display: flex; align-items: center; justify-content: space-between; color: var(--ink-3); font-size: var(--t-small); }
+  .ptile__go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: #FFFFFF; background: var(--gold-metal); box-shadow: 0 8px 16px -8px rgb(232 34 40 / .8); }
+  .ptile__go svg { width: 20px; transition: transform 300ms var(--ease-out); }
+  .ptile--vip { color: #FFFFFF; background: linear-gradient(140deg, #F23C41, #E82228 45%, #A30F14); box-shadow: 0 24px 44px -24px rgb(163 15 20 / .9); }
+  .ptile--vip .ptile__price { color: #FFFFFF; }
+  .ptile--vip .ptile__foot { color: rgb(255 255 255 / .85); }
+  .ptile--vip .ptile__go { background: #FFFFFF; color: var(--red); box-shadow: none; }
+  .ptile--vip .vtag { background: #FFFFFF; color: var(--red); }
+  .ptile--vip::after { background: radial-gradient(closest-side, rgb(255 255 255 / .22), transparent); }
+  @media (hover: hover) and (pointer: fine) {
+    .ptile:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgb(232 34 40 / .35), 0 26px 44px -26px rgb(163 15 20 / .55); }
+    .ptile:hover::after { transform: scale(1.5); }
+    .ptile:hover .ptile__go svg { transform: translateX(-3px); }
+  }
+  @media (max-width: 900px) { .pgrid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ptile { min-height: 140px; padding: 16px; border-radius: 20px; } }
+</style>

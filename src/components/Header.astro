@@ -4,15 +4,18 @@
 // Every page but home starts the bar with «رجوع» (Huthaifa, 1 Dec): always in reach, even far down a long list.
 // It goes back to the page the visitor came from (scripts/common.ts); from outside the site, or without
 // JavaScript, to the page above this one.
+import { waText } from '../lib/numbers';
 interface Props { page?: string; back?: string }
 const { page = '', back } = Astro.props;
+// 18 Dec: a new order (prices first, then contact), and a WhatsApp button at the end of the bar
 const links = [
   { href: '/', label: 'الرئيسية', key: 'home' },
-  { href: '/numbers', label: 'الأرقام المميزة', key: 'numbers' },
-  { href: '/search', label: 'البحث', key: 'search' },
-  { href: '/about', label: 'من نحن', key: 'about' },
+  { href: '/numbers', label: 'الأسعار والأرقام', key: 'numbers' },
   { href: '/contact', label: 'تواصل معنا', key: 'contact' },
+  { href: '/search', label: 'البحث بالنمط', key: 'search' },
+  { href: '/about', label: 'من نحن', key: 'about' },
 ];
+const wa = waText('السلام عليكم، أريد أسأل عن رقم مميز.');
 ---
 <header class="nav" data-nav>
   <div class="nav__bar">
@@ -33,13 +36,17 @@ const links = [
         <span class="nav__fav-label">المفضلات</span>
         <span class="nav__count" data-fav-count hidden></span>
       </a>
+      <a class="nav__wa" href={wa} target="_blank" rel="noopener" aria-label="راسلنا على واتساب">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Zm0 1.6a7.2 7.2 0 1 1-3.7 13.4l-.3-.2-2.6.7.7-2.5-.2-.3A7.2 7.2 0 0 1 12 4.8Zm-3 3.6c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.8 2.1.8 2.6.7 3 .6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.3-.4v-.4l-.7-1.8c-.2-.4-.4-.4-.6-.4H9Z"/></svg>
+        <span>واتساب</span>
+      </a>
     </div>
   </div>
 </header>
 
 <style is:global>
   .nav { position: fixed; inset: 0 0 auto; z-index: 60; transition: transform 320ms var(--ease-out), background-color 260ms ease; }
-  .nav::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .92); opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
+  .nav::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
   .nav.is-scrolled::before { opacity: 1; box-shadow: 0 1px 0 rgb(28 20 22 / .1); }
   .nav.is-hidden { transform: translateY(-100%); }
   .nav__bar { position: relative; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; height: 80px; padding-inline: var(--gutter); display: flex; align-items: center; gap: 24px; transition: height 260ms var(--ease-out); }
@@ -55,7 +62,7 @@ const links = [
   .nav__back svg { width: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms var(--ease-out); }
 
   .nav__links { position: relative; display: flex; margin-inline: auto; padding: 4px; border-radius: 10px; }
-  .nav__links a { position: relative; z-index: 1; display: block; padding: 10px 16px; font-size: 1rem; font-weight: 500; color: var(--ink-2); transition: color 200ms ease, transform 160ms var(--ease-out); }
+  .nav__links a { position: relative; z-index: 1; display: block; padding: 10px 14px; white-space: nowrap; font-size: 1rem; font-weight: 500; color: var(--ink-2); transition: color 200ms ease, transform 160ms var(--ease-out); }
   .nav__links a span { position: relative; display: inline-block; }
   .nav__links a:active { transform: scale(.96); }
   .nav__links a[aria-current="page"] { color: var(--ink); }
@@ -63,6 +70,12 @@ const links = [
   .nav__links a[aria-current="page"] span::after { background: var(--gold); transform: scaleX(1); }
 
   .nav__end { display: flex; align-items: center; gap: 8px; flex: none; }
+  .nav__wa { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; font-size: .9rem; font-weight: 700; color: #FFFFFF;
+    background: var(--gold-metal); box-shadow: 0 8px 18px -10px rgb(232 34 40 / .9); transition: transform 160ms var(--ease-out), box-shadow 220ms ease; }
+  .nav__wa svg { width: 18px; }
+  .nav__wa:active { transform: scale(.96); }
+  @media (hover: hover) and (pointer: fine) { .nav__wa:hover { box-shadow: 0 12px 24px -10px rgb(232 34 40 / 1); } }
+  @media (max-width: 420px) { .nav__wa span { display: none; } .nav__wa { padding: 0 11px; } }
   .nav__fav { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 15px 0 13px; border-radius: 999px; font-size: .88rem; font-weight: 500; color: var(--ink-2); background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px var(--line);
     transition: color 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); }
   .nav__fav:active { transform: scale(.96); }
@@ -83,7 +96,7 @@ const links = [
 
   /* phones and tablets: the page links stay on screen as a second row under the logo (owner's request, no menu
      button). The row slides sideways when the five names don't fit; a soft fade on the far edge says "more". */
-  @media (max-width: 1020px) {
+  @media (max-width: 1120px) {
     .nav__bar, .nav.is-scrolled .nav__bar { height: auto; flex-wrap: wrap; gap: 0 12px; padding-top: 10px; }
     .nav__end { margin-inline-start: auto; }
     .nav__logo { width: 40px; }

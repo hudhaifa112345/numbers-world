@@ -1,9 +1,11 @@
 ---
-// Home: the price list first (every price, one under the other), then a few numbers, the way to /search
-// and trust. The numbers live on /numbers, the company story on /about.
+// Home (18 Dec, new order so it no longer reads like the old site): the split hero with the rolling number, the prices
+// as tiles, a few numbers when there are any, the trust band, how buying works, then the search invite.
 import Layout from '../layouts/Layout.astro';
-import PriceList from '../components/home/PriceList.astro';
+import Hero from '../components/home/Hero.astro';
+import PriceGrid from '../components/home/PriceGrid.astro';
 import Picks from '../components/home/Picks.astro';
+import BuySteps from '../components/home/BuySteps.astro';
 import { all } from '../lib/numbers';
 import Trust from '../components/home/Trust.astro';
 import SearchInvite from '../components/home/SearchInvite.astro';
@@ -11,8 +13,10 @@ import { organization, website } from '../lib/seo';
 const site = Astro.site!;
 ---
 <Layout title="أرقام آسياسيل المميزة" page="home" ld={[organization(site), website(site)]}>
-  <PriceList />
+  <Hero />
+  <PriceGrid />
   {all.length > 0 && <Picks />}
-  <SearchInvite />
   <Trust />
+  <BuySteps />
+  <SearchInvite />
 </Layout>

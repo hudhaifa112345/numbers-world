@@ -99,6 +99,8 @@ const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام ع
     a.ch__row:hover { background: rgb(28 20 22 / .03); }
     a.ch__row:hover .ch__go { color: var(--gold-hi); transform: translateX(-3px); }
   }
+  /* 18 Dec: the list of channels comes first on wide screens, the WhatsApp card beside it */
+  @media (min-width: 901px) { .ct__grid .wa { order: 2; position: sticky; top: 110px; } }
   @media (max-width: 900px) { .ct__grid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 520px) { .wa__go { justify-self: stretch; } }
 </style>

@@ -184,9 +184,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .vtag { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 1.5em; padding: 0 .5em; border-radius: .42em; font-size: max(.6em, .75rem); font-weight: 700; line-height: 1; letter-spacing: .04em; direction: ltr; color: #FFFFFF; background: var(--gold-metal); }
 
 /* phones/tablets: the top bar has a second row of page links (Header.astro), so the first block of every inner
-   page starts a little lower (the home price list does it itself: --top in PriceList.astro) */
-@media (max-width: 1020px) {
-  #main > :first-child:not(.plist) { margin-top: 44px; }
+   page starts a little lower (the home hero does it itself: --top in Hero.astro) */
+@media (max-width: 1120px) {
+  #main > :first-child:not(.hero) { margin-top: 44px; }
   #main .lv { scroll-margin-top: 140px; }
 }
 
