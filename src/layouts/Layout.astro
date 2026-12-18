@@ -6,12 +6,12 @@ import { SITE_LIVE, ogImage, jsonLd, type OgKey } from '../lib/seo';
 
 interface Props {
   title: string; description?: string; page?: string;
-  /** where «رجوع» goes when the visitor did not come from another page of the site (every page but home has it) */ back?: string;
+  /** where «رجوع» goes when the visitor did not come from another page of the site. Only the numbers pages have it (a price, a number: Huthaifa, 18 Dec) */ back?: string;
   /** share image key (public/og/) */ og?: OgKey;
   /** schema.org nodes for this page (src/lib/seo.ts) */ ld?: object[];
   /** keep this page out of Google even after go-live (404, favourites) */ noindex?: boolean;
 }
-const { title, description = 'عالم الخطوط المميزة، وكيل آسياسيل المعتمد في العراق. تصفّح أرقام آسياسيل المميزة بأسعارها وحالتها، واطلب رقمك عبر واتساب.', page = '', back = page === 'home' ? undefined : '/', og = 'default', ld = [], noindex = false } = Astro.props;
+const { title, description = 'عالم الخطوط المميزة، وكيل آسياسيل المعتمد في العراق. تصفّح أرقام آسياسيل المميزة بأسعارها وحالتها، واطلب رقمك عبر واتساب.', page = '', back, og = 'default', ld = [], noindex = false } = Astro.props;
 // SEO (contract item 15): canonical + share tags on every page. Indexing follows SITE_LIVE in seo.ts.
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', site).href;
