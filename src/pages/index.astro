@@ -1,9 +1,8 @@
 ---
-// Home (18 Dec, new order so it no longer reads like the old site): the split hero with the rolling number, the prices
-// as tiles, a few numbers when there are any, the trust band, how buying works, then the search invite.
+// Home (18 Dec, Huthaifa: the start as on the Afaq site): the price rows first, one under the other over the blurred
+// red photo, then a few numbers when there are any, the trust band, how buying works, and the search invite.
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/home/Hero.astro';
-import PriceGrid from '../components/home/PriceGrid.astro';
+import PriceList from '../components/home/PriceList.astro';
 import Picks from '../components/home/Picks.astro';
 import BuySteps from '../components/home/BuySteps.astro';
 import { all } from '../lib/numbers';
@@ -13,8 +12,7 @@ import { organization, website } from '../lib/seo';
 const site = Astro.site!;
 ---
 <Layout title="أرقام آسياسيل المميزة" page="home" ld={[organization(site), website(site)]}>
-  <Hero />
-  <PriceGrid />
+  <PriceList />
   {all.length > 0 && <Picks />}
   <Trust />
   <BuySteps />
