@@ -1,0 +1,87 @@
+# Daily database backup + automatic restore check (security item 30).
+# The free Supabase plan keeps no downloadable backups, so every night this workflow:
+#   1. dumps all data of schema public with pg_dump (the schema itself is in git: supabase/migrations/)
+#   2. REBUILDS the database from scratch (migrations + that dump) in a throw-away Postgres 17 and checks that every
+#      table has exactly the rows the live database had (scripts/restore-check.mjs). A backup that does not restore
+#      fails the run, and GitHub emails the repo owner about the failed run.
+#   3. keeps the verified backup 90 days as a private artifact of this private repo (Actions → Daily backup → run).
+# Security (items 1, 10): SUPABASE_DB_URL lives in GitHub Secrets only and belongs to the READ-ONLY user
+# backup_reader (supabase/manual/backup_reader.sql): it can read public tables and nothing else. The private schema
+# (the counter token) is never dumped.
+# How to restore for real: `05 - لوحة التحكم.md` → «النسخ الاحتياطي».
+name: Daily backup
+
+on:
+  schedule:
+    - cron: '30 0 * * *' # 03:30 Baghdad
+  workflow_dispatch:
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check the secret is set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::GitHub secret SUPABASE_DB_URL is missing (steps in '05 - لوحة التحكم.md')"; exit 1
+          fi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Install pg_dump 17 (same major version as Supabase)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y -qq postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
+
+      - name: Dump the data and count every table
+        env:
+          PGURL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          BIN=/usr/lib/postgresql/17/bin
+          mkdir -p backup
+          COUNT_SQL="select json_object_agg(table_name, (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from public.%I', table_name), false, true, '')))[1]::text::int order by table_name) from information_schema.tables where table_schema = 'public' and table_type = 'BASE TABLE'"
+          # rows can change while dumping (a dashboard save, a view counted): counts before = after, else try again
+          for try in 1 2 3; do
+            before=$($BIN/psql "$PGURL" -X -At -v ON_ERROR_STOP=1 -c "set row_security = on; $COUNT_SQL" | tail -1)
+            $BIN/pg_dump "$PGURL" --data-only --column-inserts --schema=public --no-owner --no-privileges \
+              --enable-row-security -f backup/data.sql
+            $BIN/pg_dump "$PGURL" --schema-only --schema=public --no-owner --no-privileges -f backup/schema.sql
+            after=$($BIN/psql "$PGURL" -X -At -v ON_ERROR_STOP=1 -c "set row_security = on; $COUNT_SQL" | tail -1)
+            if [ "$before" = "$after" ]; then echo "$after" > backup/counts.json; break; fi
+            echo "data changed during the dump, trying again"; sleep 20
+          done
+          test -s backup/counts.json || { echo "::error::data kept changing during the dump"; exit 1; }
+          echo "rows per table: $(cat backup/counts.json)"
+          ls -la backup
+
+      - name: Restore check (rebuild from scratch and compare)
+        run: node scripts/restore-check.mjs backup/data.sql backup/counts.json
+
+      - name: Keep the verified backup (90 days)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: numbers-world-db-${{ github.run_number }}
+          path: backup/
+          retention-days: 90
+          if-no-files-found: error

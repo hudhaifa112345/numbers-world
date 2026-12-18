@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ───────── Thmanyah (from the client folder): Serif Display, the calligraphic cut, for headings only;
+   Thmanyah Sans for text and prices. Subset to Arabic + Latin, self-hosted ───────── */
+@font-face { font-family: "Thmanyah Sans"; src: url("/fonts/thmanyahsans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url("/fonts/thmanyahsans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Thmanyah Sans"; src: url("/fonts/thmanyahsans-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+/* Rubik Bold (Google Fonts, SIL OFL: public/fonts/rubik-OFL.txt) for the phone numbers ONLY (Huthaifa, 30 Nov: the font of
+   the owner's own pictures). Digits, dot, dash and space only, 2 KB; one weight serves every weight asked for. */
+@font-face { font-family: "Rubik Digits"; src: url("/fonts/rubik-digits-bold.woff2") format("woff2"); font-weight: 400 900; font-display: swap; unicode-range: U+20, U+2D-2E, U+30-39; }
+@font-face { font-family: "Thmanyah Serif Display"; src: url("/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+html, body { background: var(--bg); }
+
+:root {
+  /* ── the colour pattern (one rule for the whole site): Asiacell red on white ──
+     surfaces: white and a warm near-white · text: three warm dark steps (never pure black)
+     red #E82228 (the Asiacell logo red, exact): prices, the main button, links, focus · grey #BABABA (logo grey): lines
+     status: green available · amber reserved · grey sold (red is the brand, so it never means "sold") */
+  --bg: #FFFFFF;
+  --bg-2: #F7F4F4;
+  --panel: #FFFFFF;
+  --panel-2: #FAF7F7;
+  --line: #ECE6E7;
+  --line-2: #BABABA;
+  --ink: #1C1416;
+  --ink-2: #4D4548;
+  --ink-3: #6F676A;
+  /* brand: the old token names are kept so every component follows; gold = red, blue = red */
+  --red: #E82228;
+  --red-press: #C8181E;
+  --red-deep: #A30F14;
+  --red-tint: #FDECEC;
+  --blue: #E82228;
+  --blue-hi: #C8181E;
+  --blue-deep: #FDECEC;
+  --gold: #E82228;
+  --gold-hi: #C8181E;
+  --gold-lo: #A30F14;
+  --gold-ink: #FFFFFF;
+  --gold-metal: linear-gradient(135deg, #F0393E 0%, #E82228 45%, #C8181E 100%);
+  --ok: #1E8A4F;
+  --hold: #B86E00;
+  --sold: #77706F;
+
+  /* type scale (one scale for the whole site) */
+  --t-hero: clamp(2.5rem, 1.4rem + 4.4vw, 5.4rem);
+  --t-h2: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  --t-h3: clamp(1.25rem, 1.05rem + .8vw, 1.6rem);
+  --t-lede: clamp(1rem, .95rem + .25vw, 1.125rem);
+  --t-body: 1rem;
+  --t-small: .875rem;
+  --t-micro: .8125rem;
+  --t-num: clamp(1.55rem, 1.2rem + 1.2vw, 2rem);
+  --t-num-xl: clamp(2.2rem, 1.2rem + 4.4vw, 4.6rem);
+
+  --r-card: 20px;
+  /* motion: strong custom curves (UI under 300ms; scenes may be longer) */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+  --ease-io: cubic-bezier(.77, 0, .175, 1);
+  --gold-press: #C8181E;
+  --ease-royal: cubic-bezier(.22, .61, .36, 1);
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --max: 1240px;
+}
+
+@theme {
+  --font-sans: "Thmanyah Sans", system-ui, sans-serif;
+  --font-display: "Thmanyah Serif Display", "Thmanyah Sans", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: auto; scrollbar-color: #D2CACB var(--bg); caret-color: var(--gold); }
+body {
+  margin: 0; color: var(--ink); font-family: "Thmanyah Sans", system-ui, sans-serif;
+  font-size: var(--t-body); line-height: 1.65; overflow-x: clip;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: rgb(232 34 40 / .18); color: var(--ink); }
+::placeholder { color: var(--ink-3); opacity: 1; }
+::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: #D2CACB; border-radius: 10px; border: 2px solid var(--bg); } ::-webkit-scrollbar-thumb:hover { background: #C0B6B7; }
+img, svg, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* a phone number: Latin digits, isolated left-to-right inside Arabic text */
+.msisdn { font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; direction: ltr; unicode-bidi: isolate; display: inline-block; font-weight: 500; letter-spacing: .035em; white-space: nowrap; font-feature-settings: "lnum"; }
+/* the same class also lays out a price or a count: those are not phone numbers, so they keep the text font */
+.more__count .msisdn, .kind__count .msisdn { font-family: inherit; }
+
+/* a price (src/lib/price.ts): the amount and «د.ع» each stay whole */
+.amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* headings */
+.t-hero, .t-h2, .trust__title { text-wrap: balance; }
+.t-hero, .t-h2, .trust__title, .nf__title { font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; }
+.t-hero { font-size: var(--t-hero); font-weight: 700; line-height: 1.32; letter-spacing: -.01em; margin: 0; }
+.t-h2 { font-size: var(--t-h2); font-weight: 700; line-height: 1.25; letter-spacing: -.005em; margin: 0; }
+.t-h3 { font-size: var(--t-h3); font-weight: 500; line-height: 1.3; margin: 0; }
+.lede { font-size: var(--t-lede); color: var(--ink-2); line-height: 1.75; margin: 0; }
+
+/* buttons: one flat fill each, same height and radius everywhere */
+.btn {
+  --h: 54px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  min-height: var(--h); padding: 0 1.6em; border-radius: 999px; font-weight: 500; font-size: 1rem; white-space: nowrap;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  -webkit-user-select: none; user-select: none;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-gold { background: var(--gold-metal); color: #FFFFFF; }
+.btn-gold:active { filter: brightness(.94); }
+.btn-glass { background: var(--bg); color: var(--ink); border: 1px solid var(--line-2); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-gold:hover { filter: brightness(1.07); }
+  .btn-glass:hover { background: var(--red-tint); border-color: var(--red); color: var(--red-deep); }
+}
+
+/* panel material: a tone step, no blur */
+.glass { background: rgb(255 255 255 / .86); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ───────── one plain white page behind every section (new site: no stars, no Earth) ─────────
+   deep space + two star layers drifting at different speeds + a faint electric-blue glow.
+   Sections stay transparent so the page reads as one scene from the Earth down to the footer. */
+.sky { position: fixed; inset: 0; z-index: -10; pointer-events: none; overflow: hidden; background: var(--bg); }
+.sky i { position: absolute; display: block; }
+.sky__glow { inset: -10%; background:
+  radial-gradient(45% 40% at 88% 6%, rgb(232 34 40 / .10), transparent 70%),
+  radial-gradient(50% 45% at 8% 96%, rgb(232 34 40 / .08), transparent 70%),
+  radial-gradient(35% 30% at 50% 50%, rgb(255 107 112 / .05), transparent 70%);
+  animation: sky-drift 30s var(--ease-io) infinite alternate; }
+@keyframes sky-drift { to { transform: translate3d(-3%, 2%, 0) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .sky__glow { animation: none; } }
+
+/* scroll progress: tells people there is more below */
+.progress { position: fixed; inset: 0 0 auto; z-index: 70; height: 3px; pointer-events: none; }
+.progress i { display: block; height: 100%; background: linear-gradient(270deg, #FF6B70, #E82228 50%, #A30F14); transform: scaleX(0); transform-origin: right center; }
+
+/* status badge (icon + word), shared */
+.badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 9px; border-radius: 999px; font-size: var(--t-small); font-weight: 500; line-height: 1; }
+.badge .sicon { width: 15px; height: 15px; flex: none; }
+.badge.is-ok { color: var(--ok); background: rgb(30 138 79 / .12); }
+.badge.is-hold { color: var(--hold); background: rgb(184 110 0 / .12); }
+.badge.is-sold { color: var(--sold); background: rgb(119 112 111 / .12); }
+
+/* ── card hover (taken from ZIA ROYALE): nothing moves or tilts; a thin gold frame eases out around the card,
+   and the gold order buttons get one soft shine across them. Desktop pointer only. ── */
+.rail__cell, .fgrid > li { position: relative; }
+.rail__cell::after, .fgrid > li::after { content: ""; position: absolute; inset: 0; border-radius: 26px; border: 1px solid rgb(232 34 40 / 0); pointer-events: none;
+  transition: inset 600ms var(--ease-royal), border-color 600ms var(--ease-royal); }
+.btn-gold, .sim__order, .fr__buy, .sbar__go { position: relative; overflow: hidden; isolation: isolate; }
+.btn-gold::after, .sim__order::after, .fr__buy::after, .sbar__go::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .6) 50%, transparent 65%); transform: translateX(-120%); }
+@media (hover: hover) and (pointer: fine) {
+  @media (min-width: 1101px) { .rail__cell:hover::after { inset: -7px; border-color: rgb(232 34 40 / .5); } }
+  .fgrid > li:hover::after { inset: -6px; border-color: rgb(232 34 40 / .5); }
+  .btn-gold:hover::after, .sim__order:hover::after, .fr__buy:hover::after, .sbar__go:hover::after, .sim:hover .sim__order::after, .fr:hover .fr__buy::after { transform: translateX(120%); transition: transform 900ms var(--ease-royal); }
+  .btn-gold:hover, .sim__order:hover, .fr__buy:hover, .sbar__go:hover { box-shadow: 0 14px 30px -14px rgb(232 34 40 / .8); }
+}
+@media (prefers-reduced-motion: reduce) { .rail__cell::after, .fgrid > li::after { transition: none; } }
+
+/* scroll reveal (rest state visible if JS fails: .js gate) */
+.js [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0s); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+/* failsafe: if the reveal script is slow (weak network), nothing stays hidden for long */
+.js [data-reveal]:not(.is-in) { animation: reveal-failsafe .6s var(--ease-out) 2.8s forwards; }
+@keyframes reveal-failsafe { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+
+/* the gold dot between the groups of a number (0787.444.8888), used everywhere a number is written */
+.sim__dot { font-style: normal; color: var(--gold); margin-inline: .04em; }
+
+/* VIP / VVIP beside a price (the two dearest lines of the price lists) */
+.vtag { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; height: 1.5em; padding: 0 .5em; border-radius: .42em; font-size: max(.6em, .75rem); font-weight: 700; line-height: 1; letter-spacing: .04em; direction: ltr; color: #FFFFFF; background: var(--gold-metal); }
+
+/* phones/tablets: the top bar has a second row of page links (Header.astro), so the first block of every inner
+   page starts a little lower (the home price list does it itself: --top in PriceList.astro) */
+@media (max-width: 1020px) {
+  #main > :first-child:not(.plist) { margin-top: 44px; }
+  #main .lv { scroll-margin-top: 140px; }
+}

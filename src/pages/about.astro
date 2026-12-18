@@ -1,0 +1,131 @@
+---
+// «من نحن»: who the company is and why buy from it, from what its Facebook page states (Baghdad, Zain's exclusive
+// agent, 45k followers, delivery / reservation / in-store pickup) and what the owner added on 1 Dec (officially
+// registered, 15 years, six branches, the documents needed: src/lib/company.ts). Nothing beyond those facts is claimed.
+// One calm reading column: intro, a short facts line, the branches, «ليش تشتري منا» as an editorial list, how
+// ordering works with the documents needed.
+import Layout from '../layouts/Layout.astro';
+import { COUNT_LABEL } from '../lib/numbers';
+import { organization, breadcrumbs } from '../lib/seo';
+import { YEARS, BRANCHES, DOCUMENTS } from '../lib/company';
+---
+<Layout title="من نحن" page="about" og="about" ld={[organization(Astro.site!), breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['من نحن', '/about']])]} description={`عالم الأرقام المميزة: شركة عراقية مسجلة رسمياً، خبرة ${YEARS} سنة بأرقام آسياسيل المميزة، وفروع في ${BRANCHES.join(' و')}.`}>
+  <section class="ab">
+    <div class="wrap ab__in">
+      <header class="ab__head">
+        <h1 class="t-h2">من نحن</h1>
+        <p class="ab__intro">
+          <b>عالم الأرقام المميزة</b> شركة عراقية <b>مسجلة بشكل رسمي</b>، صار إلها <b>{YEARS} سنة بالسوق</b>. متخصصة بأرقام <b>آسياسيل</b> المميزة، و<b>وكيل حصري لآسياسيل</b>.
+          نجمعلك الأرقام الحلوة والسهلة الحفظ بمكان واحد، بأسعار واضحة وحالة حقيقية لكل رقم.
+        </p>
+      </header>
+
+      <dl class="ab__facts">
+        <div><dt>خبرة بالسوق</dt><dd dir="rtl">{YEARS} سنة</dd></div>
+        <div><dt>داخل العراق</dt><dd dir="rtl">{BRANCHES.length} فروع</dd></div>
+        
+        <div><dt>رقم مميز بالموقع</dt><dd>{COUNT_LABEL}</dd></div>
+      </dl>
+
+      <section class="ab__sec" aria-labelledby="branches">
+        <h2 id="branches" class="ab__h2">فروعنا</h2>
+        <ul class="br" role="list">
+          {BRANCHES.map((b) => (
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>{b}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="ab__sec" aria-labelledby="why">
+        <h2 id="why" class="ab__h2">ليش تشتري منا</h2>
+        <ul class="why" role="list">
+          <li><h3>شركة مسجلة بشكل رسمي</h3><p>تشتري رقمك من شركة رسمية، صار إلها {YEARS} سنة بالسوق.</p></li>
+          <li><h3>وكيل حصري لآسياسيل</h3><p>الرقم يوصلك من الوكيل مباشرة، بدون وسطاء.</p></li>
+          <li><h3>السعر واضح قبل لا تسأل</h3><p>كل رقم مكتوب سعره تحته، والأرقام مقسّمة حسب السعر.</p></li>
+          <li><h3>حالة حقيقية لكل رقم</h3><p>متاح، محجوز، أو مباع. حتى المباع يبقى ظاهر حتى تعرف شنو انباع.</p></li>
+          <li><h3>توصيل أو استلام من المحل</h3><p>تختار اللي يريحك: نوصل الرقم إلك، أو تستلمه من المحل.</p></li>
+          <li><h3>الطلب برسالة وحدة</h3><p>تضغط على الرقم، تطلبه على واتساب، ونتواصل وياك نكمل التفاصيل.</p></li>
+        </ul>
+      </section>
+
+      <section class="ab__sec" aria-labelledby="how">
+        <h2 id="how" class="ab__h2">طريقة الطلب</h2>
+        <ol class="how" role="list">
+          <li><span class="how__n" aria-hidden="true">1</span><div><h3>اختار رقمك</h3><p>تصفّح الأرقام حسب السعر، أو من صفحة البحث اختار رقم وكم مرة يتكرر.</p></div></li>
+          <li><span class="how__n" aria-hidden="true">2</span><div><h3>اطلبه على واتساب</h3><p>من صفحة الرقم، ضغطة وحدة وتوصلنا رسالة بالرقم وسعره.</p></div></li>
+          <li><span class="how__n" aria-hidden="true">3</span><div><h3>استلمه</h3><p>توصيل لحد بابك، أو استلام من المحل.</p></div></li>
+        </ol>
+        <div class="docs">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.4-1.5 1.4-2.2 2.7-2.2s2.3.7 2.7 2.2M14 10h4M14 14h4"/></svg>
+          <div>
+            <h3>الوثائق المطلوبة</h3>
+            <p>حضّر هاي الوثائق حتى نكمل شراء رقمك:</p>
+            <ul role="list">{DOCUMENTS.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="ab__cta">
+        <a class="btn btn-gold" href="/numbers">تصفّح الأرقام المميزة</a>
+        <a class="btn btn-glass" href="/contact">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .ab { padding: clamp(128px, 17vh, 176px) 0 clamp(80px, 10vh, 120px); }
+  .ab__in { max-width: 860px; }
+  .ab__head { display: grid; gap: 18px; }
+  .ab__intro { margin: 0; font-size: clamp(1.15rem, 1.05rem + .5vw, 1.4rem); line-height: 1.85; color: var(--ink-2); max-width: 44rem; }
+  .ab__intro b { color: var(--ink); font-weight: 700; }
+
+  .ab__facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(40px, 5vw, 56px) 0 0; border-block: 1px solid var(--line); }
+  .ab__facts div { display: grid; gap: 4px; padding: 20px 4px; }
+  .ab__facts div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 24px; }
+  .ab__facts dt { order: 2; font-size: var(--t-small); color: var(--ink-3); }
+  .ab__facts dd { order: 1; margin: 0; font-size: clamp(1.35rem, 1.15rem + .8vw, 1.75rem); font-weight: 700; color: var(--red); direction: ltr; text-align: right; unicode-bidi: plaintext; }
+
+  .ab__sec { margin-top: clamp(56px, 7vw, 88px); }
+  .ab__h2 { margin: 0 0 20px; font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 700; line-height: 1.25; }
+
+  .why { list-style: none; margin: 0; padding: 0; }
+  .why li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 8px 32px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
+  .why li:last-child { border-bottom: 1px solid var(--line); }
+  .why h3 { margin: 0; font-size: 1.15rem; font-weight: 700; color: var(--gold-hi); }
+  .why p { margin: 0; color: var(--ink-2); line-height: 1.75; }
+
+  .how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+  .how li { display: grid; gap: 14px; align-content: start; }
+  .how__n { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; color: #FFFFFF; background: var(--gold-metal); }
+  .how h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 700; }
+  .how p { margin: 0; color: var(--ink-2); line-height: 1.75; }
+
+  /* the branches: six equal places */
+  .br { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .br li { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 18px; border-radius: 18px; font-size: 1.15rem; font-weight: 700; background: #ECE8E9; box-shadow: inset 0 0 0 1px var(--line); }
+  .br svg { width: 24px; flex: none; fill: none; stroke: var(--blue-hi); stroke-width: 1.8; stroke-linejoin: round; }
+
+  /* what the buyer brings */
+  .docs { display: flex; align-items: flex-start; gap: 16px; margin-top: 36px; padding: clamp(20px, 3vw, 28px); border-radius: 20px; background: linear-gradient(160deg, rgb(232 34 40 / .12), transparent 60%), #ECE8E9; box-shadow: inset 0 0 0 1px rgb(232 34 40 / .3); }
+  .docs svg { width: 32px; flex: none; fill: none; stroke: var(--gold-hi); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .docs h3 { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--gold-hi); }
+  .docs p { margin: 4px 0 14px; color: var(--ink-2); line-height: 1.75; }
+  .docs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .docs li { padding: 7px 12px; border-radius: 999px; font-weight: 700; background: rgb(28 20 22 / .06); box-shadow: inset 0 0 0 1px rgb(28 20 22 / .12); }
+
+  .ab__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(56px, 7vw, 88px); }
+  .ab__cta .btn { --h: 56px; font-weight: 700; }
+
+  @media (max-width: 700px) {
+    .ab__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ab__facts div:nth-child(odd) { border-inline-start: 0; padding-inline-start: 4px; }
+    .ab__facts div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+    .br { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .br li { gap: 10px; padding-inline: 14px; font-size: 1.0625rem; }
+    .why li { grid-template-columns: minmax(0, 1fr); }
+    .how { grid-template-columns: minmax(0, 1fr); }
+    .how li { grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
+    .ab__cta .btn { flex: 1 1 100%; }
+  }
+</style>

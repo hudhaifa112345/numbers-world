@@ -1,0 +1,44 @@
+// NEW SITE (18 Dec 2026): Worker, Supabase, Turnstile and GitHub values are TODO. Fill them with this site's own values.
+{
+  // Preview site on Cloudflare Workers (static assets from dist).
+  // No secret values here (security item 9): secrets go in `npx wrangler secret put <NAME>` only.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "new-site-preview",
+  // the company domain will be connected in the Cloudflare dashboard (Worker > Domains), not here.
+  // workers_dev keeps the first link open on purpose: the owner is signed in on it on his phone.
+  "workers_dev": true,
+  "main": "./worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash",
+    // videos go through the worker so they answer Range requests (iPhone Safari and scroll-scrubbing need it)
+    // /admin goes through the worker so the session is checked on the server before any dashboard HTML is sent
+    "run_worker_first": ["/video/*", "/api/*", "/admin", "/admin/*"]
+  },
+  "observability": { "enabled": true },
+  // per-IP limit for /api/view (security item 33). namespace_id is just a number unique in the account.
+  "ratelimits": [
+    { "name": "VIEW_LIMITER", "namespace_id": "42001", "simple": { "limit": 30, "period": 60 } },
+    // dashboard sign-in / password reset (security item 11): 5 tries a minute per IP and per email
+    { "name": "LOGIN_LIMITER", "namespace_id": "42002", "simple": { "limit": 5, "period": 60 } }
+  ],
+  // secret (not here): VIEW_TOKEN = `npx wrangler secret put VIEW_TOKEN`, same value as private.app_secrets 'view_token' in Supabase
+  // daily 06:00 Baghdad (03:00 UTC): keep the free Supabase project awake (worker/index.js → scheduled)
+  "triggers": { "crons": [] }, // re-enable once the new Supabase project exists
+  // PUBLIC values only (the publishable key is made for browsers; RLS protects the data).
+  // The Supabase SECRET key is never written here: `npx wrangler secret put SUPABASE_SECRET_KEY` in phase 5.
+  "vars": {
+    "SUPABASE_URL": "TODO-new-supabase-project-url",
+    "SUPABASE_PUBLISHABLE_KEY": "TODO-new-publishable-key",
+    // Cloudflare Turnstile on the dashboard sign-in (public site key). The SECRET is `npx wrangler secret put TURNSTILE_SECRET`.
+    // Turnstile widget for the dashboard sign-in: add the workers.dev link and the company domain to it.
+    "TURNSTILE_SITE_KEY": "TODO-new-turnstile-site-key",
+    // automatic rebuild after a dashboard save: GitHub Actions workflow deploy.yml in this repo.
+    // The token is a secret: `npx wrangler secret put GITHUB_DEPLOY_TOKEN` (fine-grained, this repo only, Actions read/write).
+    "GITHUB_REPO": "TODO-new-repo",
+    "GITHUB_BRANCH": "main"
+  }
+}

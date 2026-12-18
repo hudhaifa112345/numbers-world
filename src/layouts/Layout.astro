@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_LIVE, ogImage, jsonLd, type OgKey } from '../lib/seo';
+
+interface Props {
+  title: string; description?: string; page?: string;
+  /** where «رجوع» goes when the visitor did not come from another page of the site (every page but home has it) */ back?: string;
+  /** share image key (public/og/) */ og?: OgKey;
+  /** schema.org nodes for this page (src/lib/seo.ts) */ ld?: object[];
+  /** keep this page out of Google even after go-live (404, favourites) */ noindex?: boolean;
+}
+const { title, description = 'عالم الأرقام المميزة، وكيل آسياسيل المعتمد في العراق. تصفّح أرقام آسياسيل المميزة بأسعارها وحالتها، واطلب رقمك عبر واتساب.', page = '', back = page === 'home' ? undefined : '/', og = 'default', ld = [], noindex = false } = Astro.props;
+// SEO (contract item 15): canonical + share tags on every page. Indexing follows SITE_LIVE in seo.ts.
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, '') || '/', site).href;
+const image = new URL(ogImage(og), site).href;
+const robots = SITE_LIVE && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+// Cloudflare Web Analytics (cookie-free, so no consent banner): the site token comes from the Cloudflare dashboard
+// (PUBLIC_CF_BEACON in .env). Once the company domain is on Cloudflare, its automatic setup can replace this.
+const beacon = import.meta.env.PUBLIC_CF_BEACON as string | undefined;
+const full = page === 'home' ? `عالم الأرقام المميزة · ${title}` : `${title} · عالم الأرقام المميزة`;
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#F9F8F8" />
+    <meta name="color-scheme" content="dark" />
+    {/* iPhones must not turn the numbers on the cards into call links (it rewrites the card); real call links use tel: */}
+    <meta name="format-detection" content="telephone=no" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="عالم الأرقام المميزة" />
+    <meta property="og:locale" content="ar_IQ" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.length > 0 && <script type="application/ld+json" is:inline set:html={jsonLd(ld)} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <slot name="head" />
+    <link rel="preload" href="/fonts/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/thmanyahsans-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/rubik-digits-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/thmanyahserifdisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body data-page={page}>
+    <div class="sky" aria-hidden="true"><i class="sky__glow"></i></div>
+    <div class="progress" aria-hidden="true"><i data-progress></i></div>
+    <a class="skip" href="#main">انتقل للمحتوى</a>
+    <Header page={page} back={back} />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>
+      import '../scripts/common';
+    </script>
+    {beacon && /^[a-f0-9]{32}$/.test(beacon) && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  .skip { position: fixed; top: 10px; inset-inline-start: 10px; z-index: 100; padding: 10px 16px; border-radius: 12px; background: var(--gold); color: #FFFFFF; transform: translateY(-160%); transition: transform .2s; }
+  .skip:focus { transform: none; }
+</style>

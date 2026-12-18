@@ -1,0 +1,54 @@
+---
+// Dashboard sign-in. Served by the worker (worker/admin/pages.js): it injects the Turnstile site key into
+// [data-turnstile] and sends a signed-in owner straight to /admin. The form posts JSON to /api/admin/login,
+// which sets the HttpOnly session cookies; this page never sees a token.
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="تسجيل الدخول">
+  <main class="auth">
+    <div class="auth__card">
+      <p class="auth__name">عالم الأرقام المميزة</p>
+
+      <section data-pane="login">
+        <form data-login novalidate>
+          <h1>لوحة التحكم</h1>
+          <p>سجّل دخولك حتى تدير الأرقام والأسعار.</p>
+          <label class="field">
+            <span>الإيميل</span>
+            <input class="input" type="email" name="email" dir="ltr" autocomplete="username" inputmode="email" required maxlength="254" />
+          </label>
+          <label class="field">
+            <span>كلمة المرور</span>
+            <input class="input" type="password" name="password" dir="ltr" autocomplete="current-password" required maxlength="128" />
+          </label>
+          <div class="ts" data-ts-slot></div>
+          <button class="btn btn--gold btn--block" type="submit">دخول</button>
+          <p class="msg" data-msg role="status" aria-live="polite"></p>
+          <button class="link" type="button" data-show="forgot">نسيت كلمة المرور؟</button>
+        </form>
+      </section>
+
+      <section data-pane="forgot" hidden>
+        <form data-forgot novalidate>
+          <h1>استعادة كلمة المرور</h1>
+          <p>اكتب إيميل اللوحة، ويوصلك رابط تغيّر بيه كلمة المرور.</p>
+          <label class="field">
+            <span>الإيميل</span>
+            <input class="input" type="email" name="email" dir="ltr" autocomplete="username" inputmode="email" required maxlength="254" />
+          </label>
+          <div class="ts" data-ts-slot></div>
+          <button class="btn btn--gold btn--block" type="submit">أرسل الرابط</button>
+          <p class="msg" data-msg role="status" aria-live="polite"></p>
+          <button class="link" type="button" data-show="login">رجوع لتسجيل الدخول</button>
+        </form>
+      </section>
+
+      <!-- one Turnstile widget, moved into whichever form is showing; the worker fills data-sitekey -->
+      <div data-turnstile data-sitekey="" data-language="ar" data-theme="dark"></div>
+    </div>
+  </main>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer is:inline></script>
+  <script>
+    import '../../scripts/admin/login';
+  </script>
+</AdminLayout>

@@ -1,0 +1,53 @@
+# Safety net for "a dashboard save updates the site" (contract item 13).
+# Normally the worker starts deploy.yml right after each save. If that call fails (for example the worker's
+# GitHub token expired or was revoked), this check catches it: every 30 minutes from 6:00 to 23:59 Baghdad time
+# it asks the database when the last dashboard change happened, and if that is newer than the last successful
+# deploy, it starts deploy.yml. Changes made at night show up with the first run in the morning.
+# Security (items 1, 10): no personal token. It uses GitHub's own short-lived GITHUB_TOKEN (this repo only,
+# actions read/write) and the READ-ONLY database user already used by the nightly backup (SUPABASE_DB_URL).
+name: Auto update after dashboard changes
+
+on:
+  schedule:
+    - cron: '*/30 3-20 * * *' # UTC = 6:00–23:59 Baghdad
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Deploy even if nothing changed (to test this workflow)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: auto-update
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Rebuild the site if the dashboard changed something
+        env:
+          PGURL: ${{ secrets.SUPABASE_DB_URL }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PGURL" ]; then echo "::error::GitHub secret SUPABASE_DB_URL is missing"; exit 1; fi
+          changed=$(psql "$PGURL" -At -v ON_ERROR_STOP=1 -c "select coalesce(extract(epoch from max(created_at))::bigint, 0) from public.admin_audit_log")
+          # a deploy that is queued or running already will include the change
+          busy=$(gh run list --workflow deploy.yml --limit 5 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$busy" != "0" ]; then echo "A deploy is already running."; exit 0; fi
+          last=$(gh run list --workflow deploy.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // "1970-01-01T00:00:00Z"')
+          deployed=$(date -d "$last" +%s)
+          echo "Last dashboard change: $(date -u -d @"$changed")  ·  last deploy: $last"
+          if [ "$FORCE" = "true" ] || [ "$changed" -gt "$deployed" ]; then
+            echo "Newer change found, starting the deploy."
+            gh workflow run deploy.yml --ref main
+          else
+            echo "Site is up to date."
+          fi

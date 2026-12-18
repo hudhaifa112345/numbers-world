@@ -1,0 +1,26 @@
+---
+// Home: the way to the search page (/search). No typing anywhere in it (Huthaifa, 30 Nov).
+---
+<section class="invite" aria-labelledby="invite-title">
+  <div class="wrap invite__in">
+    <h2 id="invite-title" class="t-h2" data-reveal>ابحث عن رقمك</h2>
+    <p class="lede" data-reveal style="--d:.06s">اختار رقم تحبه وكم مرة يتكرر، وتطلعلك أرقامه. بدون كتابة.</p>
+    <a class="btn btn-gold invite__go" href="/search" data-reveal style="--d:.12s">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+      ابدأ البحث
+    </a>
+  </div>
+</section>
+
+<style is:global>
+  .invite { padding: clamp(72px, 10vh, 120px) 0; }
+  .invite__in { display: grid; justify-items: center; gap: 12px; text-align: center; padding: clamp(40px, 6vw, 72px) clamp(18px, 4vw, 56px); border-radius: 32px;
+    position: relative; overflow: hidden; isolation: isolate; color: #FFFFFF;
+    background: radial-gradient(80% 90% at 85% 0%, rgb(255 255 255 / .22), transparent 60%), linear-gradient(135deg, #F23C41 0%, #E82228 45%, #A30F14 100%);
+    box-shadow: 0 30px 60px -34px rgb(232 34 40 / .9); }
+  .invite__in::after { content: ""; position: absolute; inset: auto -10% -60% auto; z-index: -1; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(255 255 255 / .18); box-shadow: 0 0 0 40px rgb(255 255 255 / .04), 0 0 0 90px rgb(255 255 255 / .03); }
+  .invite .lede { color: rgb(255 255 255 / .88); }
+  .invite .invite__go { background: #FFFFFF; color: var(--red); box-shadow: 0 14px 30px -14px rgb(60 0 4 / .55); }
+  @media (hover: hover) and (pointer: fine) { .invite .invite__go:hover { filter: none; background: #FFF1F1; } }
+  .invite__go { --h: 60px; min-width: 15rem; margin-top: 16px; font-size: 1.125rem; font-weight: 700; }
+</style>

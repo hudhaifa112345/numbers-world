@@ -1,0 +1,31 @@
+---
+// New password after the email link (security item 16). Supabase's one-time, short-lived link lands here with
+// the token in the URL #fragment (never sent to any server in a request line, never in logs). The script reads
+// it, wipes it from the address bar at once, and sends it once to /api/admin/reset with the new password.
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+<AdminLayout title="كلمة مرور جديدة">
+  <main class="auth">
+    <div class="auth__card">
+      <p class="auth__name">عالم الأرقام المميزة</p>
+      <form data-reset novalidate>
+        <h1>كلمة مرور جديدة</h1>
+        <p data-lede>اختار كلمة مرور جديدة للوحة (10 حروف أو أكثر).</p>
+        <label class="field">
+          <span>كلمة المرور الجديدة</span>
+          <input class="input" type="password" name="password" dir="ltr" autocomplete="new-password" required minlength="10" maxlength="128" />
+        </label>
+        <label class="field">
+          <span>أعد كتابتها</span>
+          <input class="input" type="password" name="again" dir="ltr" autocomplete="new-password" required minlength="10" maxlength="128" />
+        </label>
+        <button class="btn btn--gold btn--block" type="submit">احفظ كلمة المرور</button>
+        <p class="msg" data-msg role="status" aria-live="polite"></p>
+        <a class="link" href="/admin/login">رجوع لتسجيل الدخول</a>
+      </form>
+    </div>
+  </main>
+  <script>
+    import '../../scripts/admin/reset';
+  </script>
+</AdminLayout>

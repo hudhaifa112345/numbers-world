@@ -1,0 +1,80 @@
+---
+// Home step 2: three available numbers, prices rising gently from the first level up (no expensive numbers on
+// the home page, so nobody is scared off at the first look), then the card that leads to all the numbers.
+// Phones: a sideways rail that ends on that card.
+import SimCard from '../SimCard.astro';
+import MoreTile from '../MoreTile.astro';
+import { BANDS, samples, strongest, picked, COUNT_LABEL } from '../../lib/numbers';
+
+// «أرقام مختارة»: the owner's own picks from the dashboard (is_featured, in his order) when he has chosen any;
+// until then three examples that rise gently: the cheapest line, one a little above it, one half-way (75, 250, 600 ألف today)
+const lines = BANDS.filter((b) => b.key !== 'ask');
+const auto = [...new Set([0, .15, .5].map((f) => lines[Math.floor(f * lines.length)]))]
+  .map((b) => samples(b, 3)[0])
+  .filter((n): n is NonNullable<typeof n> => !!n);
+const picks = picked.length ? picked.slice(0, 3) : auto;
+const deck = strongest(12).filter((n) => !picks.includes(n)).slice(0, 3).map((n) => n.msisdn);
+---
+<section class="block" aria-labelledby="picks-title">
+  <div class="wrap">
+    <header class="block__head">
+      <h2 id="picks-title" class="t-h2" data-reveal>أرقام مميزة متاحة</h2>
+      <p class="lede" data-reveal style="--d:.08s">أمثلة من أرقامنا المتاحة للطلب الآن، وعندنا أكثر بكل الأسعار.</p>
+    </header>
+  </div>
+  <div class="rail" data-reveal style="--d:.12s">
+    {picks.map((n) => <div class="rail__cell"><SimCard n={n} /></div>)}
+    <div class="rail__cell">
+      <MoreTile samples={deck} href="/numbers" count={COUNT_LABEL} unit="رقم مميز" text="شوف كل الأرقام مقسّمة حسب السعر، من الأرخص للأغلى." action="عرض جميع الأرقام" />
+    </div>
+  </div>
+  <div class="rail-dots" aria-hidden="true">{[...picks, 0].map(() => <i></i>)}</div>
+</section>
+
+<style is:global>
+  /* shared section rhythm for the home blocks */
+  .block { position: relative; padding: clamp(64px, 9vh, 104px) 0; }
+  .block__head { display: grid; gap: 12px; margin-bottom: 36px; }
+  .block__head .lede { max-width: 34rem; }
+  /* desktop: three cards in a row, the «all numbers» card under them; phones: a sideways rail */
+  .rail { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .rail > .rail__cell:last-child { grid-column: 1 / -1; }
+  .rail__cell { display: flex; } .rail__cell > * { flex: 1; }
+  /* phones/tablets (owner's request): a slider. One card in full and a clear slice of the next one, so it's plain
+     there is more to swipe; every card in a rail the same size, the «عرض الكل» card included; dots under it. */
+  .rail-dots { display: none; }
+  @media (max-width: 1100px) {
+    .rail { width: 100%; display: flex; align-items: stretch; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+      padding: 4px var(--gutter) 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .rail::-webkit-scrollbar { display: none; }
+    .rail__cell { flex: 0 0 min(76vw, 340px); scroll-snap-align: start; }
+    /* a little bigger number cards in the rail */
+    .rail .sim__in { padding: 18px 18px 14px; }
+    .rail .sim__num { margin: 24px 0 26px; }
+    .rail-dots { display: flex; justify-content: center; gap: 6px; margin-top: 2px; }
+    .rail-dots i { width: 6px; height: 6px; border-radius: 999px; background: rgb(28 20 22 / .22); transition: width 240ms var(--ease-out), background-color 240ms ease; }
+    .rail-dots i.is-on { width: 18px; background: var(--gold); }
+  }
+</style>
+
+<script>
+  // slider dots: the dot of the card most in view lights up (RTL-safe: measured from the cards' positions)
+  document.querySelectorAll<HTMLElement>('.rail').forEach((rail) => {
+    const dots = rail.nextElementSibling?.classList.contains('rail-dots') ? [...rail.nextElementSibling.children] : [];
+    if (!dots.length) return;
+    const cells = [...rail.children] as HTMLElement[];
+    let tick = false;
+    const update = () => {
+      tick = false;
+      const r = rail.getBoundingClientRect();
+      const start = r.right - parseFloat(getComputedStyle(rail).paddingRight);
+      let best = 0, bestD = Infinity;
+      cells.forEach((c, i) => { const d = Math.abs(c.getBoundingClientRect().right - start); if (d < bestD) { bestD = d; best = i; } });
+      // at the far end the last card counts even if it can't snap to the start
+      if (rail.scrollWidth - rail.clientWidth - Math.abs(rail.scrollLeft) < 4) best = cells.length - 1;
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === best));
+    };
+    rail.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  });
+</script>

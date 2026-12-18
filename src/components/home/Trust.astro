@@ -1,0 +1,34 @@
+---
+// Home step 3: one short trust line about the agency and how you receive the number,
+// on a solid Asiacell-red band.
+const facts = ['أرقام حقيقية من مصدرها الرسمي', 'احجز رقمك قبل الشراء', 'توصيل أو استلام من المحل'];
+---
+<section class="trust" aria-labelledby="trust-title">
+  <div class="wrap trust__box">
+    <h2 id="trust-title" class="trust__title" data-reveal>عالم الأرقام المميزة، وكيل آسياسيل المعتمد</h2>
+    <ul class="trust__facts">
+      {facts.map((f, i) => (
+        <li data-reveal style={`--d:${.1 + i * .07}s`}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>{f}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style is:global>
+  /* a deep Asiacell-red gradient laid over the blurred red photo, with one soft glow drifting through it */
+  .trust { position: relative; isolation: isolate; padding: clamp(84px, 12vh, 128px) 0; overflow: hidden; color: #FFFFFF;
+    background: linear-gradient(135deg, rgb(242 60 65 / .93) 0%, rgb(232 34 40 / .94) 45%, rgb(140 12 17 / .96) 100%), url("/bg/blur-red-landscape.webp") center / cover; }
+  .trust::before { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; left: -20vmax; top: -30vmax; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(255 255 255 / .22), transparent); animation: trust-glow 16s var(--ease-io) infinite alternate; }
+  @keyframes trust-glow { to { transform: translate3d(70vw, 30vmax, 0); } }
+  @media (prefers-reduced-motion: reduce) { .trust::before { animation: none; } }
+  .trust__box { display: grid; justify-items: center; gap: 28px; text-align: center; }
+  .trust__title { margin: 0; max-width: 18ch; font-size: var(--t-h2); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+  .trust__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; font-size: var(--t-lede); font-weight: 500; color: #FFFFFF; }
+  .trust__facts li { display: inline-flex; align-items: center; gap: 8px; }
+  .trust__facts svg { width: 20px; flex: none; fill: none; stroke: #FFFFFF; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 760px) { .trust__facts { flex-direction: column; align-items: center; gap: 12px; } }
+</style>
+

@@ -1,0 +1,190 @@
+---
+// «البحث» (Huthaifa, 30 Nov): nothing to type. 1) pick a digit, 2) pick how many times in a row it repeats, written as
+// it looks (777, 7777 …), from 3 up to the longest one we really have; the numbers follow at once, cheapest first, the
+// repetition in gold. Only choices that have numbers are offered, so the visitor never meets an empty result.
+// The choice lives in the link (/search?d=7&n=4), so it can be shared.
+import Layout from '../layouts/Layout.astro';
+import SimCard from '../components/SimCard.astro';
+import StatusIcon from '../components/StatusIcon.astro';
+import { all, priceOf, groups } from '../lib/numbers';
+import { hasRepeat, longestRepeat } from '../lib/repeats';
+import { breadcrumbs } from '../lib/seo';
+
+const ST: Record<string, string> = { available: 'a', reserved: 'r', sold: 's' };
+const found = all.filter((n) => hasRepeat(n.msisdn));
+// number|status|price|grouped
+const data = found.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.msisdn).join('.')].join('|')).join(';');
+const digits = [...'0123456789'].filter((d) => found.some((n) => longestRepeat(n.msisdn, d)));
+---
+<Layout title="البحث" page="search" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['البحث', '/search']])]} description="ابحث عن رقم آسياسيل مميز بدون كتابة: اختر الرقم الذي تحبه وكم مرة يتكرر، مثل 777 أو 7777، وتظهر لك الأرقام بأسعارها.">
+  <section class="sp" data-search data-list={data}>
+    <div class="wrap">
+      <header class="sp__head">
+        <h1 class="t-h2">ابحث عن رقمك</h1>
+        <p class="sp__how">بدون كتابة، بس اختار.</p>
+      </header>
+
+      <section class="sp__step" aria-labelledby="s1">
+        <h2 class="sp__t" id="s1"><span class="sp__n" aria-hidden="true">1</span>يا رقم تحبه يتكرر؟</h2>
+        <div class="sp__digits" role="group" aria-labelledby="s1">
+          {digits.map((d) => <button type="button" class="pick pick--digit" data-digit={d} aria-pressed="false"><span class="msisdn">{d}</span></button>)}
+        </div>
+      </section>
+
+      <section class="sp__step" aria-labelledby="s2" data-step2 hidden>
+        <h2 class="sp__t" id="s2"><span class="sp__n" aria-hidden="true">2</span>كم مرة يتكرر؟</h2>
+        <div class="sp__times" role="group" aria-labelledby="s2" data-times></div>
+      </section>
+
+      <section class="sp__out" aria-labelledby="s3" data-out hidden>
+        <h2 class="sp__t sp__t--out" id="s3" aria-live="polite" data-title></h2>
+        <ul class="sgrid" role="list" data-grid></ul>
+        <button type="button" class="btn btn-glass sp__more" data-more hidden>عرض أرقام أكثر</button>
+      </section>
+      <noscript><p class="sp__how">البحث يحتاج تفعيل JavaScript. شوف <a href="/numbers">كل الأرقام المميزة</a>.</p></noscript>
+    </div>
+  </section>
+  <template data-state-icons><StatusIcon status="available" /><StatusIcon status="reserved" /><StatusIcon status="sold" /></template>
+  <!-- loads the card styles for the cards drawn below -->
+  <template><SimCard n={all[0]} /></template>
+</Layout>
+
+<script>
+  import { longestRepeat } from '../lib/repeats';
+  import { priceHtml } from '../lib/price';
+  const root = document.querySelector<HTMLElement>('[data-search]');
+  if (root) {
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const list = (root.dataset.list || '').split(';').map((r) => { const [m, s, p, g] = r.split('|'); return { m, s, p: Number(p), g }; });
+    const icons = [...(document.querySelector<HTMLTemplateElement>('[data-state-icons]')?.content.children ?? [])].map((x) => x.outerHTML);
+    const ST: Record<string, [string, string, number]> = { a: ['is-ok', 'متاح', 0], r: ['is-hold', 'محجوز', 1], s: ['is-sold', 'مباع', 2] };
+    const digitBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-digit]')];
+    const step2 = $('[data-step2]'), times = $('[data-times]'), out = $('[data-out]'), title = $('[data-title]'), grid = $('[data-grid]'), more = $<HTMLButtonElement>('[data-more]');
+    const PAGE = 12;
+    let digit = '', count = 0, limit = PAGE;
+
+    type Row = typeof list[number] & { at: number };
+    /** the numbers of a digit, by how many times it repeats */
+    const byCount = (d: string) => {
+      const map = new Map<number, Row[]>();
+      for (const x of list) {
+        const r = longestRepeat(x.m, d);
+        if (r) (map.get(r[1]) ?? map.set(r[1], []).get(r[1])!).push({ ...x, at: r[0] });
+      }
+      return map;
+    };
+    let options = new Map<number, Row[]>();
+
+    /** the number in its groups, the repetition in gold (it may cross a dot) */
+    const marked = (x: Row) => {
+      let k = 0, html = '', open = false;
+      for (const ch of x.g) {
+        if (ch === '.') { html += '<i class="sim__dot">.</i>'; continue; }
+        const inside = k >= x.at && k < x.at + count;
+        if (inside !== open) { html += inside ? '<mark>' : '</mark>'; open = inside; }
+        html += ch; k++;
+      }
+      return open ? html + '</mark>' : html;
+    };
+    const card = (x: Row) => {
+      const [cls, word, i] = ST[x.s];
+      return `<li><article class="sim ${cls}"><div class="sim__in">
+        <div class="sim__top"><span class="sim__state ${cls}">${icons[i] || ''}${word}</span></div>
+        <p class="sim__num" data-parts="${x.g.split('.').length}"><span class="sr-only">${x.g}</span><span class="msisdn" aria-hidden="true">${marked(x)}</span></p>
+        <div class="sim__bottom"><p class="sim__price">${priceHtml(x.p)}</p>
+          <button class="sim__fav" type="button" aria-pressed="false" data-fav="${x.m}" aria-label="أضف ${x.g} للمفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button><span class="sim__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <a class="sim__link" href="/n/${x.m}"><span class="sr-only">تفاصيل الرقم ${x.g}</span></a>
+        ${x.s === 's' ? '<span class="sim__stamp" aria-hidden="true">مباع</span>' : ''}
+      </div></article></li>`;
+    };
+    const timesWord = (n: number) => `${n} ${n <= 10 ? 'مرات' : 'مرة'}`;
+    const show = (el: HTMLElement, block: ScrollLogicalPosition) =>
+      el.scrollIntoView({ block, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+    const results = () => {
+      const rows = [...(options.get(count) ?? [])].sort((a, b) => ST[a.s][2] - ST[b.s][2] || (a.p || Infinity) - (b.p || Infinity) || 0);
+      out.hidden = !rows.length;
+      if (!rows.length) { grid.innerHTML = ''; return; }
+      title.innerHTML = `الأرقام اللي بيها <span class="msisdn">${digit.repeat(count)}</span> <small>(${rows.length} رقم)</small>`;
+      grid.innerHTML = rows.slice(0, limit).map(card).join('');
+      more.hidden = rows.length <= limit;
+      (window as unknown as { syncFavs?: () => void }).syncFavs?.();
+    };
+    const render = () => {
+      digitBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.digit === digit)));
+      options = digit ? byCount(digit) : new Map();
+      const counts = [...options.keys()].sort((a, b) => a - b);
+      if (!options.has(count)) count = 0;
+      step2.hidden = !digit;
+      times.dataset.n = String(counts.length);
+      times.innerHTML = counts.map((n) => `<button type="button" class="pick pick--times" data-count="${n}" aria-pressed="${n === count}"><span class="msisdn">${digit.repeat(n)}</span><small>${timesWord(n)}</small></button>`).join('');
+      results();
+      const u = new URL(location.href);
+      digit ? u.searchParams.set('d', digit) : u.searchParams.delete('d');
+      count ? u.searchParams.set('n', String(count)) : u.searchParams.delete('n');
+      history.replaceState(history.state, '', u.pathname + u.search);
+    };
+    digitBtns.forEach((b) => b.addEventListener('click', () => { digit = b.dataset.digit!; limit = PAGE; render(); show(step2, 'nearest'); }));
+    times.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-count]');
+      if (!b) return;
+      count = Number(b.dataset.count); limit = PAGE;
+      times.querySelectorAll('[data-count]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      results();
+      const u = new URL(location.href); u.searchParams.set('n', String(count)); history.replaceState(history.state, '', u.pathname + u.search);
+      show(out, 'start');
+    });
+    more.addEventListener('click', () => {
+      const next = limit; // the keyboard stays where the new numbers start
+      limit += PAGE; results();
+      grid.querySelectorAll<HTMLElement>('.sim__link')[next]?.focus({ preventScroll: true });
+    });
+
+    const q = new URL(location.href).searchParams;
+    digit = digitBtns.some((b) => b.dataset.digit === q.get('d')) ? q.get('d')! : '';
+    count = Number(q.get('n')) || 0;
+    render();
+  }
+</script>
+
+<style is:global>
+  .sp { padding: clamp(112px, 15vh, 152px) 0 clamp(80px, 10vh, 120px); min-height: 90vh; }
+  .sp__head { display: grid; gap: 4px; text-align: center; }
+  .sp__how { margin: 0; font-size: 1.125rem; font-weight: 500; color: var(--ink); text-align: center; }
+  .sp__how a { color: var(--gold-hi); text-decoration: underline; }
+  .sp__step { width: min(100%, 46rem); margin: 28px auto 0; scroll-margin-block: 140px 24px; }
+  .sp__t { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: clamp(1.25rem, 1.1rem + .7vw, 1.6rem); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .sp__n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 999px; font-size: 1.0625rem; color: #FFFFFF; background: var(--gold-metal); }
+
+  /* a choice: large, one tap, gold when chosen */
+  .pick { display: grid; place-items: center; align-content: center; gap: 4px; min-width: 0; border-radius: 16px; border: 1px solid transparent; color: var(--ink);
+    background: linear-gradient(var(--bg), var(--bg)) padding-box,
+      linear-gradient(155deg, rgb(232 34 40 / .8) 0%, rgb(232 34 40 / .35) 35%, rgb(28 20 22 / .25) 65%, rgb(28 20 22 / .45) 100%) border-box;
+    transition: filter 200ms ease, transform 160ms var(--ease-out); }
+  .pick:active { transform: scale(.96); }
+  .pick:focus-visible { border-radius: 16px; }
+  .pick .msisdn { letter-spacing: .01em; line-height: 1.1; }
+  .pick[aria-pressed="true"] { color: #FFFFFF; background: var(--gold-metal); border-color: transparent; }
+  .sp__digits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; direction: ltr; }
+  .pick--digit { min-height: 64px; font-size: 2rem; }
+  .sp__times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .sp__times[data-n="1"] { grid-template-columns: minmax(0, 1fr); }
+  .sp__times[data-n="2"], .sp__times[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pick--times { min-height: 78px; padding: 8px 4px; font-size: clamp(1.25rem, 6vw, 1.75rem); }
+  .pick--times small { font-size: .9375rem; font-weight: 700; color: var(--red); }
+  .pick--times[aria-pressed="true"] small { color: #FFFFFF; }
+
+  .sp__out { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgb(232 34 40 / .35); scroll-margin-top: 92px; }
+  .sp__t--out { flex-wrap: wrap; gap: 6px 8px; }
+  .sp__t--out .msisdn { color: var(--gold-hi); }
+  .sp__t--out small { font-size: 1rem; font-weight: 500; color: var(--ink-2); }
+  .sgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sgrid > li { display: flex; } .sgrid > li > .sim { flex: 1; }
+  .sp__more { display: flex; margin: 24px auto 0; }
+  .sp__more[hidden] { display: none; }
+  @media (min-width: 620px) { .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 901px) { .sp__digits { grid-template-columns: repeat(10, minmax(0, 1fr)); } .sp__times[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1180px) { .sgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 1020px) { .sp__out { scroll-margin-top: 128px; } }
+  @media (hover: hover) and (pointer: fine) { .pick:hover { filter: brightness(1.16); } }
+</style>

@@ -1,0 +1,50 @@
+---
+// «سياسة الخصوصية»: short and true to what the site does today. No accounts, no forms that store anything:
+// favourites stay on the visitor's device; orders go through WhatsApp (Meta's own policy applies there); the
+// hosting keeps standard technical logs. Visit counting (contract item 14) is described as it will work:
+// anonymous counts only. Huthaifa reviews this text with the owner before launch.
+import Layout from '../layouts/Layout.astro';
+const EMAIL = ''; // TODO: the new company's email
+const updated = '28 نوفمبر 2026';
+---
+<Layout title="سياسة الخصوصية" page="privacy" og="privacy" description="كيف يتعامل موقع عالم الأرقام المميزة مع معلوماتك: بلا حسابات، والمفضلة محفوظة على جهازك، والطلب عبر واتساب.">
+  <section class="pv">
+    <div class="wrap pv__in">
+      <header class="pv__head">
+        <h1 class="t-h2">سياسة الخصوصية</h1>
+        <p class="lede">باختصار: ما نطلب منك حساب، وما نحفظ اسمك أو رقمك بالموقع. هنا التفاصيل.</p>
+        <p class="pv__date">آخر تحديث: {updated}</p>
+      </header>
+
+      <div class="pv__body">
+        <section><h2>شنو نجمع؟</h2>
+          <p>تكدر تتصفح كل الموقع بدون تسجيل وبدون ما تكتب أي معلومة عنك. الموقع ما بي حسابات ولا استمارات تنحفظ.</p></section>
+        <section><h2>المفضلة</h2>
+          <p>الأرقام اللي تحفظها بالقلب تنحفظ <b>على جهازك بس</b> (بذاكرة المتصفح)، وما توصلنا. إذا مسحت بيانات المتصفح تنمسح وياها.</p></section>
+        <section><h2>الطلب على واتساب</h2>
+          <p>لما تضغط «اطلب على واتساب» ينفتح واتساب عندك برسالة جاهزة، وإنت تختار ترسلها أو لا. المحادثة تصير على واتساب، وتنطبق عليها سياسة خصوصية واتساب. نستخدم رقمك واسمك بالمحادثة بس حتى نكمل طلبك.</p></section>
+        <section><h2>عدد الزيارات</h2>
+          <p>نحسب عدد زيارات الموقع وعدد مشاهدات كل رقم حتى نعرف شنو الأرقام اللي تعجب الناس. هذا عدد بس، بدون ما نعرف منو إنت.</p></section>
+        <section><h2>الاستضافة والأمان</h2>
+          <p>الموقع مستضاف على خوادم Cloudflare، وتنحفظ عندهم سجلات تقنية اعتيادية (مثل وقت الزيارة) لحماية الموقع من الهجمات. كل الاتصال بالموقع مشفّر (HTTPS).</p></section>
+        <section><h2>صورة المشاركة</h2>
+          <p>صورة الرقم اللي تشاركها تنصنع على جهازك نفسه، وإنت تختار وين ترسلها.</p></section>
+        <section><h2>تواصل ويانا</h2>
+          <p>إذا عندك أي سؤال عن خصوصيتك، راسلنا على <a href={`mailto:${EMAIL}`} dir="ltr">{EMAIL}</a> أو من <a href="/contact">صفحة التواصل</a>.</p></section>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  .pv { padding: clamp(128px, 17vh, 176px) 0 clamp(80px, 10vh, 120px); }
+  .pv__in { max-width: 760px; }
+  .pv__head { display: grid; gap: 12px; }
+  .pv__date { margin: 0; font-size: var(--t-small); color: var(--ink-3); }
+  .pv__body { margin-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
+  .pv__body section { padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .pv__body h2 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 700; color: var(--gold-hi); }
+  .pv__body p { margin: 0; max-width: 44rem; color: var(--ink-2); line-height: 1.9; }
+  .pv__body b { color: var(--ink); }
+  .pv__body a { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 3px; }
+</style>

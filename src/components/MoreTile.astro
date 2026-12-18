@@ -1,0 +1,86 @@
+---
+// «عرض الكل» card at the end of a row. A small fanned deck of real numbers says "there are many more behind",
+// then the count, one plain sentence and a clear action. Laptops and up: a wide banner under the cards;
+// phones: the last card of the rail. Hover (desktop): the deck opens a little, nothing else moves.
+import { fmt } from '../lib/numbers';
+interface Props { href: string; count: string; unit: string; text: string; action: string; samples?: string[] }
+const { href, count, unit, text, action, samples = [] } = Astro.props;
+const deck = samples.slice(0, 3);
+---
+<a class="more more--wide" href={href}>
+  {deck.length > 0 && (
+    <span class="more__deck" aria-hidden="true">
+      {deck.map((m, i) => (
+        <span class="more__mini" style={`--k:${i}`}>
+          <svg viewBox="0 0 44 34"><rect x=".5" y=".5" width="43" height="33" rx="5"/><path d="M15 .5v10H.5M29 .5v10h14.5M15 33.5v-10H.5M29 33.5v-10h14.5M15 10.5h14v13H15z"/></svg>
+          <b class="msisdn">{fmt(m)}</b>
+        </span>
+      ))}
+    </span>
+  )}
+  <span class="more__body">
+    <span class="more__count"><span class="msisdn">{count}</span><small>{unit}</small></span>
+    <span class="more__text">{text}</span>
+  </span>
+  <span class="more__go">
+    {action}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </span>
+</a>
+
+<style is:global>
+  .more { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: 18px; min-height: 100%; padding: 24px; border-radius: 20px; overflow: hidden; color: var(--ink); border: 1px solid transparent;
+    /* gradient frame from background boxes, same family as the number cards (no masks: cheaper to draw) */
+    background:
+      radial-gradient(60% 120% at 100% 50%, rgb(232 34 40 / .2), transparent 70%) padding-box,
+      radial-gradient(50% 100% at 0% 100%, rgb(232 34 40 / .08), transparent 70%) padding-box,
+      linear-gradient(var(--bg), var(--bg)) padding-box,
+      linear-gradient(155deg, rgb(232 34 40 / .6) 0%, rgb(232 34 40 / .18) 28%, rgb(28 20 22 / .12) 60%, rgb(28 20 22 / .35) 100%) border-box; }
+
+  /* the deck: three small SIM-shaped cards fanned like a hand of cards */
+  .more__deck { position: relative; flex: none; width: 250px; height: 112px; align-self: center; }
+  .more__mini { position: absolute; top: 16px; left: calc(50% - 70px); width: 140px; height: 80px; padding: 12px; border-radius: 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    background: linear-gradient(160deg, #CEC5C7 0%, #E0DBDC 100%); box-shadow: inset 0 0 0 1px rgb(28 20 22 / .22), 0 12px 24px -10px rgb(0 0 0 / .7);
+    transform: translateX(calc((var(--k) - 1) * 46px)) translateY(calc((var(--k) - 1) * (var(--k) - 1) * 7px)) rotate(calc((var(--k) - 1) * 8deg)); transform-origin: 50% 100%;
+    transition: transform 600ms var(--ease-royal); }
+  .more__mini:nth-child(2) { z-index: 2; background: linear-gradient(160deg, #C4BABC 0%, #D7D1D2 100%); box-shadow: inset 0 0 0 1px rgb(232 34 40 / .45), 0 16px 28px -10px rgb(0 0 0 / .75); }
+  .more__mini svg { width: 26px; }
+  .more__mini svg rect { fill: #E82228; }
+  .more__mini svg path { fill: none; stroke: #7A0C10; stroke-opacity: .65; }
+  .more__mini b { font-size: .92rem; font-weight: 700; letter-spacing: .02em; color: var(--ink); direction: ltr; text-align: left; white-space: nowrap; }
+  .more__mini:not(:nth-child(2)) b { opacity: 0; }
+
+  .more__body { display: grid; gap: 10px; }
+  .more__count { display: flex; align-items: baseline; gap: 10px; line-height: 1; }
+  .more__count .msisdn { font-size: clamp(2.8rem, 2.2rem + 2vw, 3.8rem); font-weight: 700; letter-spacing: 0; color: var(--ink); }
+  .more__count small { font-size: 1.15rem; font-weight: 700; color: var(--ink-2); }
+  .more__text { font-size: var(--t-small); line-height: 1.7; color: var(--ink-2); max-width: 30ch; }
+  .more__go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: 999px; font-size: var(--t-small); font-weight: 700;
+    color: var(--ink); background: linear-gradient(180deg, rgb(28 20 22 / .2), rgb(28 20 22 / .08)); box-shadow: inset 0 0 0 1px rgb(28 20 22 / .3);
+    transition: box-shadow 220ms ease; }
+  .more__go svg { width: 18px; transition: transform 300ms var(--ease-royal); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .more:hover .more__mini { transform: translateX(calc((var(--k) - 1) * 58px)) translateY(calc((var(--k) - 1) * (var(--k) - 1) * 10px)) rotate(calc((var(--k) - 1) * 12deg)); }
+    .more:hover .more__go { box-shadow: inset 0 0 0 1px rgb(28 20 22 / .55); }
+    .more:hover .more__go svg { transform: translateX(-3px); }
+  }
+  /* laptops and up: a wide banner under the row of cards */
+  @media (min-width: 1101px) {
+    .more--wide { flex-direction: row; align-items: center; justify-content: flex-start; gap: 36px; padding: 18px 32px 18px 28px; }
+    .more--wide .more__body { grid-template-columns: auto 1fr; align-items: center; gap: 28px; }
+    .more--wide .more__text { max-width: 40ch; font-size: var(--t-body); }
+    .more--wide .more__go { margin-inline-start: auto; align-self: center; }
+  }
+  /* phones/tablets, inside a home rail: the same size as the number cards beside it (the rail stretches every cell to
+     one height), so the tile drops the fanned deck and keeps the count, one line and the action */
+  @media (max-width: 1100px) {
+    .rail .more { min-height: 0; padding: 18px; gap: 12px; justify-content: space-between; border-radius: 18px; }
+    .rail .more__deck { display: none; }
+    .rail .more__count .msisdn { font-size: 2.6rem; }
+    .rail .more__go { height: 42px; }
+    .rail .more__text { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .more__mini, .more__go svg { transition: none; } }
+</style>

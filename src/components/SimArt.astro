@@ -1,0 +1,38 @@
+---
+// Static gold SIM (SVG). Used as the 3D fallback on weak phones / reduced motion, and in the kinds slider.
+interface Props { number?: string; class?: string; id?: string }
+const { number = '0786 999 2222', class: cls = '', id = 'sa' } = Astro.props;
+---
+<svg class:list={['simart', cls]} viewBox="0 0 340 214" role="img" aria-label={`شريحة عالم الأرقام المميزة بالرقم ${number}`}>
+  <defs>
+    <linearGradient id={`${id}-g`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7A9AB"/><stop offset=".28" stop-color="#E82228"/><stop offset=".55" stop-color="#B5141A"/><stop offset=".78" stop-color="#F0464B"/><stop offset="1" stop-color="#B5141A"/>
+    </linearGradient>
+    <linearGradient id={`${id}-s`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id={`${id}-c`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE3E4"/><stop offset=".5" stop-color="#E82228"/><stop offset="1" stop-color="#7A0C10"/></linearGradient>
+    <clipPath id={`${id}-k`}><path d="M40 2H322a16 16 0 0 1 16 16V196a16 16 0 0 1-16 16H18A16 16 0 0 1 2 196V40Z"/></clipPath>
+  </defs>
+  <path d="M40 2H322a16 16 0 0 1 16 16V196a16 16 0 0 1-16 16H18A16 16 0 0 1 2 196V40Z" fill={`url(#${id}-g)`}/>
+  <g clip-path={`url(#${id}-k)`}>
+    <rect class="simart__shine" x="-200" y="-40" width="120" height="300" fill={`url(#${id}-s)`} transform="rotate(18)" opacity=".7"/>
+  </g>
+  <path d="M42 10H320a10 10 0 0 1 10 10V194a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10V42Z" fill="none" stroke="#7A0C10" stroke-opacity=".35" stroke-width="1.4"/>
+  <g transform="translate(250 74)">
+    <rect width="58" height="44" rx="8" fill={`url(#${id}-c)`} stroke="#7A0C10" stroke-opacity=".5"/>
+    <path d="M20 0v14H0M38 0v14h20M20 44V30H0M38 44V30h20M20 14h18v16H20z" fill="none" stroke="#7A0C10" stroke-opacity=".6" stroke-width="1.2"/>
+  </g>
+  <g transform="translate(26 24) scale(.105)" fill="#7A0C10" fill-opacity=".55">
+    <path d="M105,128 L92,104 C104,104 116,98 120,86 L120,68 C128,82 140,92 154,92 C166,92 178,82 190,46 C202,82 214,92 226,92 C240,92 252,82 260,68 L260,86 C264,98 276,104 288,104 L275,128 Z"/>
+  </g>
+  <text x="28" y="176" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="30" letter-spacing="1.2" fill="#FDE3E4" fill-opacity=".55" direction="ltr" style="unicode-bidi:isolate">{number}</text>
+  <text x="27" y="175" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="30" letter-spacing="1.2" fill="#7A0C10" direction="ltr" style="unicode-bidi:isolate">{number}</text>
+  <text x="312" y="190" text-anchor="end" font-family="Thmanyah Sans, sans-serif" font-weight="500" font-size="12" fill="#7A0C10" fill-opacity=".7">عالم الأرقام · آسياسيل</text>
+</svg>
+
+<style is:global>
+  .simart { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .55)) drop-shadow(0 0 40px rgb(232 34 40 / .25)); }
+  .simart__shine { animation: simart-shine 5s var(--ease-io) infinite; }
+  @keyframes simart-shine { 0%, 55% { transform: rotate(18deg) translateX(0); } 100% { transform: rotate(18deg) translateX(640px); } }
+</style>

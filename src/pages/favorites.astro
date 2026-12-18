@@ -1,0 +1,123 @@
+---
+// «المفضلة»: the numbers the visitor saved with the heart. They live on this device only (localStorage, no account),
+// so the page draws them in the browser from the full list. Each card is the usual number card; the heart removes
+// it. One action sends the whole list to the company on WhatsApp ("I'm interested in these"). Empty: one calm line
+// and the way back to the numbers.
+import Layout from '../layouts/Layout.astro';
+import SimCard from '../components/SimCard.astro';
+import { all, priceOf, groups, WHATSAPP } from '../lib/numbers';
+
+const ST: Record<string, string> = { available: 'a', reserved: 'r', sold: 's' };
+const data = all.map((n) => [n.msisdn, ST[n.status], priceOf(n) ?? '', groups(n.msisdn).join('.')].join('|')).join(';');
+---
+<Layout title="المفضلة" page="favorites" noindex description="الأرقام المميزة التي حفظتها على جهازك من موقع عالم الأرقام المميزة.">
+  <section class="fv">
+    <div class="wrap">
+      <header class="fv__head">
+        <h1 class="t-h2">المفضلة</h1>
+        <p class="lede">الأرقام اللي حفظتها بالقلب. تنحفظ على جهازك هذا بس، وتلكاها هنا كل ما ترجع.</p>
+      </header>
+
+      <div class="fv__bar" data-bar hidden>
+        <p class="fv__count"><b data-count>0</b> رقم محفوظ</p>
+        <div class="fv__acts">
+          <a class="btn btn-gold" data-send href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Zm4.6 12.3c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.6 11.6 11.6 0 0 1-4.4-3.9 5 5 0 0 1-1-2.7 2.9 2.9 0 0 1 .9-2.2 1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.1.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6a8.5 8.5 0 0 0 1.6 2 7.8 7.8 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3a2.3 2.3 0 0 1-.1 1.3Z"/></svg>
+            اسأل عن أرقامي على واتساب
+          </a>
+          <button class="btn btn-glass" type="button" data-clear>مسح الكل</button>
+        </div>
+      </div>
+
+      <ul class="fvgrid" role="list" data-grid data-list={data} data-wa={WHATSAPP}></ul>
+
+      <div class="fv__empty" data-empty hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+        <p class="fv__emptytitle">ما حفظت أرقام بعد</p>
+        <p>اضغط على القلب بأي رقم يعجبك، ويطلعلك هنا.</p>
+        <a class="btn btn-gold" href="/numbers">تصفّح الأرقام المميزة</a>
+      </div>
+    </div>
+  </section>
+  <!-- loads the card styles for the cards drawn below -->
+  <template><SimCard n={all[0]} /></template>
+</Layout>
+
+<script>
+  import { ON_REQUEST, priceHtml } from '../lib/price';
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  if (grid) {
+    const KEY = 'aw:favs';
+    const read = (): string[] => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; } catch { return []; } };
+    const write = (v: string[]) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode */ } };
+    const rows = new Map((grid.dataset.list || '').split(';').map((r) => { const [m, s, p, g] = r.split('|'); return [m, { m, s, p: Number(p), g }] as const; }));
+    const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const count = document.querySelector<HTMLElement>('[data-count]')!;
+    const send = document.querySelector<HTMLAnchorElement>('[data-send]')!;
+    const ST: Record<string, [string, string, string]> = {
+      a: ['is-ok', 'متاح', '<path d="m5.8 10.3 2.8 2.8 5.6-6" fill="none" stroke="#1E8A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'],
+      r: ['is-hold', 'محجوز', '<path d="M7 5.2h6M7 14.8h6M7.6 5.2c0 2.4 4.8 2.6 4.8 4.8s-4.8 2.4-4.8 4.8M12.4 5.2c0 2.4-4.8 2.6-4.8 4.8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'],
+      s: ['is-sold', 'مباع', '<path d="m6.7 6.7 6.6 6.6m0-6.6-6.6 6.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>'],
+    };
+    const money = (p: number) => (p ? `${p.toLocaleString('en-US')} د.ع` : ON_REQUEST);
+    const card = (x: NonNullable<ReturnType<typeof rows.get>>) => {
+      const [cls, word, icon] = ST[x.s];
+      const parts = x.g.split('.');
+      const num = parts.map((part, i) => (i ? '<i class="sim__dot">.</i>' : '') + part).join('');
+      return `<li><article class="sim ${cls}"><div class="sim__in">
+        <div class="sim__top"><span class="sim__state ${cls}"><svg class="sicon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor"/>${icon}</svg>${word}</span></div>
+        <p class="sim__num" data-parts="${parts.length}"><span class="msisdn">${num}</span></p>
+        <div class="sim__bottom"><p class="sim__price">${priceHtml(x.p)}</p>
+            <button class="sim__fav" type="button" aria-pressed="true" data-unfav="${x.m}" aria-label="شيل ${x.g} من المفضلة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+            <span class="sim__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+        <a class="sim__link" href="/n/${x.m}"><span class="sr-only">تفاصيل الرقم ${x.g}</span></a>
+        ${x.s === 's' ? '<span class="sim__stamp" aria-hidden="true">مباع</span>' : ''}
+      </div></article></li>`;
+    };
+    const render = () => {
+      const saved = read();
+      const list = saved.map((m) => rows.get(m)).filter((x): x is NonNullable<typeof x> => !!x);
+      if (list.length !== saved.length) write(list.map((x) => x.m)); // drop numbers no longer on the site
+      grid.innerHTML = list.map(card).join('');
+      count.textContent = String(list.length);
+      bar.hidden = list.length === 0;
+      empty.hidden = list.length > 0;
+      const text = ['السلام عليكم، شفت هاي الأرقام بموقع عالم الأرقام المميزة وأريد أسأل عنها:', ...list.map((x) => `• ${x.g} (${money(x.p)})${x.s === 's' ? ' (مباع)' : x.s === 'r' ? ' (محجوز)' : ''}`)].join('\n');
+      send.href = `https://wa.me/${grid.dataset.wa}?text=${encodeURIComponent(text)}`;
+      (window as unknown as { syncFavs?: () => void }).syncFavs?.();
+    };
+    grid.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-unfav]');
+      if (!b) return;
+      e.preventDefault();
+      write(read().filter((m) => m !== b.dataset.unfav));
+      render();
+    });
+    document.querySelector('[data-clear]')?.addEventListener('click', () => { write([]); render(); });
+    addEventListener('storage', (e) => { if (e.key === KEY) render(); });
+    render();
+  }
+</script>
+
+<style is:global>
+  .fv { padding: clamp(128px, 17vh, 176px) 0 clamp(80px, 10vh, 120px); min-height: 80vh; }
+  .fv__head { display: grid; gap: 14px; max-width: 38rem; }
+  .fv__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: clamp(36px, 4.5vw, 48px) 0 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .fv__count { margin: 0; color: var(--ink-2); }
+  .fv__count b { color: var(--ink); font-size: 1.2rem; }
+  .fv__acts { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fv__acts .btn { --h: 50px; font-weight: 700; }
+  .fvgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .fvgrid:empty { display: none; }
+  .fvgrid > li { display: flex; } .fvgrid > li > .sim { flex: 1; }
+  @media (min-width: 620px) { .fvgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1180px) { .fvgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .fv__empty { display: grid; justify-items: center; gap: 10px; margin-top: clamp(48px, 7vw, 80px); padding: clamp(36px, 5vw, 56px) 20px; text-align: center; border-radius: 28px; background: #ECE8E9; box-shadow: inset 0 0 0 1px var(--line); }
+  .fv__empty svg { width: 44px; height: 44px; fill: none; stroke: var(--gold); stroke-width: 1.5; margin-bottom: 6px; }
+  .fv__emptytitle { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+  .fv__empty p { margin: 0; color: var(--ink-2); }
+  .fv__empty .btn { --h: 54px; margin-top: 14px; font-weight: 700; }
+  @media (max-width: 619px) { .fv__acts { width: 100%; } .fv__acts .btn { flex: 1 1 100%; } }
+</style>

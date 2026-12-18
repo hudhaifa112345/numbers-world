@@ -1,0 +1,12 @@
+---
+// Status glyphs everyone reads the same way: a tick for available, an hourglass for reserved,
+// a cross for sold. Solid disc + dark glyph, so the shape still reads without the colour.
+interface Props { status: 'available' | 'reserved' | 'sold' }
+const { status } = Astro.props;
+---
+<svg class="sicon" viewBox="0 0 20 20" aria-hidden="true">
+  <circle cx="10" cy="10" r="9" fill="currentColor" />
+  {status === 'available' && <path d="m5.8 10.3 2.8 2.8 5.6-6" fill="none" stroke="#1E8A4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />}
+  {status === 'reserved' && <path d="M7 5.2h6M7 14.8h6M7.6 5.2c0 2.4 4.8 2.6 4.8 4.8s-4.8 2.4-4.8 4.8M12.4 5.2c0 2.4-4.8 2.6-4.8 4.8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />}
+  {status === 'sold' && <path d="m6.7 6.7 6.6 6.6m0-6.6-6.6 6.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />}
+</svg>

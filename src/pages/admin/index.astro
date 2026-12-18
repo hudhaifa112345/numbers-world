@@ -1,0 +1,38 @@
+---
+// The dashboard. Only ever sent by the worker to a signed-in admin (worker/admin/pages.js checks the session
+// on the server first). The page itself holds no data: the script loads it from /api/admin/data.
+import AdminLayout from '../../layouts/AdminLayout.astro';
+const tabs = [
+  { id: 'numbers', label: 'الأرقام', d: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>' },
+  { id: 'stats', label: 'الإحصائيات', d: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>' },
+  { id: 'more', label: 'المزيد', d: '<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>' },
+];
+---
+<AdminLayout title="لوحة التحكم">
+  <div class="app">
+    <header class="top">
+      <button class="top__back" type="button" data-back hidden aria-label="رجوع">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <h1 data-title>الأرقام</h1>
+      <span class="live" data-live hidden><i></i><span data-live-text></span></span>
+    </header>
+
+    <main class="view" data-view aria-live="polite">
+      <div class="loading"><div class="spinner" role="status" aria-label="جاري التحميل"></div></div>
+    </main>
+
+    <nav class="tabs" aria-label="أقسام اللوحة">
+      {tabs.map((t) => (
+        <a href={`#${t.id}`} data-tab={t.id}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={t.d} />
+          <span>{t.label}</span>
+        </a>
+      ))}
+    </nav>
+    <div class="toasts" data-toasts aria-live="polite"></div>
+  </div>
+  <script>
+    import '../../scripts/admin/app';
+  </script>
+</AdminLayout>

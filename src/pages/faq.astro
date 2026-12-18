@@ -1,0 +1,95 @@
+---
+// «الأسئلة الشائعة»: «طريقة الشراء» first (three steps), then short questions that open in place.
+// DRAFT: every answer is written only from facts the company publishes (Facebook page) and what the site does.
+// Huthaifa confirms the answers with the owner before the site goes public (plan, 23 Nov). Payment methods,
+// delivery areas and fees are NOT answered here until the owner gives them.
+import Layout from '../layouts/Layout.astro';
+import { BANDS, sortPrice, WHATSAPP } from '../lib/numbers';
+import { say } from '../lib/bands';
+import { BRANCHES, DOCUMENTS_TEXT } from '../lib/company';
+
+const priced = BANDS.filter((b) => b.key !== 'ask').flatMap((b) => b.list).map(sortPrice);
+const priceLine = `من ${say(Math.min(...priced))} لحد ${say(Math.max(...priced))} دينار`;
+
+const faqs: { q: string; a: string }[] = [
+  { q: 'الأرقام كلها آسياسيل؟', a: 'إي، كل الأرقام بالموقع أرقام آسياسيل. عالم الأرقام المميزة وكيل حصري لآسياسيل، فالرقم يوصلك من الوكيل مباشرة.' },
+  { q: 'شنو معنى متاح، محجوز، مباع؟', a: 'متاح: الرقم جاهز للطلب الآن. محجوز: أحد حاجزه وبانتظار التأكيد، وتكدر تسألنا عنه إذا انلغى الحجز. مباع: الرقم انتقل لصاحبه، ويبقى ظاهر بالموقع حتى تعرف شنو انباع.' },
+  { q: 'شلون أختار رقم حسب ميزانيتي؟', a: `كل الأسعار مكتوبة بالصفحة الرئيسية، ${priceLine}. اضغط على السعر اللي يناسبك وتطلعلك أرقامه، وسعر كل رقم مكتوب تحته.` },
+  { q: 'شلون أحجز رقم؟', a: 'راسلنا على واتساب بالرقم اللي تريده، ونأكد وياك تفاصيل الحجز.' },
+  { q: 'شلون أستلم الرقم؟', a: 'تختار اللي يريحك: نوصل الرقم إلك، أو تستلمه من المحل.' },
+  { q: 'شنو الوثائق المطلوبة لشراء الرقم؟', a: `${DOCUMENTS_TEXT}.` },
+  { q: 'وين فروعكم؟', a: `عدنا ${BRANCHES.length} فروع: ${BRANCHES.join('، ')}.` },
+  { q: 'شنو هي المفضلة؟', a: 'تضغط على القلب بأي رقم يعجبك ويتحفظ على جهازك، وتلكاه بصفحة المفضلة كل ما ترجع. تكدر ترسل كل أرقامك المفضلة إلنا على واتساب برسالة وحدة.' },
+  { q: 'ما لكيت الرقم اللي أريده، شسوي؟', a: 'روح لصفحة البحث، واختار رقم تحبه وكم مرة يتكرر، مثل 777 أو 7777. وإذا ما لكيته، راسلنا على واتساب وقلنا شنو تدور، يمكن يوصلنا قريباً.' },
+];
+---
+<Layout title="الأسئلة الشائعة" page="faq" og="faq" description="طريقة شراء رقم آسياسيل مميز من عالم الأرقام المميزة، ومعنى الحالات والأسعار، وطرق الاستلام.">
+  <section class="fq">
+    <div class="wrap fq__in">
+      <header class="fq__head">
+        <h1 class="t-h2">الأسئلة الشائعة</h1>
+        <p class="lede">كل اللي تحتاج تعرفه قبل لا تطلب رقمك.</p>
+      </header>
+
+      <section class="buy" aria-labelledby="buy-title">
+        <h2 id="buy-title" class="fq__h2">طريقة الشراء</h2>
+        <ol class="buy__steps" role="list">
+          <li><span class="buy__n" aria-hidden="true">1</span><div><h3>اختار رقمك</h3><p>من <a href="/numbers">صفحة الأرقام</a>: الأرقام مقسّمة حسب السعر. وتكدر تختار حسب التكرار من <a href="/search">صفحة البحث</a>.</p></div></li>
+          <li><span class="buy__n" aria-hidden="true">2</span><div><h3>اطلبه على واتساب</h3><p>افتح صفحة الرقم واضغط «اطلب الرقم على واتساب»، توصلنا رسالة بالرقم وسعره ونرد عليك.</p></div></li>
+          <li><span class="buy__n" aria-hidden="true">3</span><div><h3>استلمه</h3><p>توصيل لحد بابك، أو استلام من المحل. الوثائق المطلوبة: {DOCUMENTS_TEXT}.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="qs" aria-labelledby="qs-title">
+        <h2 id="qs-title" class="fq__h2">أسئلة ثانية</h2>
+        <div class="qs__list">
+          {faqs.map(({ q, a }, i) => (
+            <details class="qa" open={i === 0}>
+              <summary><span>{q}</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5 12 15l6-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <div class="fq__more">
+        <p>عندك سؤال ثاني؟</p>
+        <a class="btn btn-gold" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('السلام عليكم، عندي سؤال:')}`} target="_blank" rel="noopener">اسألنا على واتساب</a>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })} />
+</Layout>
+
+<style is:global>
+  .fq { padding: clamp(128px, 17vh, 176px) 0 clamp(80px, 10vh, 120px); }
+  .fq__in { max-width: 860px; }
+  .fq__head { display: grid; gap: 14px; }
+  .fq__h2 { margin: 0 0 22px; font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); font-weight: 700; line-height: 1.25; }
+
+  .buy { margin-top: clamp(48px, 6vw, 72px); padding: clamp(24px, 3.5vw, 40px); border-radius: 28px; background: radial-gradient(90% 80% at 100% 0%, rgb(232 34 40 / .12), transparent 62%), #ECE8E9; box-shadow: inset 0 0 0 1px rgb(232 34 40 / .25); }
+  .buy__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .buy__steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .buy__n { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; font-weight: 700; font-size: 1.1rem; color: #FFFFFF; background: var(--gold-metal); }
+  .buy h3 { margin: 6px 0 4px; font-size: 1.2rem; font-weight: 700; }
+  .buy p { margin: 0; color: var(--ink-2); line-height: 1.75; }
+  .buy a { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 3px; }
+
+  .qs { margin-top: clamp(56px, 7vw, 88px); }
+  .qs__list { border-top: 1px solid var(--line); }
+  .qa { border-bottom: 1px solid var(--line); }
+  .qa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; padding: 14px 2px; cursor: pointer; list-style: none; font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary svg { width: 22px; flex: none; color: var(--ink-3); transition: transform 260ms var(--ease-out), color 200ms ease; }
+  .qa[open] summary svg { transform: rotate(180deg); color: var(--gold-hi); }
+  .qa[open] summary { color: var(--gold-hi); }
+  .qa p { margin: 0 0 22px; max-width: 46rem; color: var(--ink-2); line-height: 1.85; }
+
+  .fq__more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: clamp(48px, 6vw, 72px); padding: 22px 24px; border-radius: 20px; background: rgb(28 20 22 / .03); box-shadow: inset 0 0 0 1px var(--line); }
+  .fq__more p { margin: 0; font-size: 1.15rem; font-weight: 700; }
+  .fq__more .btn { --h: 52px; font-weight: 700; }
+  @media (hover: hover) and (pointer: fine) { .qa summary:hover svg { color: var(--gold-hi); } }
+  @media (max-width: 560px) { .fq__more .btn { flex: 1 1 100%; } }
+</style>

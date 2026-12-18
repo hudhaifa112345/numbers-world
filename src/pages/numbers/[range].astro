@@ -1,0 +1,141 @@
+---
+// One line of the price list (/numbers/price-150-200, /numbers/price-850): its numbers, cheapest first;
+// numbers of one price together and similar-looking ones side by side (the grid is always 1, 2 or 4 columns).
+// A row of all the ranges at the top to switch, a quick search inside, and the next range at the bottom.
+import Layout from '../../layouts/Layout.astro';
+import SimCard from '../../components/SimCard.astro';
+import LineGifts from '../../components/LineGifts.astro';
+import { BANDS } from '../../lib/numbers';
+import { breadcrumbs } from '../../lib/seo';
+
+export function getStaticPaths() {
+  return BANDS.map((b) => ({ params: { range: b.key } }));
+}
+
+const i = BANDS.findIndex((b) => b.key === Astro.params.range);
+const band = BANDS[i];
+const { list } = band;
+// «السعر عند الطلب» is not a price step: no «أغلى / أرخص» links to or from it
+const step = (b?: typeof band) => (band.key !== 'ask' && b && b.key !== 'ask' ? b : undefined);
+const up = step(BANDS[i + 1]), down = step(BANDS[i - 1]);
+// «المتاح بس»: offered only when this range has reserved or sold numbers (otherwise every number is available)
+const notAvail = list.filter((x) => x.status !== 'available').length;
+---
+<Layout title={`أرقام مميزة: ${band.title}`} page="numbers" back="/numbers" og="numbers" ld={[breadcrumbs(Astro.site!, [['الرئيسية', '/'], ['الأرقام المميزة', '/numbers'], [band.title, `/numbers/${band.key}`]])]} description={`أرقام آسياسيل المميزة لدى عالم الأرقام المميزة، ${band.key === 'ask' ? band.title : `السعر ${band.title}`}. ${list.length} رقم بحالتها الحقيقية.`}>
+  <section class="lp">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="مسار الصفحة"><a href="/numbers">الأرقام المميزة</a><span aria-hidden="true">/</span><span aria-current="page">{band.label}</span></nav>
+
+      <header class="lp__head">
+        <h1 class="lp__title">{band.title}{band.tag && <> <span class="vtag">{band.tag}</span></>}</h1>
+        <p class="lp__n"><b data-shown>{list.length}</b> رقم</p>
+      </header>
+
+      <nav class="lswitch" aria-label="كل الأسعار">
+        {BANDS.map((b) => <a href={`/numbers/${b.key}`} aria-current={b.key === band.key ? 'page' : undefined}>{b.label}{b.tag && <> <span class="vtag">{b.tag}</span></>}</a>)}
+      </nav>
+
+      <div class="lp__tools" data-tools>
+        <div class="lp__find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+          <label class="sr-only" for="lq">ابحث داخل هذه القائمة</label>
+          <input id="lq" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="11" autocomplete="off" dir="ltr" placeholder="ابحث داخل القائمة، مثلاً 777" />
+        </div>
+        {notAvail > 0 && <button type="button" class="chip" aria-pressed="false" data-avail>المتاح بس</button>}
+      </div>
+
+      <ul class="ngrid lgrid" role="list" data-grid>
+        {list.map((n) => <li data-m={n.msisdn} data-s={n.status}><SimCard n={n} /><LineGifts n={n} /></li>)}
+      </ul>
+      <p class="lp__none" hidden data-none>ما لكينا رقم بهذي الأرقام داخل هذه القائمة. جرّب <a href="/search">صفحة البحث</a>.</p>
+
+      <nav class="lp__next" aria-label="أسعار قريبة">
+        {down && <a class="btn btn-glass" href={`/numbers/${down.key}`}>الأرخص: {down.name}</a>}
+        {up && <a class="btn btn-gold" href={`/numbers/${up.key}`}>الأغلى: {up.name}</a>}
+      </nav>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // the open price stays in view in the row of prices (phones: the row is longer than the screen)
+  const row = document.querySelector<HTMLElement>('.lswitch'), here = row?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (row && here) {
+    const a = row.getBoundingClientRect(), b = here.getBoundingClientRect();
+    row.scrollLeft += (b.left + b.right - a.left - a.right) / 2;
+  }
+
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const input = document.querySelector<HTMLInputElement>('#lq');
+  if (grid && input) {
+    const items = [...grid.children] as HTMLElement[];
+    const shown = document.querySelector<HTMLElement>('[data-shown]')!;
+    const none = document.querySelector<HTMLElement>('[data-none]')!;
+    const availBtn = document.querySelector<HTMLButtonElement>('[data-avail]');
+    // filters live in the link (?q=777&avail=1) so a filtered list can be shared or reloaded
+    const url = new URL(location.href);
+    let avail = !!availBtn && url.searchParams.get('avail') === '1';
+    input.value = (url.searchParams.get('q') || '').replace(/\D/g, '').slice(0, 11);
+    const save = (q: string) => {
+      const u = new URL(location.href);
+      q ? u.searchParams.set('q', q) : u.searchParams.delete('q');
+      avail ? u.searchParams.set('avail', '1') : u.searchParams.delete('avail');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    };
+    const apply = () => {
+      const q = input.value.replace(/\D/g, '');
+      if (input.value !== q) input.value = q;
+      let n = 0;
+      for (const li of items) {
+        const ok = (!q || li.dataset.m!.includes(q, 3)) && (!avail || li.dataset.s === 'available');
+        li.hidden = !ok; if (ok) n++;
+      }
+      shown.textContent = String(n);
+      none.hidden = n > 0;
+      availBtn?.setAttribute('aria-pressed', String(avail));
+      save(q);
+    };
+    input.addEventListener('input', apply);
+    availBtn?.addEventListener('click', () => { avail = !avail; apply(); });
+    apply();
+  }
+</script>
+
+<style is:global>
+  .lp { padding: clamp(110px, 15vh, 150px) 0 clamp(64px, 9vh, 104px); }
+  .crumbs { display: flex; gap: 8px; font-size: var(--t-small); color: var(--ink-3); margin-bottom: 18px; }
+  .crumbs a { color: var(--ink-2); padding: 8px 0; margin: -8px 0; } /* taller tap area, same layout */
+  .lp__head { display: grid; justify-items: start; gap: 8px; padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: linear-gradient(160deg, rgb(232 34 40 / .14), transparent 55%), #ECE8E9; box-shadow: inset 0 0 0 1px var(--line); }
+  .lp__title { margin: 0; font-size: clamp(1.6rem, 1.15rem + 2vw, 2.6rem); font-weight: 700; line-height: 1.3; color: var(--red-press); text-wrap: balance; }
+  .lp__n { margin: 0; color: var(--ink-2); }
+  .lp__n b { color: var(--ink); }
+
+  .lswitch { display: flex; gap: 8px; margin-top: 18px; padding-bottom: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .lswitch::-webkit-scrollbar { display: none; }
+  .lswitch a { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 999px; font-size: var(--t-small); font-weight: 500; gap: 6px; white-space: nowrap; color: var(--ink-2);
+    box-shadow: inset 0 0 0 1px rgb(28 20 22 / .12); transition: color 200ms ease, background-color 200ms ease; }
+  .lswitch a[aria-current="page"] { font-weight: 700; color: var(--gold-hi); background: rgb(232 34 40 / .12); box-shadow: inset 0 0 0 1px rgb(232 34 40 / .55); }
+
+  .lp__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 18px; }
+  .lp__find { flex: 1 1 280px; min-width: 0; display: flex; align-items: center; gap: 10px; height: 52px; padding-inline: 18px; border-radius: 999px; background: rgb(28 20 22 / .05); box-shadow: inset 0 0 0 1px rgb(28 20 22 / .12); }
+  .lp__find:focus-within { box-shadow: inset 0 0 0 1.5px var(--gold); }
+  .lp__find svg { width: 20px; flex: none; fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+  .lp__find input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); font: 700 1.2rem "Thmanyah Sans"; letter-spacing: .05em; text-align: right; }
+  .lp__find input::placeholder { font-weight: 400; font-size: .95rem; letter-spacing: 0; }
+  .chip { height: 42px; padding: 0 18px; border-radius: 999px; font-weight: 500; color: var(--ink-2); background: rgb(28 20 22 / .04); box-shadow: inset 0 0 0 1px rgb(28 20 22 / .1); transition: background-color 200ms ease, color 200ms ease; }
+  .chip[aria-pressed="true"] { background: var(--gold-metal); color: #FFFFFF; box-shadow: none; font-weight: 700; }
+
+  .ngrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .ngrid > li { display: flex; }
+  .ngrid > li > .sim { flex: 1; }
+  @media (min-width: 620px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1280px) { .ngrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .lp__none { padding: 40px 0; text-align: center; color: var(--ink-2); }
+  .lp__none a { color: var(--gold-hi); text-decoration: underline; }
+  .lp__next { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 40px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .lswitch a:hover { color: var(--ink); }
+    .chip:not([aria-pressed="true"]):hover { color: var(--ink); background: rgb(28 20 22 / .07); }
+  }
+</style>
