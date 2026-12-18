@@ -106,7 +106,7 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
     .nav__links::-webkit-scrollbar { display: none; }
     /* fade on the far (left) edge while more links are hidden there: a plain gradient on top, no mask (cheaper to draw) */
     .nav__bar::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 46px; pointer-events: none; z-index: 2;
-      background: linear-gradient(to right, rgb(255 255 255), rgb(255 255 255 / 0)); opacity: 0; transition: opacity 200ms ease; }
+      background: linear-gradient(to right, var(--bg), rgb(11 10 9 / 0)); opacity: 0; transition: opacity 200ms ease; }
     .nav.has-more .nav__bar::after { opacity: 1; }
     .nav__links a { flex: none; padding: 11px 12px 13px; font-size: .95rem; white-space: nowrap; }
     .nav__links a span::after { bottom: -6px; }

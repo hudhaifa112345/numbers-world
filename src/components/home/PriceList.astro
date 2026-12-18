@@ -15,7 +15,7 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
     <p class="plist__how">كل صف هو سعر. اضغط على السعر اللي يناسبك وتطلعلك أرقامه.</p>
     <ul class="plist__rows" role="list">
       {prices.map((b, i) => (
-        <li style={`--i:${i}`}><a class:list={['prow', { 'prow--vip': b.tag }]} href={`/numbers/${b.key}`}>
+        <li style={`--i:${i}`}><a class="prow" href={`/numbers/${b.key}`}>
           <span class="prow__txt">
             <span class="prow__price">{b.label}{b.tag && <>{' '}<span class="vtag">{b.tag}</span></>}</span>
             <span class="prow__fig"><span dir="ltr">{figures(b.key)}</span> دينار</span>
@@ -49,7 +49,7 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
   .plist__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 
   /* a row: the price, large, and the same gold arrow as the number cards */
-  /* a row: frosted dark glass over the photo; a gold edge and a light sweep on hover. VIP rows are solid gold */
+  /* a row: frosted dark glass over the photo; a gold edge and a light sweep on hover. every row the same, VIP ones too (Huthaifa, 18 Dec) */
   .prow { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; padding: 10px 18px 10px 12px; border-radius: 18px;
     background: rgb(23 21 18 / .78); border: 1px solid rgb(227 194 111 / .16); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
     box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 14px 34px -22px rgb(0 0 0 / .45);
@@ -61,16 +61,9 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
   .prow__txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; min-width: 0; }
   .prow__fig { font-size: .95rem; font-weight: 500; color: var(--ink-2); }
   .prow__fig span { font-family: "Rubik Digits", "Thmanyah Sans", sans-serif; font-weight: 700; color: var(--red); letter-spacing: .02em; }
-  .prow--vip .prow__fig { color: rgb(20 18 16 / .75); } .prow--vip .prow__fig span { color: #141210; }
   .prow__go { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--gold-ink); background: var(--gold-metal); box-shadow: 0 6px 14px -6px rgb(190 150 62 / .8); }
   .prow__go svg { width: 19px; height: 19px; transition: transform 300ms var(--ease-out); }
   /* VIP and VVIP: a deep red gradient with a slow light passing across it, white type */
-  .prow--vip { border-color: transparent; background: var(--gold-metal); box-shadow: 0 18px 36px -18px rgb(201 162 74 / .55); }
-  .prow--vip::before { background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%); animation: prow-shine 4.8s var(--ease-io) infinite; }
-  .prow--vip + li .prow--vip::before, li + li .prow--vip::before { animation-delay: 1.2s; }
-  .prow--vip .prow__price { color: #141210; }
-  .prow--vip .prow__go { background: #141210; color: #E3C26F; box-shadow: none; }
-  .prow--vip .vtag { background: #141210; color: #E3C26F; }
   @keyframes prow-shine { 0%, 55% { transform: translateX(110%); } 100% { transform: translateX(-110%); } }
 
   /* the one entrance of the page: the rows rise in, one after the other */
@@ -79,11 +72,10 @@ const figures = (key: string) => key.replace('price-', '').split('-').map((k) =>
 
   @media (hover: hover) and (pointer: fine) {
     .prow:hover { border-color: rgb(190 150 62 / .55); background: rgb(32 29 24 / .92); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 20px 40px -22px rgb(190 150 62 / .6); }
-    .prow:not(.prow--vip):hover::before { transform: translateX(-110%); transition: transform 900ms var(--ease-royal); }
-    .prow--vip:hover { filter: brightness(1.06); }
+    .prow:hover::before { transform: translateX(-110%); transition: transform 900ms var(--ease-royal); }
     .prow:hover .prow__go svg { transform: translateX(-3px); }
   }
-  @media (prefers-reduced-motion: reduce) { .plist__photo, .prow--vip::before { animation: none; } .js .plist__rows > li { opacity: 1; transform: none; animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .plist__photo { animation: none; } .js .plist__rows > li { opacity: 1; transform: none; animation: none; } }
   @media (min-width: 901px) { .prow { min-height: 70px; padding-inline: 26px 16px; } .plist__how { margin-bottom: 26px; } }
 </style>
 

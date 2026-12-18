@@ -16,7 +16,7 @@ import EmptyBand from '../../components/EmptyBand.astro';
         <h1 class="t-h2">الأسعار والأرقام</h1>
         <p class="lede">اختار السعر وتنزل لأرقامه مباشرة، أو اضغط على أي رقم تشوف تفاصيله.</p>
         <nav class="np__jump" aria-label="انتقل لسعر">
-          {BANDS.map((b) => <a class:list={{ 'is-vip': b.tag }} href={`#${b.key}`}>{b.label}</a>)}
+          {BANDS.map((b) => <a href={`#${b.key}`}>{b.label}</a>)}
         </nav>
       </header>
 
@@ -55,8 +55,7 @@ import EmptyBand from '../../components/EmptyBand.astro';
 <style is:global>
   .np__jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .np__jump a { padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--ink); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 200ms ease, color 200ms ease; }
-  .np__jump a.is-vip { color: var(--gold-ink); background: var(--gold-metal); box-shadow: none; }
-  @media (hover: hover) and (pointer: fine) { .np__jump a:not(.is-vip):hover { color: var(--red); box-shadow: inset 0 0 0 1px var(--red); } }
+  @media (hover: hover) and (pointer: fine) { .np__jump a:hover { color: var(--red); box-shadow: inset 0 0 0 1px var(--red); } }
   .pr { scroll-margin-top: 110px; }
   /* spacing roles for this page (4-unit scale): tight inside a group, wide between groups */
   .np { --gap-in: 20px; --gap: clamp(40px, 4.5vw, 56px);
