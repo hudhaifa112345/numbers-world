@@ -46,8 +46,8 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
 
 <style is:global>
   .nav { position: fixed; inset: 0 0 auto; z-index: 60; transition: transform 320ms var(--ease-out), background-color 260ms ease; }
-  .nav::before { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / .9); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
-  .nav.is-scrolled::before { opacity: 1; box-shadow: 0 1px 0 rgb(20 18 16 / .1); }
+  .nav::before { content: ""; position: absolute; inset: 0; background: rgb(11 10 9 / .86); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
+  .nav.is-scrolled::before { opacity: 1; box-shadow: 0 1px 0 rgb(227 194 111 / .16); }
   .nav.is-hidden { transform: translateY(-100%); }
   .nav__bar { position: relative; max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; height: 80px; padding-inline: var(--gutter); display: flex; align-items: center; gap: 24px; transition: height 260ms var(--ease-out); }
   .nav.is-scrolled .nav__bar { height: 68px; }
@@ -56,7 +56,7 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
   .nav__brand:active { transform: scale(.97); }
   .nav__logo { width: 48px; height: auto; transition: transform 300ms var(--ease-out); }
 
-  .nav__back { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 44px; padding: 0 12px 0 15px; border-radius: 999px; font-size: .95rem; font-weight: 700; color: var(--ink); background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px var(--line-2);
+  .nav__back { display: inline-flex; align-items: center; gap: 6px; flex: none; height: 44px; padding: 0 12px 0 15px; border-radius: 999px; font-size: .95rem; font-weight: 700; color: var(--ink); background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px var(--line-2);
     transition: background-color 200ms ease, transform 160ms var(--ease-out); }
   .nav__back:active { transform: scale(.96); }
   .nav__back svg { width: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 300ms var(--ease-out); }
@@ -76,7 +76,7 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
   .nav__wa:active { transform: scale(.96); }
   @media (hover: hover) and (pointer: fine) { .nav__wa:hover { box-shadow: 0 12px 24px -10px rgb(190 150 62 / 1); } }
   @media (max-width: 420px) { .nav__wa span { display: none; } .nav__wa { padding: 0 11px; } }
-  .nav__fav { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 15px 0 13px; border-radius: 999px; font-size: .88rem; font-weight: 500; color: var(--ink-2); background: rgb(255 255 255 / .6); box-shadow: inset 0 0 0 1px var(--line);
+  .nav__fav { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 15px 0 13px; border-radius: 999px; font-size: .88rem; font-weight: 500; color: var(--ink-2); background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px var(--line);
     transition: color 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out); }
   .nav__fav:active { transform: scale(.96); }
   .nav__fav svg { width: 16px; fill: transparent; stroke: var(--gold); stroke-width: 1.9; transition: fill 200ms ease, transform 300ms var(--ease-out); }
@@ -86,10 +86,10 @@ const wa = waText('السلام عليكم، أريد أسأل عن رقم مم�
 
   @media (hover: hover) and (pointer: fine) {
     .nav__brand:hover .nav__logo { transform: translateY(-2px) rotate(-3deg); }
-    .nav__back:hover { background: #D7D0D1; } .nav__back:hover svg { transform: translateX(2px); }
+    .nav__back:hover { background: rgb(255 255 255 / .12); } .nav__back:hover svg { transform: translateX(2px); }
     .nav__links a:hover { color: var(--ink); }
     .nav__links a:not([aria-current="page"]):hover span::after { transform: scaleX(.6); }
-    .nav__fav:hover { color: var(--ink); background: #D7D0D1; }
+    .nav__fav:hover { color: var(--ink); background: rgb(255 255 255 / .12); }
     .nav__fav:hover svg { fill: var(--gold); transform: scale(1.12); }
   }
 

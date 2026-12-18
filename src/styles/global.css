@@ -17,26 +17,26 @@ html, body { background: var(--bg); }
      surfaces: white and a warm near-white · text: three warm dark steps (never pure black)
      red #1A1815 (the Asiacell logo red, exact): prices, the main button, links, focus · grey #BABABA (logo grey): lines
      status: green available · amber reserved · grey sold (red is the brand, so it never means "sold") */
-  --bg: #FFFFFF;
-  --bg-2: #F6F3EC;
-  --panel: #FFFFFF;
-  --panel-2: #FAF8F3;
-  --line: #E9E3D6;
-  --line-2: #BDB4A2;
-  --ink: #141210;
-  --ink-2: #47423A;
-  --ink-3: #6B655A;
+  --bg: #0B0A09;
+  --bg-2: #121110;
+  --panel: #171512;
+  --panel-2: #1D1B17;
+  --line: #2C2923;
+  --line-2: #4A443A;
+  --ink: #F3EEE3;
+  --ink-2: #C8C0AF;
+  --ink-3: #9A907E;
   /* brand: the old token names are kept so every component follows; gold = red, blue = red */
-  --red: #141210;
-  --red-press: #000000;
-  --red-deep: #000000;
-  --red-tint: #F7F0DF;
+  --red: #E3C26F;
+  --red-press: #C9A24A;
+  --red-deep: #F0DCA0;
+  --red-tint: #221E16;
   --blue: #C9A24A;
-  --blue-hi: #8A6A1E;
-  --blue-deep: #F7F0DF;
+  --blue-hi: #E3C26F;
+  --blue-deep: #221E16;
   --gold: #C9A24A;
-  --gold-hi: #8A6A1E;
-  --gold-lo: #8A6A1E;
+  --gold-hi: #E3C26F;
+  --gold-lo: #B08D3A;
   --gold-ink: #141210;
   --gold-metal: linear-gradient(135deg, #EED48A 0%, #D4AF5A 45%, #A8822F 100%);
   --ok: #1E8A4F;
@@ -70,7 +70,7 @@ html, body { background: var(--bg); }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: auto; scrollbar-color: #D2CACB var(--bg); caret-color: var(--gold); }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: auto; scrollbar-color: #4A443A var(--bg); caret-color: var(--gold); }
 body {
   margin: 0; color: var(--ink); font-family: "Thmanyah Sans", system-ui, sans-serif;
   font-size: var(--t-body); line-height: 1.65; overflow-x: clip;
@@ -79,7 +79,7 @@ body {
 }
 ::selection { background: rgb(190 150 62 / .18); color: var(--ink); }
 ::placeholder { color: var(--ink-3); opacity: 1; }
-::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: #D2CACB; border-radius: 10px; border: 2px solid var(--bg); } ::-webkit-scrollbar-thumb:hover { background: #C0B6B7; }
+::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: #4A443A; border-radius: 10px; border: 2px solid var(--bg); } ::-webkit-scrollbar-thumb:hover { background: #C0B6B7; }
 img, svg, video, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -122,7 +122,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* panel material: a tone step, no blur */
-.glass { background: rgb(255 255 255 / .86); box-shadow: inset 0 0 0 1px var(--line); }
+.glass { background: rgb(23 21 18 / .86); box-shadow: inset 0 0 0 1px var(--line); }
 
 /* ───────── one plain white page behind every section (new site: no stars, no Earth) ─────────
    deep space + two star layers drifting at different speeds + a faint electric-blue glow.
@@ -194,9 +194,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    shine, a thin red rule, then «الأرقام المميزة» stacked small. Used in the header and the footer. */
 .wm { --wm: 2.15rem; display: inline-flex; align-items: center; gap: 10px; line-height: 1; white-space: nowrap; }
 .wm__big { font-family: "Thmanyah Serif Display", "Thmanyah Sans", serif; font-size: var(--wm); font-weight: 700; line-height: 1.15; padding-block: .06em;
-  background: linear-gradient(100deg, #000000 0%, #1A1815 38%, #E8CB80 50%, #1A1815 62%, #000000 100%) 0 0 / 250% 100%;
+  background: linear-gradient(100deg, #A8822F 0%, #D4AF5A 38%, #FFF1C4 50%, #D4AF5A 62%, #A8822F 100%) 0 0 / 250% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: wm-shine 7s ease-in-out infinite; }
-.wm__rule { width: 2px; height: calc(var(--wm) * .9); border-radius: 2px; background: linear-gradient(#E3C26F, #000000); }
+.wm__rule { width: 2px; height: calc(var(--wm) * .9); border-radius: 2px; background: linear-gradient(#E3C26F, rgb(227 194 111 / .15)); }
 .wm__small { font-size: calc(var(--wm) * .36); font-weight: 700; line-height: 1.25; color: var(--ink); }
 @keyframes wm-shine { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .wm__big { animation: none; background-position: 50% 0; } }

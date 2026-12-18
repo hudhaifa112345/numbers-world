@@ -135,7 +135,7 @@ const share = JSON.stringify({ m: n.msisdn, g: g.join('.'), price: priceLabel(n)
     border: 1px solid transparent;
     background: radial-gradient(110% 80% at 100% 0%, rgb(190 150 62 / .26), transparent 58%) padding-box, radial-gradient(80% 60% at 0% 100%, rgb(190 150 62 / .1), transparent 70%) padding-box,
       linear-gradient(var(--bg), var(--bg)) padding-box,
-      linear-gradient(155deg, rgb(190 150 62 / .75), rgb(190 150 62 / .2) 30%, rgb(20 18 16 / .14) 60%, rgb(20 18 16 / .4)) border-box; }
+      linear-gradient(155deg, rgb(190 150 62 / .75), rgb(190 150 62 / .2) 30%, rgb(255 255 255 / .14) 60%, rgb(20 18 16 / .4)) border-box; }
   .show__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .show__state { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
   .show__state .sicon { width: 18px; height: 18px; }
@@ -150,7 +150,7 @@ const share = JSON.stringify({ m: n.msisdn, g: g.join('.'), price: priceLabel(n)
   .show__price { grid-area: 1 / 2; margin: 0; display: grid; gap: 4px; font-size: clamp(1.15rem, 6vw, 2.1rem); font-weight: 700; line-height: 1.25; text-align: center; color: var(--red); }
   .show__price small { font-size: var(--t-small); font-weight: 500; color: var(--ink-3); }
   /* the heart on the showcase card itself: one tap saves the number */
-  .show__fav { grid-area: 1 / 3; width: 52px; height: 52px; flex: none; border-radius: 999px; display: grid; place-items: center; background: rgb(20 18 16 / .06); box-shadow: inset 0 0 0 1px rgb(20 18 16 / .14); transition: background-color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out); }
+  .show__fav { grid-area: 1 / 3; width: 52px; height: 52px; flex: none; border-radius: 999px; display: grid; place-items: center; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .14); transition: background-color 200ms ease, box-shadow 200ms ease, transform 160ms var(--ease-out); }
   .show__fav svg { width: 24px; fill: transparent; stroke: var(--ink-2); stroke-width: 1.8; transition: fill 200ms ease, stroke 200ms ease, transform 300ms var(--ease-out); }
   .show__fav[aria-pressed="true"] { background: rgb(190 150 62 / .14); box-shadow: inset 0 0 0 1px rgb(190 150 62 / .6); }
   .show__fav[aria-pressed="true"] svg { fill: var(--gold); stroke: var(--gold); transform: scale(1.06); }
@@ -158,18 +158,18 @@ const share = JSON.stringify({ m: n.msisdn, g: g.join('.'), price: priceLabel(n)
   .fav__on { display: none; }
   [aria-pressed="true"] > .fav__on { display: inline; } [aria-pressed="true"] > .fav__off { display: none; }
   .show.is-sold .show__num, .show.is-sold .show__price { opacity: .45; }
-  .show__stamp { position: absolute; top: 50%; left: 50%; translate: -50% -50%; rotate: -10deg; padding: 6px 22px; border: 2px solid var(--sold); border-radius: 12px; color: var(--sold); font-size: 1.6rem; font-weight: 700; background: rgb(255 255 255 / .78); }
+  .show__stamp { position: absolute; top: 50%; left: 50%; translate: -50% -50%; rotate: -10deg; padding: 6px 22px; border: 2px solid var(--sold); border-radius: 12px; color: var(--sold); font-size: 1.6rem; font-weight: 700; background: rgb(11 10 9 / .8); }
 
   /* actions */
   .act { display: grid; gap: 20px; }
-  .act__state { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgb(20 18 16 / .04); }
+  .act__state { margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: rgb(255 255 255 / .04); }
   .act__state .sicon { width: 20px; height: 20px; flex: none; margin-top: 2px; }
   .act__state span { color: var(--ink); line-height: 1.6; }
   .act__btns { display: grid; gap: 10px; }
   .act__btns .btn { --h: 58px; width: 100%; font-weight: 700; }
   .act__order { font-size: 1.1rem; }
   .act__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .act__small { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; font-weight: 500; color: var(--ink-2); box-shadow: inset 0 0 0 1px rgb(20 18 16 / .12); transition: color 200ms ease, box-shadow 200ms ease, background-color 200ms ease; }
+  .act__small { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 14px; font-weight: 500; color: var(--ink-2); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); transition: color 200ms ease, box-shadow 200ms ease, background-color 200ms ease; }
   .act__small svg { width: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .act__small:disabled { opacity: .6; cursor: progress; }
   .act__fav[aria-pressed="true"] { color: var(--gold-hi); box-shadow: inset 0 0 0 1px rgb(190 150 62 / .55); }
@@ -192,7 +192,7 @@ const share = JSON.stringify({ m: n.msisdn, g: g.join('.'), price: priceLabel(n)
   @media (min-width: 1180px) { .likegrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   @media (hover: hover) and (pointer: fine) {
-    .act__small:hover { color: var(--ink); background: rgb(20 18 16 / .05); }
+    .act__small:hover { color: var(--ink); background: rgb(255 255 255 / .05); }
   }
   @media (max-width: 900px) {
     .np1__grid { grid-template-columns: minmax(0, 1fr); }

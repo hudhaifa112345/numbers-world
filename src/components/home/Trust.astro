@@ -21,7 +21,7 @@ const facts = ['خطوط رسمية فقط', 'أسعار واضحة', 'توصي�
 
 <style is:global>
   /* a deep Asiacell-red gradient laid over the blurred red photo, with one soft glow drifting through it */
-  .trust { position: relative; isolation: isolate; padding: clamp(84px, 12vh, 128px) 0; overflow: hidden; color: #FFFFFF;
+  .trust { position: relative; isolation: isolate; border-block: 1px solid rgb(227 194 111 / .16); padding: clamp(84px, 12vh, 128px) 0; overflow: hidden; color: #FFFFFF;
     background: linear-gradient(135deg, rgb(46 42 36 / .94) 0%, rgb(20 18 16 / .95) 50%, rgb(0 0 0 / .97) 100%), url("/bg/blur-gold-landscape.webp") center / cover; }
   .trust::before { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; left: -20vmax; top: -30vmax; border-radius: 50%;
     background: radial-gradient(closest-side, rgb(255 255 255 / .22), transparent); animation: trust-glow 16s var(--ease-io) infinite alternate; }

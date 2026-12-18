@@ -31,7 +31,7 @@ const year = 2026;
 
 <style is:global>
   .foot { position: relative; overflow: hidden; isolation: isolate; padding: clamp(48px, 7vw, 80px) 0 calc(24px + env(safe-area-inset-bottom)); color: #FFFFFF;
-    background: linear-gradient(160deg, #0E0D0B, #000000 55%, #000000); }
+    background: linear-gradient(160deg, #0E0D0B, #000000 55%, #000000); border-top: 1px solid rgb(227 194 111 / .18); }
   .foot::before { content: ""; position: absolute; width: 520px; aspect-ratio: 1; inset: -260px auto auto -160px; z-index: -1; border-radius: 50%;
     border: 1px solid rgb(255 255 255 / .14); box-shadow: 0 0 0 70px rgb(255 255 255 / .03), 0 0 0 140px rgb(255 255 255 / .025); }
   .foot__grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px; }
